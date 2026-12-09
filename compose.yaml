@@ -1,0 +1,22 @@
+# Local development services. Start with: docker compose up -d
+services:
+  postgres:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: kubatastay
+      POSTGRES_USER: kubatastay
+      POSTGRES_PASSWORD: kubatastay
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql
+
+  # Catches outgoing email locally. Inbox at http://localhost:8025
+  mailpit:
+    image: axllent/mailpit
+    ports:
+      - "1025:1025"
+      - "8025:8025"
+
+volumes:
+  pgdata:

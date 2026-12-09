@@ -1,0 +1,9 @@
+{
+  "app": { "name": "Kubata Stay", "tagline": "Rooms and homes to stay in Angola" },
+  "nav": { "search": "Search", "host": "List your place", "login": "Log in" },
+  "search": { "title": "Where are you going?", "placeholder": "City or neighbourhood" },
+  "host": { "title": "Owner dashboard" },
+  "admin": { "title": "Admin" },
+  "auth": { "title": "Log in to your account" },
+  "api": { "ok": "API connected", "down": "API unavailable" }
+}

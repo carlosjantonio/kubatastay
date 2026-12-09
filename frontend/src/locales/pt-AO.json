@@ -1,0 +1,9 @@
+{
+  "app": { "name": "Kubata Stay", "tagline": "Quartos e casas para ficar em Angola" },
+  "nav": { "search": "Procurar", "host": "Anunciar a minha casa", "login": "Entrar" },
+  "search": { "title": "Para onde vai?", "placeholder": "Cidade ou bairro" },
+  "host": { "title": "Painel do proprietário" },
+  "admin": { "title": "Administração" },
+  "auth": { "title": "Entrar na sua conta" },
+  "api": { "ok": "API ligada", "down": "API indisponível" }
+}
