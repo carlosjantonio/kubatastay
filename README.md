@@ -25,6 +25,8 @@ Requirements: Java 25, Node 22+, Docker.
 docker compose up -d
 ```
 
+If port 5432 is already taken, run `POSTGRES_PORT=5433 docker compose up -d` and start the backend with `DB_URL=jdbc:postgresql://localhost:5433/kubatastay`.
+
 ```bash
 cd backend && ./mvnw spring-boot:run
 ```
@@ -34,6 +36,14 @@ cd frontend && npm install && npm run dev
 ```
 
 The app runs at http://localhost:5173, the API at http://localhost:8080 (`GET /api/v1/public/ping`), and captured emails at http://localhost:8025.
+
+## Accounts
+
+- `POST /api/v1/auth/register` and `POST /api/v1/auth/login` (email or phone) return a JWT; send it as `Authorization: Bearer <token>`.
+- `GET /api/v1/me` returns the signed-in user. `POST /api/v1/me/phone/send-code` and `POST /api/v1/me/phone/verify` confirm the phone by SMS.
+- No SMS provider is set up yet: in development the code is written to the backend log ("SMS not sent").
+- Admins cannot sign up. Set `ADMIN_EMAIL`, `ADMIN_PHONE` and `ADMIN_PASSWORD` (12+ characters) to create the first admin on startup.
+- Set `JWT_SECRET` (32+ bytes) outside development.
 
 ## Tests
 

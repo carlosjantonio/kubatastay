@@ -28,6 +28,12 @@ kubatastay:
   jwt:
     # Dev-only default; set JWT_SECRET (at least 32 bytes) in every other environment.
     secret: ${JWT_SECRET:dev-only-secret-change-me-0123456789abcdef}
+    ttl: ${JWT_TTL:7d}
+  # Creates the first admin on startup when ADMIN_EMAIL is set.
+  admin:
+    email: ${ADMIN_EMAIL:}
+    phone: ${ADMIN_PHONE:}
+    password: ${ADMIN_PASSWORD:}
 
 management:
   endpoints:
