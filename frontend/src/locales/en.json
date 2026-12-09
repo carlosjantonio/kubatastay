@@ -1,9 +1,89 @@
 {
-  "app": { "name": "Kubata Stay", "tagline": "Rooms and homes to stay in Angola" },
-  "nav": { "search": "Search", "host": "List your place", "login": "Log in" },
-  "search": { "title": "Where are you going?", "placeholder": "City or neighbourhood" },
-  "host": { "title": "Owner dashboard" },
-  "admin": { "title": "Admin" },
-  "auth": { "title": "Log in to your account" },
-  "api": { "ok": "API connected", "down": "API unavailable" }
+  "app": {
+    "name": "Kubata Stay",
+    "tagline": "Rooms and homes to stay in Angola"
+  },
+  "nav": {
+    "search": "Search",
+    "host": "List your place",
+    "login": "Log in",
+    "dashboard": "Dashboard",
+    "admin": "Admin",
+    "logout": "Log out"
+  },
+  "search": {
+    "title": "Where are you going?",
+    "placeholder": "City or neighbourhood"
+  },
+  "host": {
+    "title": "Owner dashboard"
+  },
+  "admin": {
+    "title": "Admin"
+  },
+  "auth": {
+    "title": "Log in to your account",
+    "registerTitle": "Create an account",
+    "identifier": "Email or phone",
+    "email": "Email",
+    "phone": "Phone",
+    "password": "Password",
+    "passwordHint": "At least 8 characters",
+    "fullName": "Full name",
+    "login": "Log in",
+    "register": "Create account",
+    "noAccount": "No account yet?",
+    "haveAccount": "Already have an account?",
+    "accountType": "I want to",
+    "types": {
+      "GUEST": "Book stays",
+      "HOST": "List my home or rooms",
+      "PROPERTY_MANAGER": "Run a hotel, guesthouse or several properties"
+    }
+  },
+  "api": {
+    "ok": "API connected",
+    "down": "API unavailable"
+  },
+  "verify": {
+    "title": "Verify your phone",
+    "intro": "We'll text a code to {{phone}}.",
+    "send": "Send code",
+    "code": "6-digit code",
+    "confirm": "Verify",
+    "resend": "Send another code",
+    "later": "Do it later",
+    "done": "Your phone is verified.",
+    "banner": "Verify your phone to make bookings.",
+    "bannerLink": "Verify now"
+  },
+  "errors": {
+    "unknown": "Something went wrong. Try again.",
+    "network": "Can't reach the server.",
+    "field": "Check this field",
+    "validation": {
+      "failed": "Some fields are not valid."
+    },
+    "auth": {
+      "credentials": {
+        "invalid": "Email, phone or password is incorrect."
+      },
+      "email": {
+        "taken": "An account with this email already exists."
+      },
+      "phone": {
+        "taken": "An account with this phone number already exists.",
+        "invalid": "Phone number is not valid.",
+        "tooSoon": "Wait a minute before asking for another code.",
+        "alreadyVerified": "Your phone is already verified."
+      },
+      "code": {
+        "invalid": "That code is not correct.",
+        "expired": "The code expired. Ask for a new one."
+      },
+      "accountType": {
+        "invalid": "Account type is not valid."
+      }
+    }
+  }
 }

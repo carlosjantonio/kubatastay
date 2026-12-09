@@ -1,0 +1,145 @@
+package ao.kubatastay.auth;
+
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.when;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.jwt;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.options;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
+import java.util.Optional;
+import java.util.Set;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
+import org.springframework.context.annotation.Import;
+import org.springframework.http.MediaType;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
+import org.springframework.test.web.servlet.MockMvc;
+
+import ao.kubatastay.common.config.SecurityConfig;
+import ao.kubatastay.notification.SmsSender;
+import ao.kubatastay.user.Role;
+import ao.kubatastay.user.User;
+import ao.kubatastay.user.UserRepository;
+
+/**
+ * Web layer only: controllers, JSON, validation, error format and security
+ * rules. Real services, mocked repositories and SMS. No database.
+ */
+@WebMvcTest(properties = { "kubatastay.jwt.secret=test-secret-0123456789abcdef-0123456789",
+		"kubatastay.jwt.ttl=7d", "kubatastay.frontend-url=http://localhost:5173" })
+@Import({ SecurityConfig.class, AuthService.class, TokenService.class, PhoneVerificationService.class })
+class ApiWebLayerTests {
+
+	private static final String REGISTER_JSON = """
+			{"fullName":"Ana Silva","email":"ana@example.ao","phone":"923456789","password":"segredo-forte","accountType":"HOST"}
+			""";
+
+	@Autowired
+	MockMvc mvc;
+
+	@MockitoBean
+	UserRepository users;
+
+	@MockitoBean
+	PhoneVerificationCodeRepository codes;
+
+	@MockitoBean
+	SmsSender sms;
+
+	@Test
+	void pingIsPublic() throws Exception {
+		mvc.perform(get("/api/v1/public/ping"))
+			.andExpect(status().isOk())
+			.andExpect(jsonPath("$.status").value("ok"));
+	}
+
+	@Test
+	void registerReturnsATokenAndTheUser() throws Exception {
+		when(users.save(any())).thenAnswer(inv -> inv.getArgument(0));
+
+		mvc.perform(post("/api/v1/auth/register").contentType(MediaType.APPLICATION_JSON).content(REGISTER_JSON))
+			.andExpect(status().isCreated())
+			.andExpect(jsonPath("$.accessToken").isString())
+			.andExpect(jsonPath("$.expiresAt").exists())
+			.andExpect(jsonPath("$.user.phone").value("+244923456789"))
+			.andExpect(jsonPath("$.user.roles.length()").value(2))
+			.andExpect(jsonPath("$.user.passwordHash").doesNotExist());
+	}
+
+	@Test
+	void validationErrorsListTheBadFields() throws Exception {
+		mvc.perform(post("/api/v1/auth/register").contentType(MediaType.APPLICATION_JSON)
+			.content("{\"fullName\":\"\",\"email\":\"x\",\"phone\":\"\",\"password\":\"123\"}"))
+			.andExpect(status().isBadRequest())
+			.andExpect(header().string("Content-Type", MediaType.APPLICATION_PROBLEM_JSON_VALUE))
+			.andExpect(jsonPath("$.code").value("validation.failed"))
+			.andExpect(jsonPath("$.fields.fullName").exists())
+			.andExpect(jsonPath("$.fields.email").exists())
+			.andExpect(jsonPath("$.fields.phone").exists())
+			.andExpect(jsonPath("$.fields.password").exists());
+	}
+
+	@Test
+	void businessErrorsCarryACode() throws Exception {
+		when(users.existsByEmailIgnoreCase("ana@example.ao")).thenReturn(true);
+
+		mvc.perform(post("/api/v1/auth/register").contentType(MediaType.APPLICATION_JSON).content(REGISTER_JSON))
+			.andExpect(status().isConflict())
+			.andExpect(jsonPath("$.code").value("auth.email.taken"));
+	}
+
+	@Test
+	void loginWithUnknownUserIs401() throws Exception {
+		when(users.findByEmailIgnoreCase("nobody@example.ao")).thenReturn(Optional.empty());
+
+		mvc.perform(post("/api/v1/auth/login").contentType(MediaType.APPLICATION_JSON)
+			.content("{\"identifier\":\"nobody@example.ao\",\"password\":\"qualquer\"}"))
+			.andExpect(status().isUnauthorized())
+			.andExpect(jsonPath("$.code").value("auth.credentials.invalid"));
+	}
+
+	@Test
+	void meNeedsAToken() throws Exception {
+		mvc.perform(get("/api/v1/me")).andExpect(status().isUnauthorized());
+		mvc.perform(post("/api/v1/me/phone/send-code")).andExpect(status().isUnauthorized());
+	}
+
+	@Test
+	void meReturnsTheSignedInUser() throws Exception {
+		User ana = new User("Ana", "ana@example.ao", "+244923456789", "hash", Set.of(Role.GUEST));
+		when(users.findById(ana.getId())).thenReturn(Optional.of(ana));
+
+		mvc.perform(get("/api/v1/me").with(jwt().jwt(j -> j.subject(ana.getId().toString()))))
+			.andExpect(status().isOk())
+			.andExpect(jsonPath("$.email").value("ana@example.ao"))
+			.andExpect(jsonPath("$.passwordHash").doesNotExist());
+	}
+
+	@Test
+	void adminAreaIsClosedToOtherRoles() throws Exception {
+		mvc.perform(get("/api/v1/admin/anything").with(jwt().authorities(new SimpleGrantedAuthority("ROLE_HOST"))))
+			.andExpect(status().isForbidden());
+		// An admin gets past security (404 only because no admin endpoint exists yet).
+		mvc.perform(get("/api/v1/admin/anything").with(jwt().authorities(new SimpleGrantedAuthority("ROLE_ADMIN"))))
+			.andExpect(status().isNotFound());
+	}
+
+	@Test
+	void frontendOriginIsAllowedByCors() throws Exception {
+		mvc.perform(options("/api/v1/auth/login").header("Origin", "http://localhost:5173")
+			.header("Access-Control-Request-Method", "POST"))
+			.andExpect(status().isOk())
+			.andExpect(header().string("Access-Control-Allow-Origin", "http://localhost:5173"));
+		mvc.perform(options("/api/v1/auth/login").header("Origin", "https://evil.example")
+			.header("Access-Control-Request-Method", "POST"))
+			.andExpect(status().isForbidden());
+	}
+
+}

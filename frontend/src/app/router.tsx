@@ -1,6 +1,9 @@
 import { createBrowserRouter } from 'react-router'
 import { AdminPage } from '../features/admin/AdminPage'
 import { LoginPage } from '../features/auth/LoginPage'
+import { RegisterPage } from '../features/auth/RegisterPage'
+import { RequireAuth } from '../features/auth/RequireAuth'
+import { VerifyPhonePage } from '../features/auth/VerifyPhonePage'
 import { BookingPage } from '../features/booking/BookingPage'
 import { HostDashboardPage } from '../features/host/HostDashboardPage'
 import { ListingPage } from '../features/listing/ListingPage'
@@ -13,10 +16,12 @@ export const router = createBrowserRouter([
     children: [
       { index: true, element: <SearchPage /> },
       { path: 'listings/:listingId', element: <ListingPage /> },
-      { path: 'bookings/:bookingId', element: <BookingPage /> },
-      { path: 'host', element: <HostDashboardPage /> },
-      { path: 'admin', element: <AdminPage /> },
+      { path: 'bookings/:bookingId', element: <RequireAuth><BookingPage /></RequireAuth> },
+      { path: 'host', element: <RequireAuth roles={['HOST', 'PROPERTY_MANAGER']}><HostDashboardPage /></RequireAuth> },
+      { path: 'admin', element: <RequireAuth roles={['ADMIN']}><AdminPage /></RequireAuth> },
       { path: 'login', element: <LoginPage /> },
+      { path: 'register', element: <RegisterPage /> },
+      { path: 'verify-phone', element: <RequireAuth><VerifyPhonePage /></RequireAuth> },
     ],
   },
 ])

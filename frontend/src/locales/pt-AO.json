@@ -1,9 +1,89 @@
 {
-  "app": { "name": "Kubata Stay", "tagline": "Quartos e casas para ficar em Angola" },
-  "nav": { "search": "Procurar", "host": "Anunciar a minha casa", "login": "Entrar" },
-  "search": { "title": "Para onde vai?", "placeholder": "Cidade ou bairro" },
-  "host": { "title": "Painel do proprietário" },
-  "admin": { "title": "Administração" },
-  "auth": { "title": "Entrar na sua conta" },
-  "api": { "ok": "API ligada", "down": "API indisponível" }
+  "app": {
+    "name": "Kubata Stay",
+    "tagline": "Quartos e casas para ficar em Angola"
+  },
+  "nav": {
+    "search": "Procurar",
+    "host": "Anunciar a minha casa",
+    "login": "Entrar",
+    "dashboard": "Painel",
+    "admin": "Administração",
+    "logout": "Sair"
+  },
+  "search": {
+    "title": "Para onde vai?",
+    "placeholder": "Cidade ou bairro"
+  },
+  "host": {
+    "title": "Painel do proprietário"
+  },
+  "admin": {
+    "title": "Administração"
+  },
+  "auth": {
+    "title": "Entrar na sua conta",
+    "registerTitle": "Criar conta",
+    "identifier": "Email ou telefone",
+    "email": "Email",
+    "phone": "Telefone",
+    "password": "Palavra-passe",
+    "passwordHint": "Pelo menos 8 caracteres",
+    "fullName": "Nome completo",
+    "login": "Entrar",
+    "register": "Criar conta",
+    "noAccount": "Ainda não tem conta?",
+    "haveAccount": "Já tem conta?",
+    "accountType": "Quero",
+    "types": {
+      "GUEST": "Reservar estadias",
+      "HOST": "Anunciar a minha casa ou quartos",
+      "PROPERTY_MANAGER": "Gerir um hotel, pensão ou várias propriedades"
+    }
+  },
+  "api": {
+    "ok": "API ligada",
+    "down": "API indisponível"
+  },
+  "verify": {
+    "title": "Confirmar telefone",
+    "intro": "Vamos enviar um código por SMS para {{phone}}.",
+    "send": "Enviar código",
+    "code": "Código de 6 dígitos",
+    "confirm": "Confirmar",
+    "resend": "Enviar outro código",
+    "later": "Fazer mais tarde",
+    "done": "O seu telefone está confirmado.",
+    "banner": "Confirme o seu telefone para poder reservar.",
+    "bannerLink": "Confirmar agora"
+  },
+  "errors": {
+    "unknown": "Algo correu mal. Tente de novo.",
+    "network": "Sem ligação ao servidor.",
+    "field": "Verifique este campo",
+    "validation": {
+      "failed": "Alguns campos não estão correctos."
+    },
+    "auth": {
+      "credentials": {
+        "invalid": "Email, telefone ou palavra-passe incorrectos."
+      },
+      "email": {
+        "taken": "Já existe uma conta com este email."
+      },
+      "phone": {
+        "taken": "Já existe uma conta com este telefone.",
+        "invalid": "Número de telefone inválido.",
+        "tooSoon": "Espere um minuto antes de pedir outro código.",
+        "alreadyVerified": "O telefone já está confirmado."
+      },
+      "code": {
+        "invalid": "Código incorrecto.",
+        "expired": "O código expirou. Peça um novo."
+      },
+      "accountType": {
+        "invalid": "Tipo de conta inválido."
+      }
+    }
+  }
 }
