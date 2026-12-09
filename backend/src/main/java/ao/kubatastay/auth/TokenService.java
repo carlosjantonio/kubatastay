@@ -2,6 +2,7 @@ package ao.kubatastay.auth;
 
 import java.time.Duration;
 import java.time.Instant;
+import java.time.temporal.ChronoUnit;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.oauth2.jose.jws.MacAlgorithm;
@@ -27,7 +28,8 @@ class TokenService {
 	}
 
 	AuthResponse issue(User user) {
-		Instant now = Instant.now();
+		// JWT times have whole-second precision; keep expiresAt in the response identical to the token.
+		Instant now = Instant.now().truncatedTo(ChronoUnit.SECONDS);
 		Instant expiresAt = now.plus(ttl);
 		JwtClaimsSet claims = JwtClaimsSet.builder()
 			.issuer("kubatastay")

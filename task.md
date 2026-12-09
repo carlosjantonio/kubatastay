@@ -5,7 +5,7 @@ Build order for the Kubata Stay MVP. Full scope is in the [product plan](https:/
 ## How to update this file
 
 - Take the first unchecked task unless told otherwise. Work on a branch named `task/<number>-<short-name>`.
-- A task is done when its scope below works end to end, backend tests pass (`cd backend && ./mvnw verify`) and the frontend builds (`cd frontend && npm run build`).
+- A task is done when its scope below works end to end, backend tests pass (mock tests: `cd backend && ./mvnw test -DexcludedGroups=db`; all tests: `./mvnw verify`, needs Docker) and the frontend builds (`cd frontend && npm run build`).
 - When done, change `[ ]` to `[x]` and add a line under the task: `Done YYYY-MM-DD: <one line on what landed and anything left out>`.
 - Anything left out goes under **Follow-ups** at the end, not in the task's scope.
 
@@ -13,7 +13,7 @@ Build order for the Kubata Stay MVP. Full scope is in the [product plan](https:/
 
 - [x] **1. Accounts and login**
   Register and sign in with email or phone and a password; JWT for the API. Roles: guest, host, property manager, admin (admin is never self-registered). Guests verify their phone with an SMS code.
-  Done 2026-12-09: register, login, /me, SMS phone verification (6-digit code, 10 min, 5 tries), first admin from env vars; sign-up, login and verify pages in pt-AO and en. 13 backend tests. SMS provider and password reset are follow-ups.
+  Done 2026-12-09: register, login, /me, SMS phone verification (6-digit code, 10 min, 5 tries), first admin from env vars; sign-up, login and verify pages in pt-AO and en. 41 backend tests (31 mock, 10 with database). SMS provider and password reset are follow-ups.
 
 - [ ] **2. Property listings**
   Owners create properties (hotel, guesthouse, home) with photos, description, amenities, house rules, location and cancellation policy (Flexible, Moderate, Strict); hotels add room types with a count. Admin approval before a listing goes live.

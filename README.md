@@ -47,8 +47,14 @@ The app runs at http://localhost:5173, the API at http://localhost:8080 (`GET /a
 
 ## Tests
 
+Quick tests with mocks, no database or Docker needed:
+
+```bash
+cd backend && ./mvnw test -DexcludedGroups=db
+```
+
+All tests, including the ones tagged `db` that start PostgreSQL 18 with Testcontainers (Docker must be running):
+
 ```bash
 cd backend && ./mvnw verify
 ```
-
-Backend tests start PostgreSQL 18 with Testcontainers, so Docker must be running.

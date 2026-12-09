@@ -13,6 +13,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -25,6 +26,8 @@ import org.springframework.test.web.servlet.MockMvc;
 import ao.kubatastay.TestcontainersConfiguration;
 import ao.kubatastay.notification.SmsSender;
 
+/** Needs Docker: runs against PostgreSQL 18 in Testcontainers. */
+@Tag("db")
 @SpringBootTest
 @AutoConfigureMockMvc
 @Import({ TestcontainersConfiguration.class, AuthFlowTests.CapturingSms.class })
