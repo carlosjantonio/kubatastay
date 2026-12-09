@@ -24,6 +24,7 @@ import org.springframework.test.web.servlet.MockMvc;
 
 import ao.kubatastay.common.config.SecurityConfig;
 import ao.kubatastay.notification.SmsSender;
+import ao.kubatastay.property.PropertyService;
 import ao.kubatastay.user.Role;
 import ao.kubatastay.user.User;
 import ao.kubatastay.user.UserRepository;
@@ -52,6 +53,10 @@ class ApiWebLayerTests {
 
 	@MockitoBean
 	SmsSender sms;
+
+	/** Not used here; the listing controllers in the same web slice need it. */
+	@MockitoBean
+	PropertyService propertyService;
 
 	@Test
 	void pingIsPublic() throws Exception {

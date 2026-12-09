@@ -1,0 +1,131 @@
+package ao.kubatastay.property;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
+
+import java.util.Optional;
+import java.util.UUID;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.http.HttpStatus;
+import org.springframework.mock.web.MockMultipartFile;
+
+import ao.kubatastay.common.web.ApiException;
+
+/** Service with mocked repository and storage; no database. */
+@ExtendWith(MockitoExtension.class)
+class PropertyServiceTests {
+
+	@Mock
+	PropertyRepository properties;
+
+	@Mock
+	PhotoStorage storage;
+
+	PropertyService service;
+
+	final UUID owner = UUID.randomUUID();
+
+	@BeforeEach
+	void setUp() {
+		service = new PropertyService(properties, storage);
+	}
+
+	@Test
+	void createSavesADraftForTheOwner() {
+		when(properties.save(any())).thenAnswer(inv -> inv.getArgument(0));
+		PropertyResponse response = service.create(owner, Fixtures.hotel());
+		assertThat(response.ownerId()).isEqualTo(owner);
+		assertThat(response.status()).isEqualTo(ListingStatus.DRAFT);
+		assertThat(response.missingForReview()).containsExactlyInAnyOrder("photos", "roomTypes");
+	}
+
+	@Test
+	void someoneElsesListingLooksMissing() {
+		UUID id = UUID.randomUUID();
+		when(properties.findByIdAndOwnerId(id, owner)).thenReturn(Optional.empty());
+		assertThatThrownBy(() -> service.update(owner, id, Fixtures.hotel())).isInstanceOfSatisfying(ApiException.class,
+				ex -> {
+					assertThat(ex.getStatus()).isEqualTo(HttpStatus.NOT_FOUND);
+					assertThat(ex.getCode()).isEqualTo("property.notFound");
+				});
+	}
+
+	@Test
+	void photoUploadDetectsTypeFromBytesAndStoresUnderTheListing() throws Exception {
+		Property p = new Property(owner, Fixtures.hotel());
+		when(properties.findByIdAndOwnerId(p.getId(), owner)).thenReturn(Optional.of(p));
+
+		var file = new MockMultipartFile("file", "photo.png", "image/png", Fixtures.JPEG);
+		var photo = service.addPhoto(owner, p.getId(), file);
+
+		assertThat(photo.url()).isEqualTo("/api/v1/public/photos/" + photo.id());
+		assertThat(p.getPhotos().getFirst().getContentType()).isEqualTo("image/jpeg");
+		verify(storage).save(eq(p.getId() + "/" + photo.id() + ".jpg"), eq(Fixtures.JPEG));
+	}
+
+	@Test
+	void nonImageUploadIsRefusedAndNothingIsStored() throws Exception {
+		Property p = new Property(owner, Fixtures.hotel());
+		when(properties.findByIdAndOwnerId(p.getId(), owner)).thenReturn(Optional.of(p));
+
+		var file = new MockMultipartFile("file", "photo.jpg", "image/jpeg", "<html>".getBytes());
+		assertThatThrownBy(() -> service.addPhoto(owner, p.getId(), file)).isInstanceOfSatisfying(ApiException.class,
+				ex -> assertThat(ex.getCode()).isEqualTo("property.photo.type"));
+		verify(storage, never()).save(anyString(), any());
+		assertThat(p.getPhotos()).isEmpty();
+	}
+
+	@Test
+	void deletingADraftRemovesItsPhotoFiles() throws Exception {
+		Property p = Fixtures.readyHotel(owner);
+		when(properties.findByIdAndOwnerId(p.getId(), owner)).thenReturn(Optional.of(p));
+
+		service.delete(owner, p.getId());
+
+		verify(properties).delete(p);
+		for (PropertyPhoto photo : p.getPhotos()) {
+			verify(storage).delete(photo.getStorageKey());
+		}
+	}
+
+	@Test
+	void approvedListingCannotBeDeleted() {
+		Property p = Fixtures.readyHotel(owner);
+		p.submitForReview();
+		p.approve(UUID.randomUUID());
+		when(properties.findByIdAndOwnerId(p.getId(), owner)).thenReturn(Optional.of(p));
+
+		assertThatThrownBy(() -> service.delete(owner, p.getId())).isInstanceOfSatisfying(ApiException.class,
+				ex -> assertThat(ex.getCode()).isEqualTo("property.status.notDeletable"));
+		verify(properties, never()).delete(any());
+	}
+
+	@Test
+	void publicViewOnlyShowsApprovedListings() {
+		UUID id = UUID.randomUUID();
+		when(properties.findByIdAndStatus(id, ListingStatus.APPROVED)).thenReturn(Optional.empty());
+		assertThatThrownBy(() -> service.getPublic(id)).isInstanceOfSatisfying(ApiException.class,
+				ex -> assertThat(ex.getStatus()).isEqualTo(HttpStatus.NOT_FOUND));
+	}
+
+	@Test
+	void adminApprovesAndRecordsWho() {
+		Property p = Fixtures.readyHotel(owner);
+		p.submitForReview();
+		when(properties.findById(p.getId())).thenReturn(Optional.of(p));
+
+		assertThat(service.approve(UUID.randomUUID(), p.getId()).status()).isEqualTo(ListingStatus.APPROVED);
+	}
+
+}

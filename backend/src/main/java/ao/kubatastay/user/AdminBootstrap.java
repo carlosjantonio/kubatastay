@@ -58,7 +58,10 @@ class AdminBootstrap implements ApplicationRunner {
 			if (password.length() < 12) {
 				throw new IllegalStateException("kubatastay.admin.password must be at least 12 characters");
 			}
-			users.save(new User("Admin", email, normalizedPhone, passwordEncoder.encode(password), Set.of(Role.ADMIN)));
+			User admin = new User("Admin", email, normalizedPhone, passwordEncoder.encode(password), Set.of(Role.ADMIN));
+			// Set up by whoever runs the server, so the phone needs no SMS check.
+			admin.markPhoneVerified();
+			users.save(admin);
 			log.info("Created admin account {}", email);
 		});
 	}

@@ -15,8 +15,9 @@ Build order for the Kubata Stay MVP. Full scope is in the [product plan](https:/
   Register and sign in with email or phone and a password; JWT for the API. Roles: guest, host, property manager, admin (admin is never self-registered). Guests verify their phone with an SMS code.
   Done 2026-12-09: register, login, /me, SMS phone verification (6-digit code, 10 min, 5 tries), first admin from env vars; sign-up, login and verify pages in pt-AO and en. 41 backend tests (31 mock, 10 with database). SMS provider and password reset are follow-ups.
 
-- [ ] **2. Property listings**
+- [x] **2. Property listings**
   Owners create properties (hotel, guesthouse, home) with photos, description, amenities, house rules, location and cancellation policy (Flexible, Moderate, Strict); hotels add room types with a count. Admin approval before a listing goes live.
+  Done 2026-12-09: draft → in review → live (or rejected with a reason) flow; room types for hotels and guesthouses; 3 to 20 photos (JPEG/PNG/WebP, 10 MB, checked by content) on local disk; 17 amenities; public page hides the street address and rounds the map pin to about 1 km. Owner editor, admin review page and public listing page. 77 backend tests (65 mock, 12 with database).
 
 - [ ] **3. Calendar and pricing**
   Availability calendar per unit or room type; base price per night, weekend price, minimum stay, cleaning fee. Prices in kwanza (AOA).
@@ -51,3 +52,6 @@ Build order for the Kubata Stay MVP. Full scope is in the [product plan](https:/
 - Password reset by email or SMS (task 1).
 - Refresh tokens, needed for the Flutter app (task 1, before task 11). Tokens currently last 7 days.
 - Rate-limit login and registration attempts per IP (task 1).
+- Move photos to S3-compatible storage and resize them for slow networks (task 2).
+- Decide whether edits to a live listing go back to review; today they stay live (task 2).
+- Room types can be deleted freely; block it once bookings exist (task 2, before task 5).

@@ -7,7 +7,7 @@
     "search": "Procurar",
     "host": "Anunciar a minha casa",
     "login": "Entrar",
-    "dashboard": "Painel",
+    "dashboard": "Os meus anúncios",
     "admin": "Administração",
     "logout": "Sair"
   },
@@ -16,10 +16,71 @@
     "placeholder": "Cidade ou bairro"
   },
   "host": {
-    "title": "Painel do proprietário"
+    "title": "Os meus anúncios",
+    "newListing": "Novo anúncio",
+    "empty": "Ainda não tem anúncios. Crie o primeiro.",
+    "rejectedBecause": "Recusado: {{reason}}",
+    "pendingNote": "O anúncio está em análise. Pode continuar a editar.",
+    "createDraft": "Guardar rascunho",
+    "save": "Guardar alterações",
+    "saved": "Guardado.",
+    "submit": "Enviar para análise",
+    "delete": "Apagar anúncio",
+    "confirmDelete": "Apagar este anúncio? Não pode ser desfeito.",
+    "viewLive": "Ver anúncio publicado",
+    "remove": "Remover",
+    "form": {
+      "type": "Tipo de alojamento",
+      "title": "Título",
+      "description": "Descrição",
+      "descriptionHint": "Pelo menos 30 caracteres.",
+      "province": "Província",
+      "city": "Cidade / município",
+      "neighbourhood": "Bairro",
+      "address": "Morada",
+      "addressHint": "Só é mostrada ao hóspede depois da reserva confirmada.",
+      "latitude": "Latitude (opcional)",
+      "longitude": "Longitude (opcional)",
+      "checkIn": "Entrada a partir das",
+      "checkOut": "Saída até às",
+      "maxGuests": "Máximo de hóspedes",
+      "bedrooms": "Quartos",
+      "bathrooms": "Casas de banho",
+      "houseRules": "Regras da casa",
+      "cancellation": "Política de cancelamento"
+    },
+    "rooms": {
+      "name": "Nome do tipo de quarto",
+      "namePlaceholder": "Ex.: Duplo, Suite",
+      "beds": "Camas",
+      "capacity": "Pessoas por quarto",
+      "unitCount": "Quantos quartos deste tipo",
+      "add": "Adicionar tipo de quarto",
+      "count_one": "{{count}} quarto",
+      "count_other": "{{count}} quartos"
+    },
+    "photos": {
+      "title": "Fotografias",
+      "hint": "JPEG, PNG ou WebP, até 10 MB cada. Pelo menos 3. A primeira é a capa.",
+      "add": "Adicionar fotografias",
+      "cover": "Capa",
+      "makeCover": "Usar como capa"
+    },
+    "missing": {
+      "description": "Escreva uma descrição com pelo menos 30 caracteres.",
+      "address": "Indique a morada.",
+      "photos": "Adicione pelo menos 3 fotografias.",
+      "roomTypes": "Adicione pelo menos um tipo de quarto.",
+      "maxGuests": "Indique o número máximo de hóspedes."
+    }
   },
   "admin": {
-    "title": "Administração"
+    "title": "Administração",
+    "pendingListings": "Anúncios por analisar ({{count}})",
+    "nothingPending": "Não há anúncios à espera de análise.",
+    "approve": "Aprovar",
+    "reject": "Recusar",
+    "rejectReason": "Porque é que este anúncio foi recusado? O proprietário vai ver esta mensagem."
   },
   "auth": {
     "title": "Entrar na sua conta",
@@ -84,6 +145,80 @@
       "accountType": {
         "invalid": "Tipo de conta inválido."
       }
+    },
+    "request": {
+      "unreadable": "O pedido não é válido."
+    },
+    "property": {
+      "notFound": "Anúncio não encontrado.",
+      "incomplete": "Falta completar o anúncio:",
+      "type": {
+        "immutable": "O tipo de alojamento não pode ser mudado."
+      },
+      "status": {
+        "notSubmittable": "Este anúncio não pode ser enviado agora.",
+        "notPending": "Este anúncio já não está em análise.",
+        "notDeletable": "Só rascunhos e anúncios recusados podem ser apagados."
+      },
+      "roomTypes": {
+        "notAllowed": "Casas inteiras não têm tipos de quarto."
+      },
+      "photos": {
+        "tooMany": "Máximo de 20 fotografias.",
+        "orderMismatch": "Ordem das fotografias inválida."
+      },
+      "photo": {
+        "empty": "O ficheiro está vazio.",
+        "tooLarge": "Cada fotografia pode ter até 10 MB.",
+        "type": "Use uma imagem JPEG, PNG ou WebP."
+      }
     }
+  },
+  "listing": {
+    "types": {
+      "HOTEL": "Hotel",
+      "GUESTHOUSE": "Pensão / guesthouse",
+      "HOME": "Casa inteira"
+    },
+    "status": {
+      "DRAFT": "Rascunho",
+      "PENDING_REVIEW": "Em análise",
+      "APPROVED": "Publicado",
+      "REJECTED": "Recusado"
+    },
+    "policies": {
+      "FLEXIBLE": "Cancelamento flexível: grátis até 1 dia antes da chegada",
+      "MODERATE": "Cancelamento moderado: grátis até 5 dias antes da chegada",
+      "STRICT": "Cancelamento rigoroso: sem reembolso depois da confirmação"
+    },
+    "amenities": {
+      "WIFI": "Wi-Fi",
+      "AIR_CONDITIONING": "Ar condicionado",
+      "PARKING": "Estacionamento",
+      "POOL": "Piscina",
+      "KITCHEN": "Cozinha",
+      "TV": "Televisão",
+      "HOT_WATER": "Água quente",
+      "GENERATOR": "Gerador",
+      "WATER_TANK": "Reservatório de água",
+      "SECURITY_24H": "Segurança 24h",
+      "BREAKFAST": "Pequeno-almoço",
+      "RESTAURANT": "Restaurante",
+      "WASHING_MACHINE": "Máquina de lavar",
+      "WORKSPACE": "Espaço de trabalho",
+      "SEA_VIEW": "Vista para o mar",
+      "PETS_ALLOWED": "Animais permitidos",
+      "WHEELCHAIR_ACCESS": "Acesso para cadeira de rodas"
+    },
+    "amenitiesTitle": "Comodidades",
+    "rooms": "Quartos",
+    "upTo_one": "até {{count}} pessoa",
+    "upTo_other": "até {{count}} pessoas",
+    "homeSummary": "Até {{guests}} hóspedes · {{bedrooms}} quartos · {{bathrooms}} casas de banho",
+    "rulesTitle": "Regras da casa",
+    "checkIn": "Entrada a partir das {{time}}.",
+    "checkOut": "Saída até às {{time}}.",
+    "payOnArrival": "Paga directamente ao proprietário na chegada.",
+    "notFound": "Este anúncio não existe ou ainda não foi publicado."
   }
 }

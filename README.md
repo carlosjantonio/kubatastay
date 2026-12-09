@@ -45,6 +45,13 @@ The app runs at http://localhost:5173, the API at http://localhost:8080 (`GET /a
 - Admins cannot sign up. Set `ADMIN_EMAIL`, `ADMIN_PHONE` and `ADMIN_PASSWORD` (12+ characters) to create the first admin on startup.
 - Set `JWT_SECRET` (32+ bytes) outside development.
 
+## Listings
+
+- Owners (`HOST` or `PROPERTY_MANAGER`) manage listings under `/api/v1/host/properties`: create a draft, add room types (hotels and guesthouses), upload photos, then `POST /{id}/submit`.
+- Admins review them under `/api/v1/admin/properties` (`/approve`, `/reject` with a reason).
+- `GET /api/v1/public/properties/{id}` shows live listings; photos are served from `/api/v1/public/photos/{id}`.
+- Photos are stored on disk in `PHOTO_DIR` (default `./data/photos`).
+
 ## Tests
 
 Quick tests with mocks, no database or Docker needed:
