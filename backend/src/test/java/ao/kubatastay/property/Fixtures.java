@@ -28,7 +28,7 @@ public final class Fixtures {
 		return new PropertyRequest(type, "Hotel Baía Azul", "Quartos com vista para a baía de Luanda, perto da Marginal.",
 				"Sem festas depois das 22h.", "Luanda", "Luanda", "Ingombota", "Rua Major Kanhangulo 10",
 				new BigDecimal("-8.812345"), new BigDecimal("13.234567"), LocalTime.of(14, 0), LocalTime.of(11, 0),
-				CancellationPolicy.FLEXIBLE, maxGuests, 2, 1, Set.of(Amenity.WIFI, Amenity.GENERATOR));
+				CancellationPolicy.FLEXIBLE, maxGuests, 2, 1, Set.of(Amenity.WIFI, Amenity.GENERATOR), "923 456 789");
 	}
 
 	public static RoomTypeRequest doubleRoom() {

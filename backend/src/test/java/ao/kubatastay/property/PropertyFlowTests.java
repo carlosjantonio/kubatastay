@@ -65,7 +65,7 @@ class PropertyFlowTests {
 					{"type":"HOTEL","title":"Hotel Baía Azul","description":"Quartos com vista para a baía de Luanda, perto da Marginal.",
 					 "province":"Luanda","city":"Luanda","neighbourhood":"Ingombota","address":"Rua Major Kanhangulo 10",
 					 "latitude":-8.812345,"longitude":13.234567,"checkInFrom":"14:00","checkOutUntil":"11:00",
-					 "cancellationPolicy":"FLEXIBLE","amenities":["WIFI","GENERATOR"]}
+					 "cancellationPolicy":"FLEXIBLE","amenities":["WIFI","GENERATOR"],"whatsapp":"923 456 789"}
 					"""))
 			.andExpect(status().isCreated())
 			.andExpect(jsonPath("$.status").value("DRAFT"))
@@ -123,6 +123,7 @@ class PropertyFlowTests {
 			.andExpect(jsonPath("$.roomTypes[0].unitCount").value(4))
 			.andExpect(jsonPath("$.photos.length()").value(Property.MIN_PHOTOS))
 			.andExpect(jsonPath("$.amenities.length()").value(2))
+			.andExpect(jsonPath("$.whatsapp").value("+244923456789"))
 			.andExpect(jsonPath("$.approxLatitude").value(-8.81))
 			.andExpect(jsonPath("$.address").doesNotExist());
 		mvc.perform(get(firstPhotoUrl))

@@ -42,6 +42,8 @@ export interface PropertyInput {
   bedrooms: number | null
   bathrooms: number | null
   amenities: Amenity[]
+  /** Number behind "Book on WhatsApp"; empty or null hides the button. */
+  whatsapp: string | null
 }
 
 export interface Property extends PropertyInput {
@@ -76,6 +78,7 @@ export interface PublicProperty {
   amenities: Amenity[]
   roomTypes: RoomType[]
   photos: Photo[]
+  whatsapp: string | null
 }
 
 export type RoomTypeInput = Omit<RoomType, 'id'>

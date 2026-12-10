@@ -33,5 +33,6 @@ public record PropertyRequest(
 		@Min(1) @Max(50) Integer maxGuests,
 		@Min(0) @Max(50) Integer bedrooms,
 		@Min(0) @Max(50) Integer bathrooms,
-		Set<Amenity> amenities) {
+		Set<Amenity> amenities,
+		@Size(max = 30) String whatsapp) {
 }

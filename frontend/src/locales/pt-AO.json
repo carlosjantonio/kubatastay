@@ -78,7 +78,9 @@
       "bedrooms": "Quartos",
       "bathrooms": "Casas de banho",
       "houseRules": "Regras da casa",
-      "cancellation": "Política de cancelamento"
+      "cancellation": "Política de cancelamento",
+      "whatsapp": "WhatsApp (opcional)",
+      "whatsappHint": "Qualquer visitante pode ver este número e escrever-lhe. Deixe vazio para não mostrar o botão do WhatsApp."
     },
     "rooms": {
       "name": "Nome do tipo de quarto",
@@ -202,6 +204,9 @@
       "roomType": {
         "booked": "Há mais quartos reservados do que esse número.",
         "hasBookings": "Este tipo de quarto tem reservas e não pode ser apagado."
+      },
+      "whatsapp": {
+        "invalid": "O número de WhatsApp não é válido."
       }
     },
     "calendar": {
@@ -437,5 +442,13 @@
       "note": "Nota (opcional)",
       "save": "Guardar reserva"
     }
+  },
+  "whatsapp": {
+    "button": "Reservar pelo WhatsApp",
+    "hello": "Olá! Vi \"{{title}}\" na Kubata Stay e gostaria de reservar.",
+    "room": "Quarto: {{room}}",
+    "dates": "Entrada: {{from}}, saída: {{to}}",
+    "guests": "Hóspedes: {{count}}",
+    "total": "Total indicado: {{total}}"
   }
 }

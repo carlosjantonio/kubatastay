@@ -76,7 +76,7 @@ class SearchFlowTests {
 	private Property live(PropertyType type, String title, String city, String neighbourhood, Integer maxGuests) {
 		Property p = new Property(owner, new PropertyRequest(type, title, "Uma descrição com mais de trinta caracteres.", "",
 				province, city, neighbourhood, "Rua 1", new BigDecimal("-15.196111"), new BigDecimal("12.152222"),
-				LocalTime.of(14, 0), LocalTime.of(11, 0), CancellationPolicy.MODERATE, maxGuests, 3, 2, Set.of()));
+				LocalTime.of(14, 0), LocalTime.of(11, 0), CancellationPolicy.MODERATE, maxGuests, 3, 2, Set.of(), null));
 		if (type.sellsRooms()) {
 			p.addRoomType(new RoomTypeRequest("Duplo", "", 2, "", 2));
 		}
@@ -135,7 +135,7 @@ class SearchFlowTests {
 	@Test
 	void draftsAreNeverFoundAndUnpricedListingsOnlyWithoutDates() {
 		properties.save(new Property(owner, new PropertyRequest(PropertyType.HOME, "Rascunho", "", "", province, "Moçâmedes",
-				null, "", null, null, null, null, null, 2, null, null, Set.of())));
+				null, "", null, null, null, null, null, 2, null, null, Set.of(), null)));
 		live(PropertyType.HOME, "Sem preço", "Moçâmedes", null, 2);
 		assertThat(titles("", null, null, 1, null, null)).containsExactly("Hotel Deserto", "Casa do Mar", "Sem preço");
 		assertThat(titles("", day, day.plusDays(2), 1, null, null)).containsExactly("Hotel Deserto", "Casa do Mar");

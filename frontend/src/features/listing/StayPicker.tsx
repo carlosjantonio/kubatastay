@@ -10,6 +10,7 @@ import { formatKz } from '../calendar/money'
 import type { PublicCalendar, Quote } from '../calendar/types'
 import { RequestToBook } from '../booking/RequestToBook'
 import type { PublicProperty } from './types'
+import { WhatsAppLink } from './WhatsAppLink'
 
 /** The field keeps what is typed, even when empty; the quote uses a whole number in range. */
 const clamp = (text: string, max: number) => Math.min(max, Math.max(1, Math.trunc(Number(text)) || 1))
@@ -84,6 +85,21 @@ export function StayPicker({ listing }: { listing: PublicProperty }) {
   const unit = calendar?.units.find((u) => u.roomTypeId === roomTypeId)
   if (!calendar || !unit) return null
   const nights = new Map(unit.nights.map((n) => [n.date, n]))
+  const roomName = listing.roomTypes.find((r) => r.id === roomTypeId)?.name
+  const whatsapp = listing.whatsapp && (
+    <WhatsAppLink
+      number={listing.whatsapp}
+      title={listing.title}
+      listingId={listing.id}
+      stay={{
+        room: roomName ? `${roomCount} × ${roomName}` : null,
+        checkIn,
+        checkOut,
+        guests: guestCount,
+        total: quote?.available ? quote.total : null,
+      }}
+    />
+  )
   const choosingCheckOut = Boolean(checkIn && !checkOut)
 
   return (
@@ -99,7 +115,7 @@ export function StayPicker({ listing }: { listing: PublicProperty }) {
           </label>
         </div>
       )}
-      {!unit.pricing ? <p className="muted">{t('stay.noPrice')}</p> : (
+      {!unit.pricing ? <><p className="muted">{t('stay.noPrice')}</p>{whatsapp}</> : (
         <>
           <p><strong>{t('stay.from', { price: formatKz(Math.min(unit.pricing.basePrice, unit.pricing.weekendPrice ?? Infinity)) })}</strong></p>
           <p className="hint">{t('stay.pickHint')}</p>
@@ -152,6 +168,7 @@ export function StayPicker({ listing }: { listing: PublicProperty }) {
                   onChanged={() => setRefresh((n) => n + 1)}
                 />
               )}
+              {whatsapp}
               {checkIn && <button type="button" className="link" onClick={clear}>{t('stay.clear')}</button>}
             </div>
           </div>

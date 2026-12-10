@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useNavigate, useParams } from 'react-router'
 import { ApiError, apiDelete, apiGet, apiPost, apiPut, apiUrl } from '../../shared/api/client'
+import { useAuth } from '../auth/AuthContext'
 import { useErrorMessage } from '../auth/useErrorMessage'
 import { StatusBadge } from '../listing/StatusBadge'
 import {
@@ -32,6 +33,7 @@ const EMPTY: PropertyInput = {
   bedrooms: null,
   bathrooms: null,
   amenities: [],
+  whatsapp: null,
 }
 
 const toNumber = (value: string) => (value === '' ? null : Number(value))
@@ -40,9 +42,10 @@ export function PropertyEditorPage() {
   const { propertyId } = useParams()
   const isNew = !propertyId
   const { t } = useTranslation()
+  const { user } = useAuth()
   const navigate = useNavigate()
   const errorMessage = useErrorMessage()
-  const [form, setForm] = useState<PropertyInput>(EMPTY)
+  const [form, setForm] = useState<PropertyInput>(() => ({ ...EMPTY, whatsapp: user?.phone ?? null }))
   const [property, setProperty] = useState<Property | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [missing, setMissing] = useState<string[]>([])
@@ -184,6 +187,11 @@ export function PropertyEditorPage() {
             <input type="time" value={form.checkOutUntil ?? ''} onChange={(e) => set('checkOutUntil', e.target.value || null)} />
           </label>
         </div>
+        <label>
+          {t('host.form.whatsapp')}
+          <input type="tel" value={form.whatsapp ?? ''} onChange={(e) => set('whatsapp', e.target.value)} maxLength={30} placeholder="923 456 789" />
+          <span className="hint">{t('host.form.whatsappHint')}</span>
+        </label>
         {isHome && (
           <div className="grid-3">
             <label>

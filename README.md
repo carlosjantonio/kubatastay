@@ -70,6 +70,7 @@ The app runs at http://localhost:5173, the API at http://localhost:8080 (`GET /a
 - Unanswered requests lapse after `kubatastay.booking.request-expiry-hours` (24), or at the end of the arrival day if that comes first. A job checks every minute.
 - The guest sees the address and the owner's phone, and the owner the guest's, only once the booking is confirmed.
 - Owners write down WhatsApp and phone bookings with `POST /api/v1/host/properties/{id}/bookings`.
+- "Book on WhatsApp" uses the listing's own `whatsapp` number, which is public. Such a booking is only known to the app once the owner writes it down.
 - Emails are sent in the background after the change is saved. Set `MAIL_HOST`, `MAIL_PORT` and `MAIL_FROM` outside development. The texts are in `backend/src/main/resources/i18n/`.
 
 ## Tests
