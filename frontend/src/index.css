@@ -98,6 +98,19 @@ button.danger { color: #b91c1c; }
 .price-pin { width: auto !important; height: auto !important; }
 .price-pin span { display: block; width: max-content; transform: translate(-50%, -50%); padding: 0.25rem 0.5rem; border-radius: 999px; background: #1d4ed8; color: #fff; font: 600 0.8rem system-ui, sans-serif; box-shadow: 0 1px 4px rgb(0 0 0 / 0.4); }
 .price-pin:hover span, .price-pin:focus-visible span { background: #1f2328; }
+.form textarea { padding: 0.6rem; font: inherit; border: 1px solid #d1d5db; border-radius: 6px; resize: vertical; }
+.booking { flex-direction: column; gap: 0.4rem; }
+.booking p, .booking-page p { margin: 0.2rem 0; }
+.booking .actions { margin-top: 0.4rem; align-items: flex-start; }
+.booking-page .notice { margin: 0.75rem 0; padding: 0.75rem; border-radius: 6px; background: #f3f4f6; }
+.booking-page .actions { margin-top: 1rem; }
+.booking-requested { background: #fef3c7; }
+.booking-confirmed, .booking-checked_in { background: #dcfce7; }
+.booking-declined, .booking-cancelled, .booking-no_show { background: #fee2e2; }
+.reason-form { flex: 1 1 100%; max-width: 480px; }
+.log-booking { margin: 1rem 0; padding: 1rem; border: 1px solid #e5e7eb; border-radius: 8px; }
+.log-booking h2 { margin: 0; }
+.stay-summary > .button { text-align: center; }
 @media (max-width: 600px) { .gallery { grid-template-columns: 1fr; } .gallery img:first-child { grid-row: auto; } .grid-3 { grid-template-columns: 1fr; } }
 @media (max-width: 700px) { .stay-columns { grid-template-columns: minmax(0, 1fr); } .month-grid { gap: 2px; } .day { min-height: 56px; } .day small { font-size: 0.62rem; } .day .currency { display: none; } }
 @media (max-width: 500px) { .card.result > img, .result .no-photo { width: 110px; height: 90px; } .map { height: 380px; } }

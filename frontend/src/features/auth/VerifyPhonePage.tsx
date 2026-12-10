@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useNavigate } from 'react-router'
+import { useLocation, useNavigate } from 'react-router'
 import { apiPost } from '../../shared/api/client'
 import { useAuth } from './AuthContext'
 import { useErrorMessage } from './useErrorMessage'
@@ -9,6 +9,7 @@ export function VerifyPhonePage() {
   const { t } = useTranslation()
   const { user, refresh } = useAuth()
   const navigate = useNavigate()
+  const next = (useLocation().state as { from?: string } | null)?.from ?? '/'
   const errorMessage = useErrorMessage()
   const [sent, setSent] = useState(false)
   const [code, setCode] = useState('')
@@ -47,7 +48,7 @@ export function VerifyPhonePage() {
     void run(async () => {
       await apiPost('/api/v1/me/phone/verify', { code })
       await refresh()
-      navigate('/', { replace: true })
+      navigate(next, { replace: true })
     })
   }
 
@@ -77,7 +78,7 @@ export function VerifyPhonePage() {
         <div className="form">
           {error && <p className="error" role="alert">{error}</p>}
           <button type="button" onClick={() => void sendCode()} disabled={busy}>{t('verify.send')}</button>
-          <button type="button" className="link" onClick={() => navigate('/')}>{t('verify.later')}</button>
+          <button type="button" className="link" onClick={() => navigate(next)}>{t('verify.later')}</button>
         </div>
       )}
     </section>

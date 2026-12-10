@@ -8,12 +8,13 @@ import { MonthGrid } from '../calendar/MonthGrid'
 import { CellPrice } from '../calendar/CellPrice'
 import { formatKz } from '../calendar/money'
 import type { PublicCalendar, Quote } from '../calendar/types'
+import { RequestToBook } from '../booking/RequestToBook'
 import type { PublicProperty } from './types'
 
 /** The field keeps what is typed, even when empty; the quote uses a whole number in range. */
 const clamp = (text: string, max: number) => Math.min(max, Math.max(1, Math.trunc(Number(text)) || 1))
 
-/** Shows free nights and what a stay costs. Booking itself comes with task 5. */
+/** Shows free nights and what a stay costs, and lets the guest ask for it. */
 export function StayPicker({ listing }: { listing: PublicProperty }) {
   const { t, i18n } = useTranslation()
   const errorMessage = useErrorMessage()
@@ -37,6 +38,8 @@ export function StayPicker({ listing }: { listing: PublicProperty }) {
   const [rooms, setRooms] = useState(params.get('rooms') ?? '1')
   const [quote, setQuote] = useState<Quote | null>(null)
   const [error, setError] = useState<string | null>(null)
+  /** Counts up to ask for prices again after they changed. */
+  const [refresh, setRefresh] = useState(0)
 
   useEffect(() => {
     let current = true
@@ -44,7 +47,7 @@ export function StayPicker({ listing }: { listing: PublicProperty }) {
       .then((c) => current && setCalendar(c))
       .catch((e) => current && setError(errorMessage(e)))
     return () => { current = false }
-  }, [base, month, errorMessage])
+  }, [base, month, refresh, errorMessage])
 
   const guestCount = clamp(guests, 1000)
   const roomCount = isHome ? 1 : clamp(rooms, 100)
@@ -58,7 +61,7 @@ export function StayPicker({ listing }: { listing: PublicProperty }) {
       .then((q) => { if (current) { setQuote(q); setError(null) } })
       .catch((e) => { if (current) { setQuote(null); setError(errorMessage(e)) } })
     return () => { current = false }
-  }, [base, roomTypeId, checkIn, checkOut, guestCount, roomCount, errorMessage])
+  }, [base, roomTypeId, checkIn, checkOut, guestCount, roomCount, refresh, errorMessage])
 
   const clear = () => {
     setCheckIn(null)
@@ -141,6 +144,14 @@ export function StayPicker({ listing }: { listing: PublicProperty }) {
                   </dl>
                 )}
               </div>
+              {quote?.available && quote.total !== null && checkIn && checkOut && (
+                <RequestToBook
+                  stay={{
+                    propertyId: listing.id, roomTypeId, checkIn, checkOut, rooms: roomCount, guests: guestCount, expectedTotal: quote.total,
+                  }}
+                  onChanged={() => setRefresh((n) => n + 1)}
+                />
+              )}
               {checkIn && <button type="button" className="link" onClick={clear}>{t('stay.clear')}</button>}
             </div>
           </div>

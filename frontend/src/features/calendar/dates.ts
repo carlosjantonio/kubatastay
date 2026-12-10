@@ -34,6 +34,12 @@ export const formatDay = (day: string, language: string) =>
 export const formatMonth = (day: string, language: string) =>
   new Intl.DateTimeFormat(language, { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(at(day))
 
+/** A moment in Angola's time, e.g. when a request lapses. */
+export const formatMoment = (iso: string, language: string) =>
+  new Intl.DateTimeFormat(language, {
+    day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Luanda',
+  }).format(new Date(iso))
+
 /** Monday to Sunday, short. 2024-01-01 was a Monday. */
 export const weekdayNames = (language: string) =>
   Array.from({ length: 7 }, (_, i) =>

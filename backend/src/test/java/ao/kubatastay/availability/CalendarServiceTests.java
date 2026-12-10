@@ -52,7 +52,9 @@ class CalendarServiceTests {
 
 	final CalendarDayRepository days = mock();
 
-	final CalendarService service = new CalendarService(properties, pricings, days, CLOCK);
+	final BookedRooms bookedRooms = mock();
+
+	final CalendarService service = new CalendarService(properties, pricings, days, bookedRooms, CLOCK);
 
 	@BeforeEach
 	void listing() {

@@ -52,7 +52,7 @@ export function LoginPage() {
         <button type="submit" disabled={busy}>{t('auth.login')}</button>
       </form>
       <p>
-        {t('auth.noAccount')} <Link to="/register">{t('auth.register')}</Link>
+        {t('auth.noAccount')} <Link to="/register" state={location.state}>{t('auth.register')}</Link>
       </p>
     </section>
   )

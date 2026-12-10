@@ -17,6 +17,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import ao.kubatastay.availability.BookedRooms.Booked;
 import ao.kubatastay.availability.QuoteResponse.NightPrice;
 import ao.kubatastay.availability.QuoteResponse.Reason;
 import ao.kubatastay.common.web.ApiException;
@@ -44,13 +45,16 @@ public class CalendarService {
 
 	private final CalendarDayRepository days;
 
+	private final BookedRooms bookedRooms;
+
 	private final Clock clock;
 
 	CalendarService(PropertyRepository properties, UnitPricingRepository pricings, CalendarDayRepository days,
-			Clock clock) {
+			BookedRooms bookedRooms, Clock clock) {
 		this.properties = properties;
 		this.pricings = pricings;
 		this.days = days;
+		this.bookedRooms = bookedRooms;
 		this.clock = clock;
 	}
 
@@ -66,9 +70,11 @@ public class CalendarService {
 		requireRange(from, to);
 		List<UnitPricing> prices = pricings.findByPropertyId(propertyId);
 		List<CalendarDay> changes = days.findByPropertyIdAndDayBetween(propertyId, from, to);
+		List<Booked> booked = bookedRooms.find(List.of(propertyId), from, to);
 		return new CalendarResponse(CURRENCY, today(), from, to, units(property).stream()
 			.map(u -> new CalendarResponse.Unit(u.roomTypeId(), u.name(), u.unitCount(),
-					CalendarResponse.Pricing.from(pricingOf(u, prices)), calendar(u, prices, changes).nights(from, to)))
+					CalendarResponse.Pricing.from(pricingOf(u, prices)),
+					calendar(u, prices, changes, booked).nights(from, to)))
 			.toList());
 	}
 
@@ -122,10 +128,11 @@ public class CalendarService {
 		requireRange(from, to);
 		List<UnitPricing> prices = pricings.findByPropertyId(propertyId);
 		List<CalendarDay> changes = days.findByPropertyIdAndDayBetween(propertyId, from, to);
+		List<Booked> booked = bookedRooms.find(List.of(propertyId), from, to);
 		return new PublicCalendarResponse(CURRENCY, today(), from, to, units(property).stream()
 			.map(u -> new PublicCalendarResponse.Unit(u.roomTypeId(), u.name(),
 					CalendarResponse.Pricing.from(pricingOf(u, prices)),
-					calendar(u, prices, changes).nights(from, to)
+					calendar(u, prices, changes, booked).nights(from, to)
 						.stream()
 						.map(PublicCalendarResponse.Night::from)
 						.toList()))
@@ -142,7 +149,8 @@ public class CalendarService {
 		List<UnitPricing> prices = pricings.findByPropertyId(propertyId);
 		UnitPricing pricing = pricingOf(unit, prices);
 		Stay stay = stay(unit, pricing, calendar(unit, prices,
-				days.findByPropertyIdAndDayBetween(propertyId, checkIn, lastNight))
+				days.findByPropertyIdAndDayBetween(propertyId, checkIn, lastNight),
+				bookedRooms.find(List.of(propertyId), checkIn, lastNight))
 			.nights(checkIn, lastNight), rooms, guests);
 		return new QuoteResponse(roomTypeId, checkIn, checkOut, rooms, guests, stay.reason() == null, stay.reason(),
 				pricing == null ? 1 : pricing.getMinStay(),
@@ -198,11 +206,16 @@ public class CalendarService {
 				: days.findByPropertyIdInAndDayBetween(ids, checkIn, checkOut.minusDays(1))
 					.stream()
 					.collect(Collectors.groupingBy(CalendarDay::getPropertyId));
+		Map<UUID, List<Booked>> booked = checkIn == null ? Map.of()
+				: bookedRooms.find(ids, checkIn, checkOut.minusDays(1))
+					.stream()
+					.collect(Collectors.groupingBy(Booked::propertyId));
 
 		Map<UUID, Offer> cheapest = new HashMap<>();
 		for (Candidate c : candidates) {
 			Offer offer = offer(c, prices.getOrDefault(c.propertyId(), List.of()),
-					changes.getOrDefault(c.propertyId(), List.of()), filter);
+					changes.getOrDefault(c.propertyId(), List.of()), booked.getOrDefault(c.propertyId(), List.of()),
+					filter);
 			if (offer != null) {
 				cheapest.merge(c.propertyId(), offer, BinaryOperator.minBy(
 						Comparator.comparing(Offer::nightlyPrice, Comparator.nullsLast(Comparator.naturalOrder()))));
@@ -212,7 +225,8 @@ public class CalendarService {
 	}
 
 	/** null when the unit does not fit the search. */
-	private Offer offer(Candidate c, List<UnitPricing> prices, List<CalendarDay> changes, OfferFilter filter) {
+	private Offer offer(Candidate c, List<UnitPricing> prices, List<CalendarDay> changes, List<Booked> booked,
+			OfferFilter filter) {
 		int rooms = c.capacity() == null ? 1 : Math.ceilDiv(filter.guests(), c.capacity());
 		if (rooms > c.unitCount()) {
 			return null;
@@ -223,7 +237,7 @@ public class CalendarService {
 		Long total = null;
 		if (filter.checkIn() != null) {
 			LocalDate lastNight = filter.checkOut().minusDays(1);
-			Stay stay = stay(unit, pricing, calendar(unit, prices, changes).nights(filter.checkIn(), lastNight), rooms,
+			Stay stay = stay(unit, pricing, calendar(unit, prices, changes, booked).nights(filter.checkIn(), lastNight), rooms,
 					filter.guests());
 			if (stay.reason() != null) {
 				return null;
@@ -310,9 +324,11 @@ public class CalendarService {
 			.orElse(null);
 	}
 
-	private static UnitCalendar calendar(Unit unit, List<UnitPricing> prices, List<CalendarDay> changes) {
+	private static UnitCalendar calendar(Unit unit, List<UnitPricing> prices, List<CalendarDay> changes,
+			List<Booked> booked) {
 		return new UnitCalendar(pricingOf(unit, prices), unit.unitCount(),
-				changes.stream().filter(c -> Objects.equals(c.getRoomTypeId(), unit.roomTypeId())).toList());
+				changes.stream().filter(c -> Objects.equals(c.getRoomTypeId(), unit.roomTypeId())).toList(),
+				booked.stream().filter(b -> Objects.equals(b.roomTypeId(), unit.roomTypeId())).toList());
 	}
 
 	private Property owned(UUID ownerId, UUID propertyId) {

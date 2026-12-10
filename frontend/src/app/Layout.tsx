@@ -14,7 +14,9 @@ export function Layout() {
         <Link to="/" className="brand">{t('app.name')}</Link>
         <nav className="nav">
           <Link to="/">{t('nav.search')}</Link>
+          {user && <Link to="/bookings">{t('nav.trips')}</Link>}
           {isOwner && <Link to="/host">{t('nav.dashboard')}</Link>}
+          {isOwner && <Link to="/host/bookings">{t('nav.received')}</Link>}
           {user?.roles.includes('ADMIN') && <Link to="/admin">{t('nav.admin')}</Link>}
           {user ? (
             <>
