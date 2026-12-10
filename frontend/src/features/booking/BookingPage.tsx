@@ -4,6 +4,7 @@ import { Link, useParams } from 'react-router'
 import { apiGet, apiPost } from '../../shared/api/client'
 import { useErrorMessage } from '../auth/useErrorMessage'
 import { formatMoment } from '../calendar/dates'
+import { MessageButton } from '../messaging/MessageButton'
 import { BookingBadge } from './BookingBadge'
 import { ReasonForm } from './ReasonForm'
 import { StaySummary } from './StaySummary'
@@ -66,16 +67,17 @@ export function BookingPage() {
           )}
           {booking.message && <p className="pre">{t('booking.yourMessage')}: {booking.message}</p>}
           <p className="muted">{t(`listing.policies.${booking.cancellationPolicy}`)}</p>
-          {(booking.status === 'REQUESTED' || booking.status === 'CONFIRMED') && (
-            <div className="actions">
+          <div className="actions">
+            <MessageButton about={{ bookingId: booking.id }} label={t('messages.toOwner')} />
+            {(booking.status === 'REQUESTED' || booking.status === 'CONFIRMED') && (
               <ReasonForm
                 action={t(booking.status === 'REQUESTED' ? 'booking.withdraw' : 'booking.cancel')}
                 hint={t('booking.reasonForHost')}
                 busy={busy}
                 onSubmit={(reason) => void cancel(reason)}
               />
-            </div>
-          )}
+            )}
+          </div>
         </>
       )}
     </section>

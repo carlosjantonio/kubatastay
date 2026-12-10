@@ -25,6 +25,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import ao.kubatastay.availability.CalendarService;
 import ao.kubatastay.booking.BookingService;
 import ao.kubatastay.common.config.SecurityConfig;
+import ao.kubatastay.messaging.MessagingService;
 import ao.kubatastay.notification.SmsSender;
 import ao.kubatastay.property.PropertyService;
 import ao.kubatastay.search.SearchService;
@@ -57,7 +58,7 @@ class ApiWebLayerTests {
 	@MockitoBean
 	SmsSender sms;
 
-	/** Not used here; the booking, calendar, listing and search controllers in the same web slice need these. */
+	/** Not used here; the booking, calendar, listing, messaging and search controllers in the same web slice need these. */
 	@MockitoBean
 	CalendarService calendarService;
 
@@ -69,6 +70,9 @@ class ApiWebLayerTests {
 
 	@MockitoBean
 	BookingService bookingService;
+
+	@MockitoBean
+	MessagingService messagingService;
 
 	@Test
 	void pingIsPublic() throws Exception {

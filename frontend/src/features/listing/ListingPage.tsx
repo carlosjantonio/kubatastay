@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useParams } from 'react-router'
 import { apiGet, apiUrl } from '../../shared/api/client'
+import { MessageButton } from '../messaging/MessageButton'
 import { StayPicker } from './StayPicker'
 import type { PublicProperty } from './types'
 
@@ -56,6 +57,11 @@ export function ListingPage() {
       )}
 
       <StayPicker listing={listing} />
+
+      <section>
+        <h2>{t('messages.questions')}</h2>
+        <MessageButton about={{ propertyId: listing.id }} label={t('messages.toOwner')} />
+      </section>
 
       {listing.amenities.length > 0 && (
         <section>

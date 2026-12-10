@@ -112,6 +112,25 @@ button.danger { color: #b91c1c; }
 .log-booking h2 { margin: 0; }
 .stay-summary > .button { text-align: center; }
 .button.whatsapp { background: #0f7a5a; }
+.button.secondary { background: #e5e7eb; color: #1f2328; }
+.count { display: inline-block; min-width: 1.25rem; margin-left: 0.3rem; padding: 0.1rem 0.35rem; border-radius: 999px; background: #b91c1c; color: #fff; font-size: 0.75rem; text-align: center; }
+.conversation { align-items: center; }
+.conversation > img, .conversation > .no-photo { width: 72px; height: 54px; }
+.conversation > div:not(.no-photo) { flex: 1; min-width: 0; }
+.conversation p { margin: 0.15rem 0; }
+.conversation.unread .excerpt, .conversation.unread a { font-weight: 700; }
+.excerpt { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chat { max-width: 680px; margin: 0 auto; }
+.chat h1 { margin-bottom: 0; }
+.chat > p { margin: 0.3rem 0; }
+.messages { display: flex; flex-direction: column; gap: 0.5rem; height: 50vh; min-height: 220px; margin: 0.75rem 0; padding: 0.75rem; overflow-y: auto; list-style: none; border: 1px solid #e5e7eb; border-radius: 8px; }
+.messages .mine, .messages .theirs { max-width: 80%; padding: 0.5rem 0.75rem; border-radius: 10px; overflow-wrap: anywhere; }
+.messages .mine { align-self: flex-end; background: #dbeafe; }
+.messages .theirs { align-self: flex-start; background: #f3f4f6; }
+.messages li p { margin: 0; }
+.messages .older { align-self: center; }
+.chat-form { flex-direction: row; align-items: flex-end; }
+.chat-form textarea { flex: 1; resize: none; }
 @media (max-width: 600px) { .gallery { grid-template-columns: 1fr; } .gallery img:first-child { grid-row: auto; } .grid-3 { grid-template-columns: 1fr; } }
 @media (max-width: 700px) { .stay-columns { grid-template-columns: minmax(0, 1fr); } .month-grid { gap: 2px; } .day { min-height: 56px; } .day small { font-size: 0.62rem; } .day .currency { display: none; } }
 @media (max-width: 500px) { .card.result > img, .result .no-photo { width: 110px; height: 90px; } .map { height: 380px; } }

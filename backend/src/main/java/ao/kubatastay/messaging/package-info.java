@@ -1,2 +1,2 @@
-/** Guest and owner chat, WhatsApp handoff links. */
+/** Chat between guests and owners. */
 package ao.kubatastay.messaging;

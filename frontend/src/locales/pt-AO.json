@@ -11,7 +11,8 @@
     "admin": "Administração",
     "logout": "Sair",
     "trips": "As minhas reservas",
-    "received": "Reservas recebidas"
+    "received": "Reservas recebidas",
+    "messages": "Mensagens"
   },
   "search": {
     "title": "Para onde vai?",
@@ -256,6 +257,16 @@
       "total": {
         "required": "Indique o total, porque não há preço definido."
       }
+    },
+    "messaging": {
+      "notFound": "Conversa não encontrada.",
+      "ownListing": "Este anúncio é seu.",
+      "phone": {
+        "unverified": "Confirme o seu telefone para enviar mensagens."
+      },
+      "guest": {
+        "noAccount": "Este hóspede não tem conta na aplicação."
+      }
     }
   },
   "listing": {
@@ -450,5 +461,21 @@
     "dates": "Entrada: {{from}}, saída: {{to}}",
     "guests": "Hóspedes: {{count}}",
     "total": "Total indicado: {{total}}"
+  },
+  "messages": {
+    "none": "Ainda não tem mensagens. Pode escrever ao proprietário a partir de um anúncio ou de uma reserva.",
+    "unread_one": "{{count}} conversa por ler",
+    "unread_other": "{{count}} conversas por ler",
+    "new_one": "{{count}} mensagem nova",
+    "new_other": "{{count}} mensagens novas",
+    "questions": "Tem perguntas?",
+    "toOwner": "Enviar mensagem ao proprietário",
+    "toGuest": "Enviar mensagem ao hóspede",
+    "loginFirst": "Entrar para enviar mensagem",
+    "verifyFirst": "Confirmar telefone para enviar mensagem",
+    "empty": "Escreva a primeira mensagem.",
+    "older": "Ver mensagens anteriores",
+    "write": "Escreva uma mensagem",
+    "send": "Enviar"
   }
 }

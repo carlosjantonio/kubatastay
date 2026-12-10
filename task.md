@@ -35,8 +35,9 @@ Build order for the Kubata Stay MVP. Full scope is in the [product plan](https:/
   "Book on WhatsApp" on each listing opens a chat with the owner and a pre-filled message.
   Done 2026-12-10: optional WhatsApp number per listing, filled in with the owner's phone on new listings and checked for a valid format; without one there is no button. The message names the listing, room, dates, guests and total chosen so far, and links to the listing. No account needed. 142 backend tests (118 mock, 24 with database).
 
-- [ ] **7. In-app messaging**
+- [x] **7. In-app messaging**
   Chat between guest and host about a listing or booking.
+  Done 2026-12-10: one conversation per guest and listing, opened from the listing (phone check first) or from a booking by either side; bookings shown on top; new messages appear within a few seconds on an open chat; unread count in the menu; one email when a message stays unread for 2 minutes, and no more until it is read. 155 backend tests (127 mock, 28 with database).
 
 - [ ] **8. Reviews**
   Two-way reviews after a completed stay, 1 to 5 stars plus text, 14-day window, hidden until both submit or the window closes. Host can post one public reply.
@@ -68,4 +69,6 @@ Build order for the Kubata Stay MVP. Full scope is in the [product plan](https:/
 - An email that fails to send is only logged; add retries (task 5).
 - Let people choose their language; every account is saved as pt-AO, so emails are always in Portuguese (task 5).
 - Listings made before task 6 have no WhatsApp number until their owner adds one (task 6).
+- Let people block or report someone in a chat, and limit how many messages one person can send (task 7, before launch).
+- Open chats ask the server for news every 4 seconds; move to push (WebSocket or server-sent events) if many people chat at once (task 7).
 - Cancelling ignores the cancellation policy, because nothing is paid through the app yet (task 5).

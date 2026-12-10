@@ -11,7 +11,8 @@
     "admin": "Admin",
     "logout": "Log out",
     "trips": "My bookings",
-    "received": "Bookings received"
+    "received": "Bookings received",
+    "messages": "Messages"
   },
   "search": {
     "title": "Where are you going?",
@@ -256,6 +257,16 @@
       "total": {
         "required": "Give the total, because no price is set."
       }
+    },
+    "messaging": {
+      "notFound": "Conversation not found.",
+      "ownListing": "This is your own listing.",
+      "phone": {
+        "unverified": "Verify your phone to send messages."
+      },
+      "guest": {
+        "noAccount": "This guest has no account in the app."
+      }
     }
   },
   "listing": {
@@ -450,5 +461,21 @@
     "dates": "Check-in: {{from}}, check-out: {{to}}",
     "guests": "Guests: {{count}}",
     "total": "Total shown: {{total}}"
+  },
+  "messages": {
+    "none": "No messages yet. You can write to an owner from a listing or a booking.",
+    "unread_one": "{{count}} unread conversation",
+    "unread_other": "{{count}} unread conversations",
+    "new_one": "{{count}} new message",
+    "new_other": "{{count}} new messages",
+    "questions": "Any questions?",
+    "toOwner": "Message the owner",
+    "toGuest": "Message the guest",
+    "loginFirst": "Log in to send a message",
+    "verifyFirst": "Verify your phone to send a message",
+    "empty": "Write the first message.",
+    "older": "Show earlier messages",
+    "write": "Write a message",
+    "send": "Send"
   }
 }

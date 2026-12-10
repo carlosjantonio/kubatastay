@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { Link, Outlet } from 'react-router'
 import { useAuth } from '../features/auth/AuthContext'
+import { MessagesLink } from '../features/messaging/MessagesLink'
 
 export function Layout() {
   const { t, i18n } = useTranslation()
@@ -15,6 +16,7 @@ export function Layout() {
         <nav className="nav">
           <Link to="/">{t('nav.search')}</Link>
           {user && <Link to="/bookings">{t('nav.trips')}</Link>}
+          {user && <MessagesLink />}
           {isOwner && <Link to="/host">{t('nav.dashboard')}</Link>}
           {isOwner && <Link to="/host/bookings">{t('nav.received')}</Link>}
           {user?.roles.includes('ADMIN') && <Link to="/admin">{t('nav.admin')}</Link>}
