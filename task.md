@@ -31,8 +31,9 @@ Build order for the Kubata Stay MVP. Full scope is in the [product plan](https:/
   Guest requests to book; the owner confirms or declines in the app; confirmation email to guest and owner. Unanswered requests expire after 24 hours and the guest is emailed. States: requested, confirmed, checked in, completed, declined, expired, no-show, cancelled. No double booking (date-range exclusion constraint). Owners can log WhatsApp or phone bookings themselves.
   Done 2026-12-10: request from the listing page (sign-up and phone check on the way keep the chosen stay); owners confirm, decline, cancel, check in, mark no-shows and end stays; requests lapse after 24 hours or at the end of the arrival day, whichever is first; emails in the background for each step; address and phone numbers shared only once confirmed; confirmed stays leave the calendar and search; PostgreSQL refuses two stays in one room. Pages for guests and owners. 141 backend tests (117 mock, 24 with database).
 
-- [ ] **6. WhatsApp button**
+- [x] **6. WhatsApp button**
   "Book on WhatsApp" on each listing opens a chat with the owner and a pre-filled message.
+  Done 2026-12-10: optional WhatsApp number per listing, filled in with the owner's phone on new listings and checked for a valid format; without one there is no button. The message names the listing, room, dates, guests and total chosen so far, and links to the listing. No account needed. 142 backend tests (118 mock, 24 with database).
 
 - [ ] **7. In-app messaging**
   Chat between guest and host about a listing or booking.
@@ -66,4 +67,5 @@ Build order for the Kubata Stay MVP. Full scope is in the [product plan](https:/
 - Pick an email provider and sending domain before launch; emails go to Mailpit for now (task 5).
 - An email that fails to send is only logged; add retries (task 5).
 - Let people choose their language; every account is saved as pt-AO, so emails are always in Portuguese (task 5).
+- Listings made before task 6 have no WhatsApp number until their owner adds one (task 6).
 - Cancelling ignores the cancellation policy, because nothing is paid through the app yet (task 5).

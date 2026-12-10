@@ -78,7 +78,9 @@
       "bedrooms": "Bedrooms",
       "bathrooms": "Bathrooms",
       "houseRules": "House rules",
-      "cancellation": "Cancellation policy"
+      "cancellation": "Cancellation policy",
+      "whatsapp": "WhatsApp (optional)",
+      "whatsappHint": "Any visitor can see this number and write to you. Leave it empty to hide the WhatsApp button."
     },
     "rooms": {
       "name": "Room type name",
@@ -202,6 +204,9 @@
       "roomType": {
         "booked": "More rooms than that are already booked.",
         "hasBookings": "This room type has bookings and can't be deleted."
+      },
+      "whatsapp": {
+        "invalid": "The WhatsApp number is not valid."
       }
     },
     "calendar": {
@@ -437,5 +442,13 @@
       "note": "Note (optional)",
       "save": "Save booking"
     }
+  },
+  "whatsapp": {
+    "button": "Book on WhatsApp",
+    "hello": "Hello! I saw \"{{title}}\" on Kubata Stay and would like to book.",
+    "room": "Room: {{room}}",
+    "dates": "Check-in: {{from}}, check-out: {{to}}",
+    "guests": "Guests: {{count}}",
+    "total": "Total shown: {{total}}"
   }
 }

@@ -26,6 +26,26 @@ class PropertyTests {
 	}
 
 	@Test
+	void whatsappNumberIsOptionalAndKeepsItsCountryCode() {
+		Property p = new Property(owner, Fixtures.hotel());
+		assertThat(p.getWhatsapp()).isEqualTo("+244923456789");
+		assertThat(PublicPropertyResponse.from(p).whatsapp()).isEqualTo("+244923456789");
+		p.update(withWhatsapp("  "));
+		assertThat(p.getWhatsapp()).isNull();
+		p.update(withWhatsapp("+351 912 345 678"));
+		assertThat(p.getWhatsapp()).isEqualTo("+351912345678");
+		assertThatThrownBy(() -> p.update(withWhatsapp("12345"))).isInstanceOfSatisfying(ApiException.class,
+				ex -> assertThat(ex.getCode()).isEqualTo("property.whatsapp.invalid"));
+	}
+
+	private static PropertyRequest withWhatsapp(String number) {
+		PropertyRequest r = Fixtures.hotel();
+		return new PropertyRequest(r.type(), r.title(), r.description(), r.houseRules(), r.province(), r.city(),
+				r.neighbourhood(), r.address(), r.latitude(), r.longitude(), r.checkInFrom(), r.checkOutUntil(),
+				r.cancellationPolicy(), r.maxGuests(), r.bedrooms(), r.bathrooms(), r.amenities(), number);
+	}
+
+	@Test
 	void hotelIgnoresHomeOnlyFields() {
 		Property p = new Property(owner, Fixtures.request(PropertyType.HOTEL, 6));
 		assertThat(p.getMaxGuests()).isNull();

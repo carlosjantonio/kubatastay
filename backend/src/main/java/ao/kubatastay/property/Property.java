@@ -28,6 +28,7 @@ import jakarta.persistence.Table;
 import org.springframework.http.HttpStatus;
 
 import ao.kubatastay.common.web.ApiException;
+import ao.kubatastay.user.PhoneNumbers;
 
 /** A listing: a hotel or guesthouse with room types, or a whole home. */
 @Entity
@@ -100,6 +101,8 @@ public class Property {
 	@Enumerated(EnumType.STRING)
 	private Set<Amenity> amenities = EnumSet.noneOf(Amenity.class);
 
+	private String whatsapp;
+
 	@OneToMany(mappedBy = "property", cascade = CascadeType.ALL, orphanRemoval = true)
 	@OrderBy("createdAt")
 	private List<RoomType> roomTypes = new ArrayList<>();
@@ -149,6 +152,9 @@ public class Property {
 		if (request.type() != type) {
 			throw ApiException.badRequest("property.type.immutable", "A listing's type cannot be changed");
 		}
+		this.whatsapp = request.whatsapp() == null || request.whatsapp().isBlank() ? null
+				: PhoneNumbers.normalize(request.whatsapp())
+					.orElseThrow(() -> ApiException.badRequest("property.whatsapp.invalid", "WhatsApp number is not valid"));
 		this.title = request.title().trim();
 		this.description = trimOrEmpty(request.description());
 		this.houseRules = trimOrEmpty(request.houseRules());
@@ -362,6 +368,11 @@ public class Property {
 
 	public Integer getBathrooms() {
 		return bathrooms;
+	}
+
+	/** With country code. Public, unlike the owner's phone; null when the owner does not want WhatsApp. */
+	public String getWhatsapp() {
+		return whatsapp;
 	}
 
 	public Set<Amenity> getAmenities() {
