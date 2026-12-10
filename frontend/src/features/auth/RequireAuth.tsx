@@ -8,7 +8,7 @@ export function RequireAuth({ children, roles }: { children: ReactNode; roles?: 
   const { user, loading } = useAuth()
   const location = useLocation()
   if (loading) return null
-  if (!user) return <Navigate to="/login" replace state={{ from: location.pathname }} />
+  if (!user) return <Navigate to="/login" replace state={{ from: location.pathname + location.search }} />
   if (roles && !roles.some((role) => user.roles.includes(role))) return <Navigate to="/" replace />
   return children
 }

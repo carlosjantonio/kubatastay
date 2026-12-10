@@ -32,13 +32,16 @@ class PropertyServiceTests {
 	@Mock
 	PhotoStorage storage;
 
+	@Mock
+	RoomTypeBookings bookings;
+
 	PropertyService service;
 
 	final UUID owner = UUID.randomUUID();
 
 	@BeforeEach
 	void setUp() {
-		service = new PropertyService(properties, storage);
+		service = new PropertyService(properties, storage, bookings);
 	}
 
 	@Test
@@ -97,6 +100,22 @@ class PropertyServiceTests {
 		for (PropertyPhoto photo : p.getPhotos()) {
 			verify(storage).delete(photo.getStorageKey());
 		}
+	}
+
+	@Test
+	void roomTypesWithBookingsCannotBeDeletedOrShrunkBelowThem() {
+		Property p = Fixtures.readyHotel(owner);
+		UUID room = p.getRoomTypes().getFirst().getId();
+		when(properties.findByIdAndOwnerId(p.getId(), owner)).thenReturn(Optional.of(p));
+		when(bookings.hasBookings(room)).thenReturn(true);
+		when(bookings.mostRoomsBooked(p.getId(), room)).thenReturn(3);
+
+		assertThatThrownBy(() -> service.deleteRoomType(owner, p.getId(), room)).isInstanceOfSatisfying(
+				ApiException.class, ex -> assertThat(ex.getCode()).isEqualTo("property.roomType.hasBookings"));
+		assertThatThrownBy(() -> service.updateRoomType(owner, p.getId(), room, new RoomTypeRequest("Duplo", "", 2, "", 2)))
+			.isInstanceOfSatisfying(ApiException.class, ex -> assertThat(ex.getCode()).isEqualTo("property.roomType.booked"));
+		assertThat(service.updateRoomType(owner, p.getId(), room, new RoomTypeRequest("Duplo", "", 2, "", 3)).unitCount())
+			.isEqualTo(3);
 	}
 
 	@Test

@@ -9,7 +9,9 @@
     "login": "Log in",
     "dashboard": "My listings",
     "admin": "Admin",
-    "logout": "Log out"
+    "logout": "Log out",
+    "trips": "My bookings",
+    "received": "Bookings received"
   },
   "search": {
     "title": "Where are you going?",
@@ -196,6 +198,10 @@
         "empty": "The file is empty.",
         "tooLarge": "Each photo can be up to 10 MB.",
         "type": "Use a JPEG, PNG or WebP image."
+      },
+      "roomType": {
+        "booked": "More rooms than that are already booked.",
+        "hasBookings": "This room type has bookings and can't be deleted."
       }
     },
     "calendar": {
@@ -224,6 +230,26 @@
     "search": {
       "price": {
         "invalid": "The lowest price is above the highest."
+      }
+    },
+    "booking": {
+      "notFound": "Booking not found.",
+      "unavailable": "These dates are no longer available.",
+      "priceChanged": "The price has changed. Check the new total and send the request again.",
+      "duplicate": "You already have a request or booking here for these dates.",
+      "ownListing": "You can't book your own listing.",
+      "expired": "This request has expired.",
+      "tooEarly": "Only from the check-in day on.",
+      "noRooms": "Not enough free rooms on these dates.",
+      "tooManyGuests": "Too many guests for these rooms.",
+      "phone": {
+        "unverified": "Verify your phone to make bookings."
+      },
+      "status": {
+        "changed": "This booking's status has changed. Refresh the page."
+      },
+      "total": {
+        "required": "Give the total, because no price is set."
       }
     }
   },
@@ -306,7 +332,8 @@
     "openNights": "Open nights",
     "reset": "Back to normal",
     "clear": "Clear selection",
-    "changed": "Changed"
+    "changed": "Changed",
+    "booked": "Booked"
   },
   "stay": {
     "title": "Check price and availability",
@@ -329,6 +356,86 @@
       "NOT_AVAILABLE": "There are no free rooms for all of these nights.",
       "MIN_STAY": "The minimum stay is {{count}} nights.",
       "TOO_MANY_GUESTS": "Too many guests for this option."
+    }
+  },
+  "booking": {
+    "mine": "My bookings",
+    "none": "No bookings yet.",
+    "received": "Bookings received",
+    "message": "Message to the owner (optional)",
+    "request": "Request to book",
+    "requestHint": "You pay nothing yet. The owner has up to 24 hours to answer and we will email you.",
+    "loginFirst": "Log in to request",
+    "verifyFirst": "Verify your phone to request",
+    "guests_one": "{{count}} guest",
+    "guests_other": "{{count}} guests",
+    "status": {
+      "REQUESTED": "Waiting for an answer",
+      "CONFIRMED": "Confirmed",
+      "CHECKED_IN": "Checked in",
+      "COMPLETED": "Completed",
+      "DECLINED": "Declined",
+      "EXPIRED": "Expired",
+      "NO_SHOW": "No-show",
+      "CANCELLED": "Cancelled"
+    },
+    "explain": {
+      "REQUESTED": "Request sent. The owner has until {{until}} to answer. We will email you.",
+      "CONFIRMED": "Your booking is confirmed. Have a good trip!",
+      "CHECKED_IN": "Enjoy your stay!",
+      "COMPLETED": "This stay is over.",
+      "DECLINED": "The owner cannot take this request. You have not paid anything.",
+      "EXPIRED": "The owner did not answer in time. You have not paid anything.",
+      "NO_SHOW": "The owner reported that you did not arrive."
+    },
+    "cancelledBy": {
+      "GUEST": "You cancelled this booking.",
+      "HOST": "The owner cancelled this booking."
+    },
+    "reason": "Reason",
+    "reasonForHost": "Optional. The owner will read this.",
+    "reasonForGuest": "Optional. The guest will read this.",
+    "back": "Back",
+    "arrival": "Your arrival",
+    "address": "Address",
+    "host": "Owner",
+    "yourMessage": "Your message",
+    "withdraw": "Withdraw request",
+    "cancel": "Cancel booking",
+    "confirm": "Confirm",
+    "decline": "Decline",
+    "answerBy": "Answer by {{until}}; after that the request expires.",
+    "checkInGuest": "Guest arrived",
+    "markNoShow": "No-show",
+    "complete": "End stay",
+    "groups": {
+      "requests": "Requests to answer",
+      "current": "Confirmed",
+      "past": "Past"
+    },
+    "empty": {
+      "requests": "No requests waiting.",
+      "current": "No confirmed bookings."
+    },
+    "sources": {
+      "WHATSAPP": "WhatsApp",
+      "PHONE": "Phone",
+      "OTHER": "Other"
+    },
+    "log": {
+      "open": "Add a booking",
+      "title": "Add a booking",
+      "hint": "For bookings agreed on WhatsApp or by phone. It is confirmed at once and the rooms come off the calendar.",
+      "listing": "Listing",
+      "source": "How they booked",
+      "guestName": "Guest name",
+      "guestPhone": "Phone (optional)",
+      "guestEmail": "Email (optional)",
+      "emailHint": "If filled in, the guest gets the confirmation.",
+      "total": "Agreed total (Kz)",
+      "totalHint": "Empty uses the calendar price.",
+      "note": "Note (optional)",
+      "save": "Save booking"
     }
   }
 }

@@ -202,7 +202,7 @@ function Nights({ unit, today, month, onMonth, base, run }: NightsProps) {
           const night = nights.get(d)
           if (!night) return {}
           const closed = night.availableUnits === 0
-          const state = closed ? t('calendar.closed') : unit.unitCount > 1 ? t('calendar.free', { count: night.availableUnits }) : ''
+          const state = closed ? t(night.bookedUnits > 0 ? 'calendar.booked' : 'calendar.closed') : unit.unitCount > 1 ? t('calendar.free', { count: night.availableUnits }) : ''
           const cost = night.price === null ? '' : formatKz(night.price)
           return {
             className: `${closed ? 'closed' : ''}${night.changed ? ' changed' : ''}`,

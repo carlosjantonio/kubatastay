@@ -64,6 +64,14 @@ The app runs at http://localhost:5173, the API at http://localhost:8080 (`GET /a
 - `GET /api/v1/public/search` finds live listings. All parameters are optional: `q` (city, neighbourhood or province, commas between parts), `checkIn` and `checkOut` (both or neither), `guests`, `type` (`ROOM` or `HOME`), `minPrice` and `maxPrice` (per night, for all rooms the guests need), `page`, `size`.
 - The map uses Leaflet with OpenStreetMap's public tiles and needs internet access. Pins are rounded to about 1 km.
 
+## Bookings
+
+- A guest's request (`POST /api/v1/bookings`) holds no rooms. When the owner confirms, the rooms leave the calendar. The table `booked_rooms` has an exclusion constraint, so PostgreSQL itself refuses two stays in one room on the same night.
+- Unanswered requests lapse after `kubatastay.booking.request-expiry-hours` (24), or at the end of the arrival day if that comes first. A job checks every minute.
+- The guest sees the address and the owner's phone, and the owner the guest's, only once the booking is confirmed.
+- Owners write down WhatsApp and phone bookings with `POST /api/v1/host/properties/{id}/bookings`.
+- Emails are sent in the background after the change is saved. Set `MAIL_HOST`, `MAIL_PORT` and `MAIL_FROM` outside development. The texts are in `backend/src/main/resources/i18n/`.
+
 ## Tests
 
 Quick tests with mocks, no database or Docker needed:

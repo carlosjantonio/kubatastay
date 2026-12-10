@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link, useNavigate } from 'react-router'
+import { Link, useLocation, useNavigate } from 'react-router'
 import { ApiError } from '../../shared/api/client'
 import { useAuth } from './AuthContext'
 import type { RegisterInput } from './types'
@@ -12,6 +12,8 @@ export function RegisterPage() {
   const { t } = useTranslation()
   const { register } = useAuth()
   const navigate = useNavigate()
+  // Where the visitor was going; kept through login and phone verification.
+  const { state } = useLocation()
   const errorMessage = useErrorMessage()
   const [form, setForm] = useState<RegisterInput>(EMPTY)
   const [error, setError] = useState<string | null>(null)
@@ -28,7 +30,7 @@ export function RegisterPage() {
     setFields({})
     try {
       await register(form)
-      navigate('/verify-phone', { replace: true })
+      navigate('/verify-phone', { replace: true, state })
     } catch (e) {
       setError(errorMessage(e))
       if (e instanceof ApiError) setFields(e.fields)
@@ -95,7 +97,7 @@ export function RegisterPage() {
         <button type="submit" disabled={busy}>{t('auth.register')}</button>
       </form>
       <p>
-        {t('auth.haveAccount')} <Link to="/login">{t('auth.login')}</Link>
+        {t('auth.haveAccount')} <Link to="/login" state={state}>{t('auth.login')}</Link>
       </p>
     </section>
   )

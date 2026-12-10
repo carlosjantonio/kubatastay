@@ -13,7 +13,7 @@ export interface OwnerCalendar {
     name: string
     unitCount: number
     pricing: Pricing | null
-    nights: { date: string; price: number | null; availableUnits: number; changed: boolean }[]
+    nights: { date: string; price: number | null; availableUnits: number; bookedUnits: number; changed: boolean }[]
   }[]
 }
 

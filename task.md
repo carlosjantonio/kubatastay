@@ -27,8 +27,9 @@ Build order for the Kubata Stay MVP. Full scope is in the [product plan](https:/
   By city or neighbourhood, dates, guests, type (room or whole home) and price; list view and map view.
   Done 2026-12-10: search by place (accents and case ignored), dates, guests, room or whole home, and price per night; cheapest first, 20 per page; works out how many rooms a group needs and shows the total for the dates; list and map (Leaflet with OpenStreetMap); the search lives in the address bar and carries its dates and guests to the listing. 110 backend tests (92 mock, 18 with database).
 
-- [ ] **5. Booking requests with confirmation emails**
+- [x] **5. Booking requests with confirmation emails**
   Guest requests to book; the owner confirms or declines in the app; confirmation email to guest and owner. Unanswered requests expire after 24 hours and the guest is emailed. States: requested, confirmed, checked in, completed, declined, expired, no-show, cancelled. No double booking (date-range exclusion constraint). Owners can log WhatsApp or phone bookings themselves.
+  Done 2026-12-10: request from the listing page (sign-up and phone check on the way keep the chosen stay); owners confirm, decline, cancel, check in, mark no-shows and end stays; requests lapse after 24 hours or at the end of the arrival day, whichever is first; emails in the background for each step; address and phone numbers shared only once confirmed; confirmed stays leave the calendar and search; PostgreSQL refuses two stays in one room. Pages for guests and owners. 141 backend tests (117 mock, 24 with database).
 
 - [ ] **6. WhatsApp button**
   "Book on WhatsApp" on each listing opens a chat with the owner and a pre-filled message.
@@ -62,4 +63,7 @@ Build order for the Kubata Stay MVP. Full scope is in the [product plan](https:/
 - Group map pins that overlap (task 4).
 - Search prices every live listing in the chosen place on each request; move that into SQL if it gets slow with thousands of listings (task 4).
 - Let owners pick their location on a map instead of typing coordinates; listings without them are missing from the map (task 4).
-- Room types can be deleted freely; block it once bookings exist (task 2, before task 5).
+- Pick an email provider and sending domain before launch; emails go to Mailpit for now (task 5).
+- An email that fails to send is only logged; add retries (task 5).
+- Let people choose their language; every account is saved as pt-AO, so emails are always in Portuguese (task 5).
+- Cancelling ignores the cancellation policy, because nothing is paid through the app yet (task 5).

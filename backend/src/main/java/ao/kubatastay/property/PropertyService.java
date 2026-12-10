@@ -28,9 +28,12 @@ public class PropertyService {
 
 	private final PhotoStorage storage;
 
-	PropertyService(PropertyRepository properties, PhotoStorage storage) {
+	private final RoomTypeBookings bookings;
+
+	PropertyService(PropertyRepository properties, PhotoStorage storage, RoomTypeBookings bookings) {
 		this.properties = properties;
 		this.storage = storage;
+		this.bookings = bookings;
 	}
 
 	// Owner
@@ -84,13 +87,24 @@ public class PropertyService {
 	@Transactional
 	public RoomTypeResponse updateRoomType(UUID ownerId, UUID propertyId, UUID roomTypeId, RoomTypeRequest request) {
 		RoomType roomType = owned(ownerId, propertyId).findRoomType(roomTypeId).orElseThrow(PropertyService::notFound);
+		if (request.unitCount() < roomType.getUnitCount()) {
+			properties.findAndLock(propertyId);
+			int booked = bookings.mostRoomsBooked(propertyId, roomTypeId);
+			if (request.unitCount() < booked) {
+				throw ApiException.conflict("property.roomType.booked", booked + " rooms are already booked on one night");
+			}
+		}
 		roomType.update(request);
 		return RoomTypeResponse.from(roomType);
 	}
 
 	@Transactional
 	public void deleteRoomType(UUID ownerId, UUID propertyId, UUID roomTypeId) {
-		if (!owned(ownerId, propertyId).removeRoomType(roomTypeId)) {
+		Property property = owned(ownerId, propertyId);
+		if (bookings.hasBookings(roomTypeId)) {
+			throw ApiException.conflict("property.roomType.hasBookings", "This room type has bookings");
+		}
+		if (!property.removeRoomType(roomTypeId)) {
 			throw notFound();
 		}
 	}

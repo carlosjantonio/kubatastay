@@ -9,7 +9,9 @@
     "login": "Entrar",
     "dashboard": "Os meus anúncios",
     "admin": "Administração",
-    "logout": "Sair"
+    "logout": "Sair",
+    "trips": "As minhas reservas",
+    "received": "Reservas recebidas"
   },
   "search": {
     "title": "Para onde vai?",
@@ -196,6 +198,10 @@
         "empty": "O ficheiro está vazio.",
         "tooLarge": "Cada fotografia pode ter até 10 MB.",
         "type": "Use uma imagem JPEG, PNG ou WebP."
+      },
+      "roomType": {
+        "booked": "Há mais quartos reservados do que esse número.",
+        "hasBookings": "Este tipo de quarto tem reservas e não pode ser apagado."
       }
     },
     "calendar": {
@@ -224,6 +230,26 @@
     "search": {
       "price": {
         "invalid": "O preço mínimo é maior do que o máximo."
+      }
+    },
+    "booking": {
+      "notFound": "Reserva não encontrada.",
+      "unavailable": "Estas datas já não estão disponíveis.",
+      "priceChanged": "O preço mudou entretanto. Veja o novo total e peça outra vez.",
+      "duplicate": "Já tem um pedido ou reserva aqui para estas datas.",
+      "ownListing": "Não pode reservar o seu próprio alojamento.",
+      "expired": "Este pedido já expirou.",
+      "tooEarly": "Só a partir do dia de entrada.",
+      "noRooms": "Não há quartos livres suficientes nestas datas.",
+      "tooManyGuests": "São demasiados hóspedes para estes quartos.",
+      "phone": {
+        "unverified": "Confirme o seu telefone para poder reservar."
+      },
+      "status": {
+        "changed": "O estado desta reserva mudou. Actualize a página."
+      },
+      "total": {
+        "required": "Indique o total, porque não há preço definido."
       }
     }
   },
@@ -306,7 +332,8 @@
     "openNights": "Abrir noites",
     "reset": "Repor valores normais",
     "clear": "Limpar selecção",
-    "changed": "Alterado"
+    "changed": "Alterado",
+    "booked": "Reservado"
   },
   "stay": {
     "title": "Ver preço e disponibilidade",
@@ -329,6 +356,86 @@
       "NOT_AVAILABLE": "Não há quartos livres em todas estas noites.",
       "MIN_STAY": "A estadia mínima é de {{count}} noites.",
       "TOO_MANY_GUESTS": "São demasiados hóspedes para esta opção."
+    }
+  },
+  "booking": {
+    "mine": "As minhas reservas",
+    "none": "Ainda não tem reservas.",
+    "received": "Reservas recebidas",
+    "message": "Mensagem ao proprietário (opcional)",
+    "request": "Pedir reserva",
+    "requestHint": "Ainda não paga nada. O proprietário tem até 24 horas para responder e avisamos por email.",
+    "loginFirst": "Entrar para pedir reserva",
+    "verifyFirst": "Confirmar telefone para pedir reserva",
+    "guests_one": "{{count}} hóspede",
+    "guests_other": "{{count}} hóspedes",
+    "status": {
+      "REQUESTED": "À espera de resposta",
+      "CONFIRMED": "Confirmada",
+      "CHECKED_IN": "Hospedado",
+      "COMPLETED": "Concluída",
+      "DECLINED": "Recusada",
+      "EXPIRED": "Expirada",
+      "NO_SHOW": "Não compareceu",
+      "CANCELLED": "Cancelada"
+    },
+    "explain": {
+      "REQUESTED": "Pedido enviado. O proprietário tem até {{until}} para responder. Avisamos por email.",
+      "CONFIRMED": "A sua reserva está confirmada. Boa viagem!",
+      "CHECKED_IN": "Boa estadia!",
+      "COMPLETED": "Esta estadia terminou.",
+      "DECLINED": "O proprietário não pode receber este pedido. Não pagou nada.",
+      "EXPIRED": "O proprietário não respondeu a tempo. Não pagou nada.",
+      "NO_SHOW": "O proprietário indicou que não compareceu."
+    },
+    "cancelledBy": {
+      "GUEST": "Cancelou esta reserva.",
+      "HOST": "O proprietário cancelou esta reserva."
+    },
+    "reason": "Motivo",
+    "reasonForHost": "Opcional. O proprietário vai ler esta mensagem.",
+    "reasonForGuest": "Opcional. O hóspede vai ler esta mensagem.",
+    "back": "Voltar",
+    "arrival": "A sua chegada",
+    "address": "Morada",
+    "host": "Proprietário",
+    "yourMessage": "A sua mensagem",
+    "withdraw": "Retirar pedido",
+    "cancel": "Cancelar reserva",
+    "confirm": "Confirmar",
+    "decline": "Recusar",
+    "answerBy": "Responda até {{until}}; depois o pedido expira.",
+    "checkInGuest": "Hóspede chegou",
+    "markNoShow": "Não compareceu",
+    "complete": "Terminar estadia",
+    "groups": {
+      "requests": "Pedidos por responder",
+      "current": "Confirmadas",
+      "past": "Anteriores"
+    },
+    "empty": {
+      "requests": "Nenhum pedido à espera.",
+      "current": "Nenhuma reserva confirmada."
+    },
+    "sources": {
+      "WHATSAPP": "WhatsApp",
+      "PHONE": "Telefone",
+      "OTHER": "Outro"
+    },
+    "log": {
+      "open": "Registar reserva",
+      "title": "Registar uma reserva",
+      "hint": "Para reservas combinadas por WhatsApp ou telefone. Fica confirmada e os quartos saem do calendário.",
+      "listing": "Alojamento",
+      "source": "Como reservou",
+      "guestName": "Nome do hóspede",
+      "guestPhone": "Telefone (opcional)",
+      "guestEmail": "Email (opcional)",
+      "emailHint": "Se preencher, o hóspede recebe a confirmação.",
+      "total": "Total combinado (Kz)",
+      "totalHint": "Vazio usa o preço do calendário.",
+      "note": "Nota (opcional)",
+      "save": "Guardar reserva"
     }
   }
 }
