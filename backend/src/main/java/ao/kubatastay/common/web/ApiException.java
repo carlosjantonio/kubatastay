@@ -1,5 +1,8 @@
 package ao.kubatastay.common.web;
 
+import java.util.LinkedHashMap;
+import java.util.Map;
+
 import org.springframework.http.HttpStatus;
 
 /**
@@ -11,6 +14,8 @@ public class ApiException extends RuntimeException {
 	private final HttpStatus status;
 
 	private final String code;
+
+	private final Map<String, Object> details = new LinkedHashMap<>();
 
 	public ApiException(HttpStatus status, String code, String message) {
 		super(message);
@@ -32,6 +37,16 @@ public class ApiException extends RuntimeException {
 
 	public static ApiException tooManyRequests(String code, String message) {
 		return new ApiException(HttpStatus.TOO_MANY_REQUESTS, code, message);
+	}
+
+	/** Extra fields for the client, added to the problem details. */
+	public ApiException with(String key, Object value) {
+		details.put(key, value);
+		return this;
+	}
+
+	public Map<String, Object> getDetails() {
+		return Map.copyOf(details);
 	}
 
 	public HttpStatus getStatus() {

@@ -15,18 +15,26 @@ export class ApiError extends Error {
   readonly status: number
   readonly code: string
   readonly fields: Record<string, string>
+  readonly missing: string[]
 
-  constructor(status: number, code: string, message: string, fields: Record<string, string> = {}) {
+  constructor(status: number, code: string, message: string, fields: Record<string, string> = {}, missing: string[] = []) {
     super(message)
     this.status = status
     this.code = code
     this.fields = fields
+    this.missing = missing
   }
+}
+
+/** Turns an API path such as a photo url into a full address. */
+export function apiUrl(path: string): string {
+  return `${API_URL}${path}`
 }
 
 async function request<T>(method: string, path: string, body?: unknown): Promise<T> {
   const headers: Record<string, string> = { Accept: 'application/json' }
-  if (body !== undefined) headers['Content-Type'] = 'application/json'
+  const isForm = body instanceof FormData
+  if (body !== undefined && !isForm) headers['Content-Type'] = 'application/json'
   const token = getToken()
   if (token) headers.Authorization = `Bearer ${token}`
 
@@ -35,7 +43,7 @@ async function request<T>(method: string, path: string, body?: unknown): Promise
     response = await fetch(`${API_URL}${path}`, {
       method,
       headers,
-      body: body === undefined ? undefined : JSON.stringify(body),
+      body: body === undefined ? undefined : isForm ? body : JSON.stringify(body),
     })
   } catch {
     throw new ApiError(0, 'network', 'Network error')
@@ -48,6 +56,7 @@ async function request<T>(method: string, path: string, body?: unknown): Promise
       problem.code ?? `http.${response.status}`,
       problem.detail ?? response.statusText,
       problem.fields ?? {},
+      problem.missing ?? [],
     )
   }
   if (response.status === 204 || response.status === 202) return undefined as T
@@ -56,3 +65,5 @@ async function request<T>(method: string, path: string, body?: unknown): Promise
 
 export const apiGet = <T>(path: string) => request<T>('GET', path)
 export const apiPost = <T>(path: string, body?: unknown) => request<T>('POST', path, body)
+export const apiPut = <T>(path: string, body?: unknown) => request<T>('PUT', path, body)
+export const apiDelete = (path: string) => request<void>('DELETE', path)

@@ -46,6 +46,7 @@ public class SecurityConfig {
 				.requestMatchers("/actuator/health", "/api/v1/public/**").permitAll()
 				.requestMatchers(HttpMethod.POST, "/api/v1/auth/register", "/api/v1/auth/login").permitAll()
 				.requestMatchers("/api/v1/admin/**").hasRole("ADMIN")
+				.requestMatchers("/api/v1/host/**").hasAnyRole("HOST", "PROPERTY_MANAGER")
 				.anyRequest().authenticated())
 			.oauth2ResourceServer(oauth -> oauth.jwt(jwt -> jwt.jwtAuthenticationConverter(jwtAuthenticationConverter())))
 			.build();

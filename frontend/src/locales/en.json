@@ -7,7 +7,7 @@
     "search": "Search",
     "host": "List your place",
     "login": "Log in",
-    "dashboard": "Dashboard",
+    "dashboard": "My listings",
     "admin": "Admin",
     "logout": "Log out"
   },
@@ -16,10 +16,71 @@
     "placeholder": "City or neighbourhood"
   },
   "host": {
-    "title": "Owner dashboard"
+    "title": "My listings",
+    "newListing": "New listing",
+    "empty": "No listings yet. Create your first one.",
+    "rejectedBecause": "Rejected: {{reason}}",
+    "pendingNote": "This listing is being reviewed. You can keep editing.",
+    "createDraft": "Save draft",
+    "save": "Save changes",
+    "saved": "Saved.",
+    "submit": "Submit for review",
+    "delete": "Delete listing",
+    "confirmDelete": "Delete this listing? This can't be undone.",
+    "viewLive": "View live listing",
+    "remove": "Remove",
+    "form": {
+      "type": "Type of place",
+      "title": "Title",
+      "description": "Description",
+      "descriptionHint": "At least 30 characters.",
+      "province": "Province",
+      "city": "City / municipality",
+      "neighbourhood": "Neighbourhood",
+      "address": "Address",
+      "addressHint": "Only shown to the guest once a booking is confirmed.",
+      "latitude": "Latitude (optional)",
+      "longitude": "Longitude (optional)",
+      "checkIn": "Check-in from",
+      "checkOut": "Check-out by",
+      "maxGuests": "Maximum guests",
+      "bedrooms": "Bedrooms",
+      "bathrooms": "Bathrooms",
+      "houseRules": "House rules",
+      "cancellation": "Cancellation policy"
+    },
+    "rooms": {
+      "name": "Room type name",
+      "namePlaceholder": "e.g. Double, Suite",
+      "beds": "Beds",
+      "capacity": "Guests per room",
+      "unitCount": "How many rooms of this type",
+      "add": "Add room type",
+      "count_one": "{{count}} room",
+      "count_other": "{{count}} rooms"
+    },
+    "photos": {
+      "title": "Photos",
+      "hint": "JPEG, PNG or WebP, up to 10 MB each. At least 3. The first one is the cover.",
+      "add": "Add photos",
+      "cover": "Cover",
+      "makeCover": "Make cover"
+    },
+    "missing": {
+      "description": "Write a description of at least 30 characters.",
+      "address": "Add the address.",
+      "photos": "Add at least 3 photos.",
+      "roomTypes": "Add at least one room type.",
+      "maxGuests": "Set the maximum number of guests."
+    }
   },
   "admin": {
-    "title": "Admin"
+    "title": "Admin",
+    "pendingListings": "Listings to review ({{count}})",
+    "nothingPending": "No listings waiting for review.",
+    "approve": "Approve",
+    "reject": "Reject",
+    "rejectReason": "Why is this listing rejected? The owner will see this message."
   },
   "auth": {
     "title": "Log in to your account",
@@ -84,6 +145,80 @@
       "accountType": {
         "invalid": "Account type is not valid."
       }
+    },
+    "request": {
+      "unreadable": "The request is not valid."
+    },
+    "property": {
+      "notFound": "Listing not found.",
+      "incomplete": "The listing is not complete yet:",
+      "type": {
+        "immutable": "The type of place can't be changed."
+      },
+      "status": {
+        "notSubmittable": "This listing can't be submitted now.",
+        "notPending": "This listing is no longer in review.",
+        "notDeletable": "Only drafts and rejected listings can be deleted."
+      },
+      "roomTypes": {
+        "notAllowed": "Whole homes have no room types."
+      },
+      "photos": {
+        "tooMany": "At most 20 photos.",
+        "orderMismatch": "Invalid photo order."
+      },
+      "photo": {
+        "empty": "The file is empty.",
+        "tooLarge": "Each photo can be up to 10 MB.",
+        "type": "Use a JPEG, PNG or WebP image."
+      }
     }
+  },
+  "listing": {
+    "types": {
+      "HOTEL": "Hotel",
+      "GUESTHOUSE": "Guesthouse",
+      "HOME": "Whole home"
+    },
+    "status": {
+      "DRAFT": "Draft",
+      "PENDING_REVIEW": "In review",
+      "APPROVED": "Live",
+      "REJECTED": "Rejected"
+    },
+    "policies": {
+      "FLEXIBLE": "Flexible cancellation: free up to 1 day before arrival",
+      "MODERATE": "Moderate cancellation: free up to 5 days before arrival",
+      "STRICT": "Strict cancellation: no refund after confirmation"
+    },
+    "amenities": {
+      "WIFI": "Wi-Fi",
+      "AIR_CONDITIONING": "Air conditioning",
+      "PARKING": "Parking",
+      "POOL": "Pool",
+      "KITCHEN": "Kitchen",
+      "TV": "TV",
+      "HOT_WATER": "Hot water",
+      "GENERATOR": "Generator",
+      "WATER_TANK": "Water tank",
+      "SECURITY_24H": "24h security",
+      "BREAKFAST": "Breakfast",
+      "RESTAURANT": "Restaurant",
+      "WASHING_MACHINE": "Washing machine",
+      "WORKSPACE": "Workspace",
+      "SEA_VIEW": "Sea view",
+      "PETS_ALLOWED": "Pets allowed",
+      "WHEELCHAIR_ACCESS": "Wheelchair access"
+    },
+    "amenitiesTitle": "Amenities",
+    "rooms": "Rooms",
+    "upTo_one": "up to {{count}} guest",
+    "upTo_other": "up to {{count}} guests",
+    "homeSummary": "Up to {{guests}} guests · {{bedrooms}} bedrooms · {{bathrooms}} bathrooms",
+    "rulesTitle": "House rules",
+    "checkIn": "Check-in from {{time}}.",
+    "checkOut": "Check-out by {{time}}.",
+    "payOnArrival": "You pay the owner directly on arrival.",
+    "notFound": "This listing doesn't exist or isn't live yet."
   }
 }
