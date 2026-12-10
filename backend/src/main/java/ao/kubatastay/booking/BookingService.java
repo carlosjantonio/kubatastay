@@ -180,8 +180,9 @@ public class BookingService {
 	@Transactional
 	public BookingResponse complete(UUID hostId, UUID bookingId) {
 		Booking booking = ownedAndLocked(hostId, bookingId);
-		booking.complete();
+		booking.complete(clock.instant());
 		bookedRooms.release(bookingId);
+		publish(booking, Type.COMPLETED);
 		return response(booking);
 	}
 
@@ -224,8 +225,9 @@ public class BookingService {
 	public void completeIfFinished(UUID bookingId) {
 		Booking booking = bookings.findAndLock(bookingId).orElseThrow();
 		if (booking.getStatus() == BookingStatus.CHECKED_IN && booking.getCheckOut().isBefore(today())) {
-			booking.complete();
+			booking.complete(clock.instant());
 			bookedRooms.release(bookingId);
+			publish(booking, Type.COMPLETED);
 		}
 	}
 

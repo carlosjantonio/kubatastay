@@ -107,6 +107,14 @@ class BookingEmailsTests {
 	}
 
 	@Test
+	void bothAreInvitedToReviewAFinishedStay() {
+		emails.on(new BookingEvent(booking.getId(), Type.COMPLETED));
+		assertThat(sentTo("ana@example.ao", "Como foi receber Rui Neto?")).contains("14 dias", "/host/bookings");
+		assertThat(sentTo("rui@example.ao", "Como foi a sua estadia em Hotel Baía Azul?")).contains("14 dias",
+				"/bookings/" + booking.getId());
+	}
+
+	@Test
 	void everyTextExistsInBothLanguages() throws Exception {
 		Properties pt = new Properties();
 		Properties en = new Properties();

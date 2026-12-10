@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { apiGet, apiPost } from '../../shared/api/client'
 import { useErrorMessage } from '../auth/useErrorMessage'
@@ -8,6 +8,10 @@ import { StaySummary } from '../booking/StaySummary'
 import type { Booking, BookingStatus } from '../booking/types'
 import { formatMoment, todayInLuanda } from '../calendar/dates'
 import { MessageButton } from '../messaging/MessageButton'
+import { ReviewList } from '../review/ReviewList'
+import { AverageRating } from '../review/Stars'
+import { StayReview } from '../review/StayReview'
+import type { HostReviews, StayReviews } from '../review/types'
 import type { Property } from '../listing/types'
 import { LogBookingForm } from './LogBookingForm'
 
@@ -18,17 +22,28 @@ export function HostBookingsPage() {
   const errorMessage = useErrorMessage()
   const [bookings, setBookings] = useState<Booking[] | null>(null)
   const [listings, setListings] = useState<Property[]>([])
+  const [reviews, setReviews] = useState<HostReviews | null>(null)
   const [logging, setLogging] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
+  const loadReviews = useCallback(() => {
+    apiGet<HostReviews>('/api/v1/host/reviews').then(setReviews).catch((e) => setError(errorMessage(e)))
+  }, [errorMessage])
+
   useEffect(() => {
+    loadReviews()
     apiGet<Booking[]>('/api/v1/host/bookings').then(setBookings).catch((e) => setError(errorMessage(e)))
     apiGet<Property[]>('/api/v1/host/properties')
       .then((all) => setListings(all.filter((p) => p.status === 'APPROVED')))
       .catch((e) => setError(errorMessage(e)))
-  }, [errorMessage])
+  }, [errorMessage, loadReviews])
 
-  const replace = (changed: Booking) => setBookings((all) => all?.map((b) => (b.id === changed.id ? changed : b)) ?? null)
+  const replace = (changed: Booking) => {
+    setBookings((all) => all?.map((b) => (b.id === changed.id ? changed : b)) ?? null)
+    if (changed.status === 'COMPLETED') loadReviews()
+  }
+  const replaceReviews = (changed: StayReviews) =>
+    setReviews((all) => all && { ...all, bookings: all.bookings.map((r) => (r.bookingId === changed.bookingId ? changed : r)) })
 
   const groups = bookings && {
     requests: bookings.filter((b) => b.status === 'REQUESTED'),
@@ -61,7 +76,16 @@ export function HostBookingsPage() {
             <h2>{t(`booking.groups.${group}`)}</h2>
             {groups[group].length === 0 && <p className="muted">{t(`booking.empty.${group}`)}</p>}
             <ul className="cards">
-              {groups[group].map((b) => <HostBooking key={b.id} booking={b} onChange={replace} />)}
+              {groups[group].map((b) => (
+                <HostBooking
+                  key={b.id}
+                  booking={b}
+                  guestRating={reviews?.guests.find((g) => g.bookingId === b.id)}
+                  reviews={reviews?.bookings.find((r) => r.bookingId === b.id)}
+                  onChange={replace}
+                  onReviews={replaceReviews}
+                />
+              ))}
             </ul>
           </section>
         )
@@ -70,7 +94,15 @@ export function HostBookingsPage() {
   )
 }
 
-function HostBooking({ booking, onChange }: { booking: Booking; onChange: (booking: Booking) => void }) {
+interface HostBookingProps {
+  booking: Booking
+  guestRating?: HostReviews['guests'][number]
+  reviews?: StayReviews
+  onChange: (booking: Booking) => void
+  onReviews: (reviews: StayReviews) => void
+}
+
+function HostBooking({ booking, guestRating, reviews, onChange, onReviews }: HostBookingProps) {
   const { t, i18n } = useTranslation()
   const errorMessage = useErrorMessage()
   const [error, setError] = useState<string | null>(null)
@@ -99,6 +131,12 @@ function HostBooking({ booking, onChange }: { booking: Booking; onChange: (booki
         {booking.property.title}
         {booking.source !== 'APP' && <> · {t(`booking.sources.${booking.source}`)}</>}
       </p>
+      {guestRating && (
+        <details>
+          <summary>{t('review.guestRating')} <AverageRating {...guestRating} /></summary>
+          <ReviewList path={`/api/v1/host/bookings/${booking.id}/guest-reviews`} />
+        </details>
+      )}
       <StaySummary booking={booking} />
       {booking.guestPhone && <p><a href={`tel:${booking.guestPhone}`}>{booking.guestPhone}</a></p>}
       {booking.source === 'APP' && <div className="actions"><MessageButton about={{ bookingId: booking.id }} label={t('messages.toGuest')} /></div>}
@@ -130,6 +168,7 @@ function HostBooking({ booking, onChange }: { booking: Booking; onChange: (booki
           <button type="button" disabled={busy} onClick={() => void act('complete')}>{t('booking.complete')}</button>
         </div>
       )}
+      {reviews && <StayReview stay={reviews} side="HOST" about={booking.guestName} onChange={onReviews} />}
     </li>
   )
 }

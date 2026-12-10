@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { useParams } from 'react-router'
 import { apiGet, apiUrl } from '../../shared/api/client'
 import { MessageButton } from '../messaging/MessageButton'
+import { ReviewList } from '../review/ReviewList'
 import { StayPicker } from './StayPicker'
 import type { PublicProperty } from './types'
 
@@ -61,6 +62,11 @@ export function ListingPage() {
       <section>
         <h2>{t('messages.questions')}</h2>
         <MessageButton about={{ propertyId: listing.id }} label={t('messages.toOwner')} />
+      </section>
+
+      <section>
+        <h2>{t('review.title')}</h2>
+        <ReviewList key={listing.id} path={`/api/v1/public/properties/${listing.id}/reviews`} none={t('review.none')} />
       </section>
 
       {listing.amenities.length > 0 && (

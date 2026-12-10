@@ -5,6 +5,7 @@ import { apiGet, apiUrl } from '../../shared/api/client'
 import { useErrorMessage } from '../auth/useErrorMessage'
 import { addDays, todayInLuanda } from '../calendar/dates'
 import { formatKz } from '../calendar/money'
+import { AverageRating } from '../review/Stars'
 import type { SearchResponse, SearchResult } from './types'
 
 // The map library is only downloaded when someone opens the map.
@@ -103,6 +104,7 @@ function ResultCard({ result: r, to }: { result: SearchResult; to: string }) {
       <div>
         <Link to={to}><strong>{r.title}</strong></Link>
         <p className="muted">{t(`listing.types.${r.type}`)} · {[r.neighbourhood, r.city, r.province].filter(Boolean).join(', ')}</p>
+        {r.rating !== null && <p><AverageRating average={r.rating} count={r.reviewCount} /></p>}
         {r.roomName && <p>{r.rooms > 1 ? t('search.needRooms', { count: r.rooms, room: r.roomName }) : r.roomName}</p>}
         {r.nightlyPrice === null ? <p className="muted">{t('search.noPrice')}</p> : (
           <p>

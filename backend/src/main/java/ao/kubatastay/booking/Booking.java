@@ -88,6 +88,9 @@ public class Booking {
 	@Column(name = "expires_at", updatable = false)
 	private Instant expiresAt;
 
+	@Column(name = "completed_at")
+	private Instant completedAt;
+
 	@Column(name = "created_at", nullable = false, updatable = false)
 	private Instant createdAt;
 
@@ -177,9 +180,10 @@ public class Booking {
 		status = BookingStatus.NO_SHOW;
 	}
 
-	void complete() {
+	void complete(Instant now) {
 		require(status == BookingStatus.CHECKED_IN);
 		status = BookingStatus.COMPLETED;
+		completedAt = now;
 	}
 
 	private void requireOpenRequest(Instant now) {

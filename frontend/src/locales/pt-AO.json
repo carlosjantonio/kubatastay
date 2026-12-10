@@ -267,6 +267,14 @@
       "guest": {
         "noAccount": "Este hóspede não tem conta na aplicação."
       }
+    },
+    "review": {
+      "exists": "Já avaliou esta estadia.",
+      "tooLate": "O prazo de 14 dias para avaliar terminou.",
+      "notFound": "Avaliação não encontrada.",
+      "reply": {
+        "exists": "Esta avaliação já tem resposta."
+      }
     }
   },
   "listing": {
@@ -477,5 +485,35 @@
     "older": "Ver mensagens anteriores",
     "write": "Escreva uma mensagem",
     "send": "Enviar"
+  },
+  "review": {
+    "title": "Avaliações",
+    "none": "Este alojamento ainda não tem avaliações.",
+    "count_one": "{{count}} avaliação",
+    "count_other": "{{count}} avaliações",
+    "stars_one": "{{count}} estrela",
+    "stars_other": "{{count}} estrelas",
+    "more": "Ver mais avaliações",
+    "ask": {
+      "GUEST": "Avaliar {{about}}",
+      "HOST": "Avaliar {{about}}"
+    },
+    "text": "O que quer contar?",
+    "hint": "Pode avaliar até {{until}}. Só aparece quando os dois tiverem escrito ou quando o prazo acabar, e depois não pode ser alterada.",
+    "hintLast": "Pode avaliar até {{until}}. Aparece logo e não pode ser alterada.",
+    "send": "Publicar avaliação",
+    "mine": "A sua avaliação",
+    "hidden": "Ainda está escondida. Aparece quando a outra parte escrever, ou a {{until}}.",
+    "theirs": {
+      "GUEST": "{{name}} avaliou-o(a)",
+      "HOST": "{{name}} avaliou a estadia"
+    },
+    "over": "O prazo para avaliar terminou.",
+    "reply": "Responder em público",
+    "yourReply": "A sua resposta",
+    "replyHint": "Todos a podem ler. Só pode responder uma vez.",
+    "sendReply": "Publicar resposta",
+    "ownerReply": "Resposta do proprietário",
+    "guestRating": "Avaliação do hóspede:"
   }
 }

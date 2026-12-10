@@ -78,6 +78,11 @@ The app runs at http://localhost:5173, the API at http://localhost:8080 (`GET /a
 - A guest and an owner share one conversation per listing (`/api/v1/conversations`). Guests start it from a live listing and need a verified phone; either side can open it from a booking.
 - Open chats check for new messages every 4 seconds. A message unread for `MESSAGE_EMAIL_DELAY` (2 minutes) causes one email, and no further ones until the reader opens the chat.
 
+## Reviews
+
+- For 14 days after a stay is completed, the guest reviews the stay and the owner reviews the guest. Reviews stay hidden until both are written or the 14 days are over, and cannot be changed.
+- The database view `visible_reviews` decides what others may see. Read from it, never from the `reviews` table, for anything shown to other people.
+
 ## Tests
 
 Quick tests with mocks, no database or Docker needed:

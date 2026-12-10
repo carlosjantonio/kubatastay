@@ -49,7 +49,7 @@ class BookingTests {
 		refused("booking.tooEarly", () -> booking.checkIn(ARRIVAL.minusDays(1)));
 		booking.checkIn(ARRIVAL);
 		refused("booking.status.changed", () -> booking.cancel(Party.GUEST, null));
-		booking.complete();
+		booking.complete(NOW);
 		assertThat(booking.getStatus()).isEqualTo(BookingStatus.COMPLETED);
 	}
 

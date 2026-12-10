@@ -5,6 +5,8 @@ import { apiGet, apiPost } from '../../shared/api/client'
 import { useErrorMessage } from '../auth/useErrorMessage'
 import { formatMoment } from '../calendar/dates'
 import { MessageButton } from '../messaging/MessageButton'
+import { StayReview } from '../review/StayReview'
+import type { StayReviews } from '../review/types'
 import { BookingBadge } from './BookingBadge'
 import { ReasonForm } from './ReasonForm'
 import { StaySummary } from './StaySummary'
@@ -16,12 +18,21 @@ export function BookingPage() {
   const { t, i18n } = useTranslation()
   const errorMessage = useErrorMessage()
   const [booking, setBooking] = useState<Booking | null>(null)
+  const [reviews, setReviews] = useState<StayReviews | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
 
   useEffect(() => {
     apiGet<Booking>(`/api/v1/bookings/${bookingId}`).then(setBooking).catch((e) => setError(errorMessage(e)))
   }, [bookingId, errorMessage])
+
+  const completed = booking?.status === 'COMPLETED'
+  useEffect(() => {
+    if (!completed) return
+    apiGet<StayReviews[]>('/api/v1/reviews')
+      .then((all) => setReviews(all.find((r) => r.bookingId === bookingId) ?? null))
+      .catch((e) => setError(errorMessage(e)))
+  }, [completed, bookingId, errorMessage])
 
   async function cancel(reason: string) {
     setBusy(true)
@@ -55,6 +66,7 @@ export function BookingPage() {
           </p>
           {booking.reason && <p>{t('booking.reason')}: {booking.reason}</p>}
           <StaySummary booking={booking} />
+          {reviews && <StayReview stay={reviews} side="GUEST" about={place.title} onChange={setReviews} />}
           <p className="muted">{[place.neighbourhood, place.city, place.province].filter(Boolean).join(', ')}</p>
           {place.address && (
             <>
