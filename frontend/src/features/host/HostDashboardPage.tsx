@@ -6,6 +6,7 @@ import { useErrorMessage } from '../auth/useErrorMessage'
 import { addDays, todayInLuanda } from '../calendar/dates'
 import type { BookingStatus } from '../booking/types'
 import type { Property } from '../listing/types'
+import { VerificationNotice } from '../verification/VerificationNotice'
 import { HostBookingCard } from './HostBookingCard'
 import { HostListings } from './HostListings'
 import { TrialStatus, type Subscription } from './TrialStatus'
@@ -54,6 +55,7 @@ export function HostDashboardPage() {
         <Link to="/host/bookings">{t('dashboard.all')}</Link>
       </div>
       {(error ?? ownError) && <p className="error" role="alert">{error ?? ownError}</p>}
+      <VerificationNotice />
       {bookings && (
         <>
           <dl className="tiles">

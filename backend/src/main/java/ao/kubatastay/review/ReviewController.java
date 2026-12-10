@@ -24,7 +24,7 @@ import ao.kubatastay.review.Reviews.ForHost;
 import ao.kubatastay.review.Reviews.OfBooking;
 import ao.kubatastay.review.Reviews.Page;
 
-/** Reviews for everyone, for guests, and under /host for owners only (see SecurityConfig). */
+/** Reviews for everyone, for guests, under /host for owners and under /admin for admins only (see SecurityConfig). */
 @RestController
 @RequestMapping("/api/v1")
 class ReviewController {
@@ -72,6 +72,12 @@ class ReviewController {
 	OfBooking writeAsHost(@AuthenticationPrincipal Jwt jwt, @PathVariable UUID id,
 			@Validated @RequestBody ReviewRequest request) {
 		return service.write(Party.HOST, user(jwt), id, request);
+	}
+
+	@PostMapping("/admin/reviews/{id}/hide")
+	@ResponseStatus(HttpStatus.NO_CONTENT)
+	void hide(@AuthenticationPrincipal Jwt jwt, @PathVariable UUID id) {
+		service.hide(user(jwt), id);
 	}
 
 	@PostMapping("/host/reviews/{id}/reply")

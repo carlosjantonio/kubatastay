@@ -106,15 +106,57 @@
       "photos": "Add at least 3 photos.",
       "roomTypes": "Add at least one room type.",
       "maxGuests": "Set the maximum number of guests."
-    }
+    },
+    "pausedBecause": "Paused by our team: {{reason}}"
   },
   "admin": {
     "title": "Admin",
-    "pendingListings": "Listings to review ({{count}})",
-    "nothingPending": "No listings waiting for review.",
+    "tabs": {
+      "listings": "Listings",
+      "verifications": "Documents",
+      "disputes": "Problems",
+      "bookings": "Bookings",
+      "owners": "Owners"
+    },
     "approve": "Approve",
     "reject": "Reject",
-    "rejectReason": "Why is this listing rejected? The owner will see this message."
+    "noListings": "No listings here.",
+    "unverified": "This owner's documents have not been approved yet, so the listing can't go live.",
+    "ownerReads": "The owner will read this message.",
+    "pause": "Pause listing",
+    "pauseHint": "The owner will read the reason. The listing leaves search and takes no new bookings.",
+    "resume": "Make live again",
+    "verifyHint": "Check that the name on the ID is the owner's and that the proof belongs to the same person.",
+    "noVerifications": "No documents to check.",
+    "sentAt": "Sent {{when}}",
+    "showDocument": "Show document",
+    "openPdf": "Open PDF",
+    "rejectDocumentsHint": "The owner will read the reason. The files are deleted and new ones can be sent.",
+    "open": "Open",
+    "settled": "Settled",
+    "noDisputes": "No problems here.",
+    "guest": "Guest",
+    "settle": "Settle",
+    "settleHint": "The guest and the owner both get this text by email.",
+    "searchBookings": "Guest, owner or listing",
+    "status": "Status",
+    "all": "All",
+    "bookingCount_one": "{{count}} booking",
+    "bookingCount_other": "{{count}} bookings",
+    "disputed": "Problem reported",
+    "cancelledBy": {
+      "GUEST": "Cancelled by the guest",
+      "HOST": "Cancelled by the owner"
+    },
+    "searchOwners": "Name, email or phone",
+    "ownerCount_one": "{{count}} owner",
+    "ownerCount_other": "{{count}} owners",
+    "contact": "Contact",
+    "trialUntil": "Free trial until {{end}}",
+    "trialEnded": "The free trial ended on {{end}}",
+    "changeTrial": "Change free trial",
+    "trialEnd": "Last free day",
+    "trialHint": "The owner is told by email."
   },
   "auth": {
     "title": "Log in to your account",
@@ -188,7 +230,9 @@
       "status": {
         "notSubmittable": "This listing can't be submitted now.",
         "notPending": "This listing is no longer in review.",
-        "notDeletable": "Only drafts and rejected listings can be deleted."
+        "notDeletable": "Only drafts and rejected listings can be deleted.",
+        "notLive": "Only live listings can be paused.",
+        "notPaused": "This listing is no longer paused."
       },
       "roomTypes": {
         "notAllowed": "Whole homes have no room types."
@@ -208,6 +252,9 @@
       },
       "whatsapp": {
         "invalid": "The WhatsApp number is not valid."
+      },
+      "owner": {
+        "unverified": "The owner's documents have not been approved yet."
       }
     },
     "calendar": {
@@ -256,7 +303,8 @@
       },
       "total": {
         "required": "Give the total, because no price is set."
-      }
+      },
+      "listingPaused": "The listing is paused, so you can't confirm new bookings."
     },
     "messaging": {
       "notFound": "Conversation not found.",
@@ -275,6 +323,27 @@
       "reply": {
         "exists": "This review already has a reply."
       }
+    },
+    "verification": {
+      "alreadySent": "The documents were already sent.",
+      "notPending": "These documents were already decided.",
+      "notFound": "Document not found.",
+      "file": {
+        "tooLarge": "Each document can be up to 10 MB.",
+        "type": "Use a PDF or a JPEG, PNG or WebP image."
+      }
+    },
+    "dispute": {
+      "closed": "You can only report a problem on the day you arrive and the day after.",
+      "exists": "You have already reported a problem for this booking.",
+      "notFound": "Problem not found.",
+      "resolved": "This problem is already settled."
+    },
+    "subscription": {
+      "trial": {
+        "date": "Choose a day from today up to two years ahead.",
+        "notStarted": "The free trial only starts with the first live listing."
+      }
     }
   },
   "listing": {
@@ -287,7 +356,8 @@
       "DRAFT": "Draft",
       "PENDING_REVIEW": "In review",
       "APPROVED": "Live",
-      "REJECTED": "Rejected"
+      "REJECTED": "Rejected",
+      "PAUSED": "Paused"
     },
     "policies": {
       "FLEXIBLE": "Flexible cancellation: free up to 1 day before arrival",
@@ -514,7 +584,12 @@
     "replyHint": "Everyone can read it. You can only reply once.",
     "sendReply": "Publish reply",
     "ownerReply": "The owner's reply",
-    "guestRating": "Guest rating:"
+    "guestRating": "Guest rating:",
+    "remove": "Remove review",
+    "confirmRemove": "Remove this review? It will no longer appear or count towards the average.",
+    "removed_one": "{{count}} review was removed for breaking the rules.",
+    "removed_other": "{{count}} reviews were removed for breaking the rules.",
+    "yoursRemoved": "Our team removed this review for breaking the rules."
   },
   "dashboard": {
     "all": "See all bookings",
@@ -544,5 +619,51 @@
     "liveListings": "Live listings",
     "confirmed": "Bookings confirmed this month",
     "total": "Value of those bookings"
+  },
+  "verification": {
+    "title": "Verify your account",
+    "send": "Send documents",
+    "idType": "Identity document",
+    "idTypes": {
+      "BI": "Bilhete de Identidade",
+      "PASSPORT": "Passport"
+    },
+    "idHint": {
+      "BI": "Front and back in one file. JPEG, PNG, WebP or PDF, up to 10 MB.",
+      "PASSPORT": "The page with the photo. JPEG, PNG, WebP or PDF, up to 10 MB."
+    },
+    "proof": "Proof that you may rent it out",
+    "proofHint": "For example a title deed, a lease, a power of attorney or a business licence.",
+    "private": "Only our team sees these files. They never appear on the listing.",
+    "status": {
+      "NONE": "No documents",
+      "PENDING": "Documents to check",
+      "APPROVED": "Verified",
+      "REJECTED": "Documents rejected"
+    },
+    "explain": {
+      "NONE": "Before your first listing goes live, we need to confirm who you are and that you may rent the place out.",
+      "PENDING": "We have your documents and are checking them. We will email you.",
+      "APPROVED": "Your account is verified.",
+      "REJECTED": "We could not accept your documents. Please send others."
+    }
+  },
+  "dispute": {
+    "report": "Report a problem",
+    "reported": "Problem reported",
+    "hint": "You can do this on the day you arrive and the day after. The owner and our team are told right away.",
+    "what": "What happened?",
+    "choose": "Choose one",
+    "describe": "Tell us what happened",
+    "send": "Send",
+    "waiting": "Our team is looking into it and will contact you.",
+    "outcome": "Decision",
+    "categories": {
+      "NO_ACCESS": "I can't get in",
+      "NOT_AS_DESCRIBED": "Not as described",
+      "NOT_CLEAN": "Not clean",
+      "UNSAFE": "I don't feel safe",
+      "OTHER": "Something else"
+    }
   }
 }

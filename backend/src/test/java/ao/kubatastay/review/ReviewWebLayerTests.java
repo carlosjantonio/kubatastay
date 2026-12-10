@@ -53,7 +53,7 @@ class ReviewWebLayerTests {
 
 	@Test
 	void anyoneReadsAListingsReviews() throws Exception {
-		when(service.ofProperty(id, 1)).thenReturn(new Page(new Rating(new BigDecimal("4.5"), 12), 1, 10, List.of()));
+		when(service.ofProperty(id, 1)).thenReturn(new Page(new Rating(new BigDecimal("4.5"), 12), 0, 1, 10, List.of()));
 		mvc.perform(get("/api/v1/public/properties/{id}/reviews", id).param("page", "1"))
 			.andExpect(status().isOk())
 			.andExpect(jsonPath("$.rating.average").value(4.5))

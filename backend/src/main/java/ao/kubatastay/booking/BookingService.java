@@ -25,6 +25,7 @@ import ao.kubatastay.availability.QuoteResponse;
 import ao.kubatastay.booking.Booking.Party;
 import ao.kubatastay.booking.BookingEvent.Type;
 import ao.kubatastay.common.web.ApiException;
+import ao.kubatastay.property.ListingStatus;
 import ao.kubatastay.property.Property;
 import ao.kubatastay.property.PropertyRepository;
 import ao.kubatastay.property.RoomType;
@@ -140,6 +141,9 @@ public class BookingService {
 	public BookingResponse confirm(UUID hostId, UUID bookingId) {
 		Booking booking = ownedAndLocked(hostId, bookingId);
 		booking.confirm(clock.instant());
+		if (properties.findByIdAndStatus(booking.getPropertyId(), ListingStatus.PAUSED).isPresent()) {
+			throw ApiException.conflict("booking.listingPaused", "The listing is paused");
+		}
 		holdRooms(booking);
 		publish(booking, Type.CONFIRMED);
 		return response(booking);

@@ -1,6 +1,7 @@
 package ao.kubatastay.subscription;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
@@ -16,6 +17,8 @@ import java.util.UUID;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import ao.kubatastay.common.web.ApiException;
+import ao.kubatastay.notification.Notices;
 import ao.kubatastay.property.ListingApproved;
 import ao.kubatastay.subscription.SubscriptionResponse.Status;
 import ao.kubatastay.subscription.SubscriptionResponse.Usage;
@@ -25,6 +28,8 @@ class SubscriptionServiceTests {
 
 	final SubscriptionRepository subscriptions = mock();
 
+	final Notices notices = mock();
+
 	final UUID owner = UUID.randomUUID();
 
 	@BeforeEach
@@ -33,7 +38,7 @@ class SubscriptionServiceTests {
 	}
 
 	private SubscriptionService at(String instant) {
-		return new SubscriptionService(subscriptions, Clock.fixed(Instant.parse(instant), ZoneId.of("Africa/Luanda")), 3);
+		return new SubscriptionService(subscriptions, Clock.fixed(Instant.parse(instant), ZoneId.of("Africa/Luanda")), notices, 3);
 	}
 
 	@Test
@@ -55,6 +60,19 @@ class SubscriptionServiceTests {
 		SubscriptionResponse after = at("2027-03-11T23:00:00Z").get(owner);
 		assertThat(after.status()).isEqualTo(Status.TRIAL_ENDED);
 		assertThat(after.daysLeft()).isZero();
+	}
+
+	@Test
+	void anAdminMovesTheLastDay() {
+		UUID admin = UUID.randomUUID();
+		SubscriptionService service = at("2027-03-01T12:00:00Z");
+		when(subscriptions.changeTrialEnd(owner, LocalDate.of(2027, 6, 11), admin)).thenReturn(true);
+		service.changeTrialEnd(admin, owner, LocalDate.of(2027, 6, 11));
+		verify(notices).send(owner, "trial.changed", "/host", "11/06/2027");
+		for (LocalDate bad : new LocalDate[] { LocalDate.of(2027, 2, 28), LocalDate.of(2029, 3, 2) }) {
+			assertThatThrownBy(() -> service.changeTrialEnd(admin, owner, bad)).isInstanceOfSatisfying(ApiException.class,
+					ex -> assertThat(ex.getCode()).isEqualTo("subscription.trial.date"));
+		}
 	}
 
 	@Test

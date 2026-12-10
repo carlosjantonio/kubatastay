@@ -1,5 +1,10 @@
 import { createBrowserRouter } from 'react-router'
-import { AdminPage } from '../features/admin/AdminPage'
+import { AdminBookingsPage } from '../features/admin/AdminBookingsPage'
+import { AdminDisputesPage } from '../features/admin/AdminDisputesPage'
+import { AdminLayout } from '../features/admin/AdminLayout'
+import { AdminListingsPage } from '../features/admin/AdminListingsPage'
+import { AdminOwnersPage } from '../features/admin/AdminOwnersPage'
+import { AdminVerificationsPage } from '../features/admin/AdminVerificationsPage'
 import { LoginPage } from '../features/auth/LoginPage'
 import { RegisterPage } from '../features/auth/RegisterPage'
 import { RequireAuth } from '../features/auth/RequireAuth'
@@ -14,6 +19,7 @@ import { ListingPage } from '../features/listing/ListingPage'
 import { ConversationPage } from '../features/messaging/ConversationPage'
 import { MessagesPage } from '../features/messaging/MessagesPage'
 import { SearchPage } from '../features/search/SearchPage'
+import { VerificationPage } from '../features/verification/VerificationPage'
 import { Layout } from './Layout'
 
 export const router = createBrowserRouter([
@@ -28,10 +34,21 @@ export const router = createBrowserRouter([
       { path: 'messages/:conversationId', element: <RequireAuth><ConversationPage /></RequireAuth> },
       { path: 'host', element: <RequireAuth roles={['HOST', 'PROPERTY_MANAGER']}><HostDashboardPage /></RequireAuth> },
       { path: 'host/bookings', element: <RequireAuth roles={['HOST', 'PROPERTY_MANAGER']}><HostBookingsPage /></RequireAuth> },
+      { path: 'host/verification', element: <RequireAuth roles={['HOST', 'PROPERTY_MANAGER']}><VerificationPage /></RequireAuth> },
       { path: 'host/properties/new', element: <RequireAuth roles={['HOST', 'PROPERTY_MANAGER']}><PropertyEditorPage /></RequireAuth> },
       { path: 'host/properties/:propertyId', element: <RequireAuth roles={['HOST', 'PROPERTY_MANAGER']}><PropertyEditorPage /></RequireAuth> },
       { path: 'host/properties/:propertyId/calendar', element: <RequireAuth roles={['HOST', 'PROPERTY_MANAGER']}><PricingCalendarPage /></RequireAuth> },
-      { path: 'admin', element: <RequireAuth roles={['ADMIN']}><AdminPage /></RequireAuth> },
+      {
+        path: 'admin',
+        element: <RequireAuth roles={['ADMIN']}><AdminLayout /></RequireAuth>,
+        children: [
+          { index: true, element: <AdminListingsPage /> },
+          { path: 'verifications', element: <AdminVerificationsPage /> },
+          { path: 'disputes', element: <AdminDisputesPage /> },
+          { path: 'bookings', element: <AdminBookingsPage /> },
+          { path: 'owners', element: <AdminOwnersPage /> },
+        ],
+      },
       { path: 'login', element: <LoginPage /> },
       { path: 'register', element: <RegisterPage /> },
       { path: 'verify-phone', element: <RequireAuth><VerifyPhonePage /></RequireAuth> },

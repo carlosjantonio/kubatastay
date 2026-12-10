@@ -17,7 +17,8 @@ spring:
   servlet:
     multipart:
       max-file-size: 10MB
-      max-request-size: 11MB
+      # Two documents of 10 MB in one request (host verification)
+      max-request-size: 21MB
   messages:
     basename: i18n/messages
     fallback-to-system-locale: false
@@ -38,6 +39,9 @@ kubatastay:
     email-delay: ${MESSAGE_EMAIL_DELAY:2m}
   photos:
     dir: ${PHOTO_DIR:./data/photos}
+  # Owners' identity documents. Keep this folder private; it is never served to the public.
+  documents:
+    dir: ${DOCUMENT_DIR:./data/documents}
   jwt:
     # Dev-only default; set JWT_SECRET (at least 32 bytes) in every other environment.
     secret: ${JWT_SECRET:dev-only-secret-change-me-0123456789abcdef}

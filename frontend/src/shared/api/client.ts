@@ -31,7 +31,7 @@ export function apiUrl(path: string): string {
   return `${API_URL}${path}`
 }
 
-async function request<T>(method: string, path: string, body?: unknown): Promise<T> {
+async function send(method: string, path: string, body?: unknown): Promise<Response> {
   const headers: Record<string, string> = { Accept: 'application/json' }
   const isForm = body instanceof FormData
   if (body !== undefined && !isForm) headers['Content-Type'] = 'application/json'
@@ -59,6 +59,11 @@ async function request<T>(method: string, path: string, body?: unknown): Promise
       problem.missing ?? [],
     )
   }
+  return response
+}
+
+async function request<T>(method: string, path: string, body?: unknown): Promise<T> {
+  const response = await send(method, path, body)
   if (response.status === 204 || response.status === 202) return undefined as T
   return response.json() as Promise<T>
 }
@@ -66,4 +71,6 @@ async function request<T>(method: string, path: string, body?: unknown): Promise
 export const apiGet = <T>(path: string) => request<T>('GET', path)
 export const apiPost = <T>(path: string, body?: unknown) => request<T>('POST', path, body)
 export const apiPut = <T>(path: string, body?: unknown) => request<T>('PUT', path, body)
+/** A file that needs a signed-in user, so an <img> can't load it by itself. */
+export const apiBlob = (path: string) => send('GET', path).then((response) => response.blob())
 export const apiDelete = (path: string) => request<void>('DELETE', path)

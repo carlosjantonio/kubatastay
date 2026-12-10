@@ -56,7 +56,8 @@ export function StayReview({ stay, side, about, onChange }: Props) {
       )}
       {stay.mine && (
         <ReviewItem review={stay.mine} title={t('review.mine')}>
-          {!stay.published && <p className="hint">{t('review.hidden', { until })}</p>}
+          {stay.removed && <p className="error">{t('review.yoursRemoved')}</p>}
+          {!stay.published && !stay.removed && <p className="hint">{t('review.hidden', { until })}</p>}
         </ReviewItem>
       )}
       {theirs && (

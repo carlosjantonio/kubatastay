@@ -15,6 +15,8 @@ export interface Review {
 
 export interface ReviewPage {
   rating: Rating
+  /** Taken down by an admin. */
+  removed: number
   page: number
   size: number
   reviews: Review[]
@@ -27,6 +29,8 @@ export interface StayReviews {
   canReview: boolean
   /** Whether the other side can read mine. */
   published: boolean
+  /** Whether an admin took mine down. */
+  removed: boolean
   mine: Review | null
   theirs: Review | null
 }

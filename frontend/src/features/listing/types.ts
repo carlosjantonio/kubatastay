@@ -1,5 +1,5 @@
 export type PropertyType = 'HOTEL' | 'GUESTHOUSE' | 'HOME'
-export type ListingStatus = 'DRAFT' | 'PENDING_REVIEW' | 'APPROVED' | 'REJECTED'
+export type ListingStatus = 'DRAFT' | 'PENDING_REVIEW' | 'APPROVED' | 'REJECTED' | 'PAUSED'
 export type CancellationPolicy = 'FLEXIBLE' | 'MODERATE' | 'STRICT'
 
 export const AMENITIES = [
@@ -54,6 +54,8 @@ export interface Property extends PropertyInput {
   photos: Photo[]
   missingForReview: string[]
   rejectionReason: string | null
+  /** Why an admin took it offline for now. */
+  pauseReason: string | null
   submittedAt: string | null
   createdAt: string
 }

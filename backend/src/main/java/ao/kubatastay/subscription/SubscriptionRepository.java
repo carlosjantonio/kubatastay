@@ -34,6 +34,15 @@ class SubscriptionRepository {
 			.optional();
 	}
 
+	/** False when the owner has no trial yet. */
+	boolean changeTrialEnd(UUID ownerId, LocalDate endsOn, UUID adminId) {
+		return jdbc.sql("UPDATE owner_trials SET ends_on = :endsOn, changed_by = :adminId WHERE owner_id = :ownerId")
+			.param("endsOn", endsOn)
+			.param("adminId", adminId)
+			.param("ownerId", ownerId)
+			.update() == 1;
+	}
+
 	Usage findUsage(UUID ownerId, Instant from, Instant until) {
 		return jdbc.sql("""
 				SELECT (SELECT count(*) FROM properties WHERE owner_id = :ownerId AND status = 'APPROVED') AS live_listings,

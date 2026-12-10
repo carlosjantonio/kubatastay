@@ -19,15 +19,16 @@ public final class Reviews {
 	public record Review(UUID id, int rating, String text, Instant writtenAt, String authorName, String reply) {
 	}
 
-	/** A listing's or a guest's published reviews, newest first. */
-	public record Page(Rating rating, int page, int size, List<Review> reviews) {
+	/** A listing's or a guest's published reviews, newest first. removed counts those an admin took down. */
+	public record Page(Rating rating, int removed, int page, int size, List<Review> reviews) {
 	}
 
 	/**
 	 * A finished stay for one of its two people. theirs stays null until it is
-	 * published; published says whether the other side can read mine.
+	 * published; published says whether the other side can read mine,
+	 * removed that an admin took mine down.
 	 */
-	public record OfBooking(UUID bookingId, Instant reviewUntil, boolean canReview, boolean published, Review mine,
+	public record OfBooking(UUID bookingId, Instant reviewUntil, boolean canReview, boolean published, boolean removed, Review mine,
 			Review theirs) {
 	}
 

@@ -25,6 +25,7 @@ export function HostListings({ listings }: { listings: Property[] }) {
               {p.status === 'REJECTED' && p.rejectionReason && (
                 <p className="error">{t('host.rejectedBecause', { reason: p.rejectionReason })}</p>
               )}
+              {p.status === 'PAUSED' && <p className="error">{t('host.pausedBecause', { reason: p.pauseReason })}</p>}
             </div>
           </li>
         ))}

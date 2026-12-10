@@ -1,7 +1,9 @@
 import type { CancellationPolicy, PropertyType } from '../listing/types'
 
-export type BookingStatus =
-  | 'REQUESTED' | 'CONFIRMED' | 'CHECKED_IN' | 'COMPLETED' | 'DECLINED' | 'EXPIRED' | 'NO_SHOW' | 'CANCELLED'
+export const BOOKING_STATUSES = [
+  'REQUESTED', 'CONFIRMED', 'CHECKED_IN', 'COMPLETED', 'DECLINED', 'EXPIRED', 'NO_SHOW', 'CANCELLED',
+] as const
+export type BookingStatus = (typeof BOOKING_STATUSES)[number]
 
 /** Ways an owner can have agreed a booking outside the app. */
 export const LOGGED_SOURCES = ['WHATSAPP', 'PHONE', 'OTHER'] as const

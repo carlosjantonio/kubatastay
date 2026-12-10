@@ -14,7 +14,7 @@ public record PropertyResponse(UUID id, UUID ownerId, PropertyType type, Listing
 		CancellationPolicy cancellationPolicy, Integer maxGuests, Integer bedrooms, Integer bathrooms,
 		Set<Amenity> amenities, List<RoomTypeResponse> roomTypes, List<PhotoResponse> photos,
 		List<String> missingForReview, String rejectionReason, Instant submittedAt, Instant createdAt,
-		String whatsapp) {
+		String whatsapp, String pauseReason) {
 
 	public static PropertyResponse from(Property p) {
 		return new PropertyResponse(p.getId(), p.getOwnerId(), p.getType(), p.getStatus(), p.getTitle(),
@@ -23,7 +23,7 @@ public record PropertyResponse(UUID id, UUID ownerId, PropertyType type, Listing
 				p.getCancellationPolicy(), p.getMaxGuests(), p.getBedrooms(), p.getBathrooms(), p.getAmenities(),
 				p.getRoomTypes().stream().map(RoomTypeResponse::from).toList(),
 				p.getPhotos().stream().map(PhotoResponse::from).toList(), p.missingForReview(), p.getRejectionReason(),
-				p.getSubmittedAt(), p.getCreatedAt(), p.getWhatsapp());
+				p.getSubmittedAt(), p.getCreatedAt(), p.getWhatsapp(), p.getPauseReason());
 	}
 
 	public record RoomTypeResponse(UUID id, String name, String description, int capacity, String beds,

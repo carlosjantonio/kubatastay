@@ -44,8 +44,8 @@ class ReviewServiceTests {
 	final ReviewRequest five = new ReviewRequest(5, "  Muito limpo.\n");
 
 	private Row row(Duration ago, Party author, boolean visible) {
-		return author == null ? new Row(booking, NOW.minus(ago), null, false, null, null, null, null, null, null)
-				: new Row(booking, NOW.minus(ago), author, visible, UUID.randomUUID(), 4, "Texto", NOW, "Ana", null);
+		return author == null ? new Row(booking, NOW.minus(ago), null, false, false, null, null, null, null, null, null)
+				: new Row(booking, NOW.minus(ago), author, visible, false, UUID.randomUUID(), 4, "Texto", NOW, "Ana", null);
 	}
 
 	private void stay(Party side, Row... rows) {
