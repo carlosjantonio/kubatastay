@@ -43,8 +43,9 @@ Build order for the Kubata Stay MVP. Full scope is in the [product plan](https:/
   Two-way reviews after a completed stay, 1 to 5 stars plus text, 14-day window, hidden until both submit or the window closes. Host can post one public reply.
   Done 2026-12-10: guest and owner review each other for 14 days after check-out, from the booking; neither sees the other's review until both have written or the time is up; the owner replies once in public; ratings show on the listing and in search, and owners see how other owners rated a guest who asks for a room; both get an email inviting them to review. 169 backend tests (136 mock, 33 with database).
 
-- [ ] **9. Host dashboard**
+- [x] **9. Host dashboard**
   Owner's bookings, requests waiting for an answer, and their free trial or subscription status.
+  Done 2026-12-10: dashboard with requests to answer (first to lapse on top), today's arrivals and departures, who is staying and who comes in the next 7 days, all answered in place; guests to review; listings; a 3-month free trial that starts with the owner's first live listing, with days left, live listings and bookings confirmed this month. Nothing is blocked when a trial ends, because paid plans come in phase 2. 175 backend tests (140 mock, 35 with database).
 
 - [ ] **10. Admin**
   Approve listings, verify hosts (ID and proof of right to rent), oversee bookings, handle disputes, manage plans and trials.
@@ -70,6 +71,8 @@ Build order for the Kubata Stay MVP. Full scope is in the [product plan](https:/
 - An email that fails to send is only logged; add retries (task 5).
 - Let people choose their language; every account is saved as pt-AO, so emails are always in Portuguese (task 5).
 - Listings made before task 6 have no WhatsApp number until their owner adds one (task 6).
+- Email owners before their free trial ends, once there are plans to choose (task 9, phase 2).
+- Enforce the plan limits (confirmed bookings per month, number of listings) when paid plans arrive (task 9, phase 2).
 - Let admins hide a review that breaks the rules (task 8, belongs with task 10).
 - Let people block or report someone in a chat, and limit how many messages one person can send (task 7, before launch).
 - Open chats ask the server for news every 4 seconds; move to push (WebSocket or server-sent events) if many people chat at once (task 7).

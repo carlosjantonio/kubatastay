@@ -30,6 +30,9 @@ kubatastay:
   frontend-url: ${FRONTEND_URL:http://localhost:5173}
   booking:
     request-expiry-hours: 24
+  subscription:
+    # Free months for every owner, from their first live listing.
+    trial-months: 3
   messaging:
     # How long a message may stay unread before its reader gets an email.
     email-delay: ${MESSAGE_EMAIL_DELAY:2m}

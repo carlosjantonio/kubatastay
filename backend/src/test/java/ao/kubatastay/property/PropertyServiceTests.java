@@ -17,6 +17,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.http.HttpStatus;
 import org.springframework.mock.web.MockMultipartFile;
 
@@ -35,13 +36,16 @@ class PropertyServiceTests {
 	@Mock
 	RoomTypeBookings bookings;
 
+	@Mock
+	ApplicationEventPublisher events;
+
 	PropertyService service;
 
 	final UUID owner = UUID.randomUUID();
 
 	@BeforeEach
 	void setUp() {
-		service = new PropertyService(properties, storage, bookings);
+		service = new PropertyService(properties, storage, bookings, events);
 	}
 
 	@Test

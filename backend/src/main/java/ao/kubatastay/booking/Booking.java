@@ -88,6 +88,9 @@ public class Booking {
 	@Column(name = "expires_at", updatable = false)
 	private Instant expiresAt;
 
+	@Column(name = "confirmed_at")
+	private Instant confirmedAt;
+
 	@Column(name = "completed_at")
 	private Instant completedAt;
 
@@ -137,6 +140,7 @@ public class Booking {
 				request.guests(), total, now);
 		b.source = request.source();
 		b.status = BookingStatus.CONFIRMED;
+		b.confirmedAt = now;
 		b.guestName = request.guestName().trim();
 		b.guestPhone = phone;
 		b.guestEmail = request.guestEmail() == null || request.guestEmail().isBlank() ? null : request.guestEmail().trim();
@@ -147,6 +151,7 @@ public class Booking {
 	void confirm(Instant now) {
 		requireOpenRequest(now);
 		status = BookingStatus.CONFIRMED;
+		confirmedAt = now;
 	}
 
 	void decline(String reason, Instant now) {

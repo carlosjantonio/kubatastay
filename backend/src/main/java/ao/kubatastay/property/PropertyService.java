@@ -8,6 +8,7 @@ import java.util.UUID;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -30,10 +31,14 @@ public class PropertyService {
 
 	private final RoomTypeBookings bookings;
 
-	PropertyService(PropertyRepository properties, PhotoStorage storage, RoomTypeBookings bookings) {
+	private final ApplicationEventPublisher events;
+
+	PropertyService(PropertyRepository properties, PhotoStorage storage, RoomTypeBookings bookings,
+			ApplicationEventPublisher events) {
 		this.properties = properties;
 		this.storage = storage;
 		this.bookings = bookings;
+		this.events = events;
 	}
 
 	// Owner
@@ -168,6 +173,7 @@ public class PropertyService {
 	public PropertyResponse approve(UUID adminId, UUID propertyId) {
 		Property property = properties.findById(propertyId).orElseThrow(PropertyService::notFound);
 		property.approve(adminId);
+		events.publishEvent(new ListingApproved(property.getOwnerId(), propertyId));
 		return PropertyResponse.from(property);
 	}
 
