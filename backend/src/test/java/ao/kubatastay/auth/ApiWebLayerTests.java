@@ -26,6 +26,7 @@ import ao.kubatastay.availability.CalendarService;
 import ao.kubatastay.common.config.SecurityConfig;
 import ao.kubatastay.notification.SmsSender;
 import ao.kubatastay.property.PropertyService;
+import ao.kubatastay.search.SearchService;
 import ao.kubatastay.user.Role;
 import ao.kubatastay.user.User;
 import ao.kubatastay.user.UserRepository;
@@ -55,12 +56,15 @@ class ApiWebLayerTests {
 	@MockitoBean
 	SmsSender sms;
 
-	/** Not used here; the calendar and listing controllers in the same web slice need these. */
+	/** Not used here; the calendar, listing and search controllers in the same web slice need these. */
 	@MockitoBean
 	CalendarService calendarService;
 
 	@MockitoBean
 	PropertyService propertyService;
+
+	@MockitoBean
+	SearchService searchService;
 
 	@Test
 	void pingIsPublic() throws Exception {

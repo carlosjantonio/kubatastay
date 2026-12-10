@@ -22,6 +22,9 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import ao.kubatastay.availability.CalendarChangeRequest.Action;
+import ao.kubatastay.availability.CalendarService.Candidate;
+import ao.kubatastay.availability.CalendarService.Offer;
+import ao.kubatastay.availability.CalendarService.OfferFilter;
 import ao.kubatastay.availability.QuoteResponse.Reason;
 import ao.kubatastay.common.web.ApiException;
 import ao.kubatastay.property.Fixtures;
@@ -177,6 +180,39 @@ class CalendarServiceTests {
 		assertThat(seen.today()).isEqualTo(TODAY);
 		assertThat(seen.units().getFirst().nights()).extracting(PublicCalendarResponse.Night::available)
 			.containsExactly(true, false, true);
+	}
+
+	@Test
+	void searchOffersTheCheapestUnitThatFits() {
+		UUID id = hotel.getId();
+		UUID suite = UUID.randomUUID();
+		var candidates = List.of(new Candidate(id, room, 4, 2), new Candidate(id, suite, 1, 3));
+		when(pricings.findByPropertyIdIn(any())).thenReturn(
+				List.of(new UnitPricing(id, room, new PricingRequest(room, 40_000L, 55_000L, 2, 5_000L)),
+						new UnitPricing(id, suite, new PricingRequest(suite, 70_000L, null, 1, 0L))));
+
+		// No dates: the normal price, and as many rooms as the guests need
+		assertThat(service.cheapestOffers(candidates, new OfferFilter(null, null, 1, null, null)))
+			.containsEntry(id, new Offer(room, 1, 40_000L, null));
+		assertThat(service.cheapestOffers(candidates, new OfferFilter(null, null, 3, null, null)))
+			.containsEntry(id, new Offer(suite, 1, 70_000L, null));
+		assertThat(service.cheapestOffers(candidates, new OfferFilter(null, null, 9, null, null))).isEmpty();
+		// The double is too cheap for this price range, the suite is not
+		assertThat(service.cheapestOffers(candidates, new OfferFilter(null, null, 1, 60_000L, 80_000L)))
+			.containsEntry(id, new Offer(suite, 1, 70_000L, null));
+		// One night is too short for the double; two nights cost 40 000 + 55 000 + 5 000
+		assertThat(service.cheapestOffers(candidates, new OfferFilter(TODAY, TODAY.plusDays(1), 1, null, null)))
+			.containsEntry(id, new Offer(suite, 1, 70_000L, 70_000L));
+		assertThat(service.cheapestOffers(candidates, new OfferFilter(TODAY, TODAY.plusDays(2), 1, null, null)))
+			.containsEntry(id, new Offer(room, 1, 47_500L, 100_000L));
+	}
+
+	@Test
+	void searchNeedsBothDatesOrNeither() {
+		assertCode(() -> service.cheapestOffers(List.of(), new OfferFilter(TODAY, null, 1, null, null)),
+				"calendar.dates.incomplete");
+		assertCode(() -> service.cheapestOffers(List.of(), new OfferFilter(TODAY.minusDays(1), TODAY, 1, null, null)),
+				"calendar.past");
 	}
 
 }

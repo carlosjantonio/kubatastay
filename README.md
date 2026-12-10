@@ -12,7 +12,7 @@ compose.yaml  PostgreSQL 18 and Mailpit for local development
 ```
 
 Backend modules live under `backend/src/main/java/ao/kubatastay/`, one package per feature:
-`auth`, `user`, `property`, `availability`, `booking`, `review`, `messaging`, `subscription`, `notification`, `admin`, `common`.
+`auth`, `user`, `property`, `availability`, `search`, `booking`, `review`, `messaging`, `subscription`, `notification`, `admin`, `common`.
 Database migrations are in `backend/src/main/resources/db/migration` (Flyway).
 
 Frontend features live under `frontend/src/features/` (`search`, `listing`, `booking`, `host`, `admin`, `auth`); shared code is in `frontend/src/shared/`, translations in `frontend/src/locales/`.
@@ -58,6 +58,11 @@ The app runs at http://localhost:5173, the API at http://localhost:8080 (`GET /a
 - Owners: `PUT /api/v1/host/properties/{id}/pricing` sets the normal prices, `GET .../calendar?from=&to=` reads nights, `PUT .../calendar` changes a range of nights (`SET_PRICE`, `SET_AVAILABILITY`, `RESET`).
 - Guests, live listings only: `GET /api/v1/public/properties/{id}/calendar?from=&to=` and `/quote?roomTypeId=&checkIn=&checkOut=&rooms=&guests=`.
 - The weekend price applies to Friday and Saturday nights. "Today" is the date in Luanda.
+
+## Search
+
+- `GET /api/v1/public/search` finds live listings. All parameters are optional: `q` (city, neighbourhood or province, commas between parts), `checkIn` and `checkOut` (both or neither), `guests`, `type` (`ROOM` or `HOME`), `minPrice` and `maxPrice` (per night, for all rooms the guests need), `page`, `size`.
+- The map uses Leaflet with OpenStreetMap's public tiles and needs internet access. Pins are rounded to about 1 km.
 
 ## Tests
 

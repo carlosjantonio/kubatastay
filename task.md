@@ -23,8 +23,9 @@ Build order for the Kubata Stay MVP. Full scope is in the [product plan](https:/
   Availability calendar per unit or room type; base price per night, weekend price, minimum stay, cleaning fee. Prices in kwanza (AOA).
   Done 2026-12-10: prices per room type or whole home (base, Friday and Saturday, minimum stay, cleaning fee once per stay); special prices, closed nights and rooms for sale per night, up to two years ahead; owner calendar page; guests see free nights and the total for their dates on the listing. 98 backend tests (84 mock, 14 with database). Bookings do not take rooms off the calendar until task 5.
 
-- [ ] **4. Search**
+- [x] **4. Search**
   By city or neighbourhood, dates, guests, type (room or whole home) and price; list view and map view.
+  Done 2026-12-10: search by place (accents and case ignored), dates, guests, room or whole home, and price per night; cheapest first, 20 per page; works out how many rooms a group needs and shows the total for the dates; list and map (Leaflet with OpenStreetMap); the search lives in the address bar and carries its dates and guests to the listing. 110 backend tests (92 mock, 18 with database).
 
 - [ ] **5. Booking requests with confirmation emails**
   Guest requests to book; the owner confirms or declines in the app; confirmation email to guest and owner. Unanswered requests expire after 24 hours and the guest is emailed. States: requested, confirmed, checked in, completed, declined, expired, no-show, cancelled. No double booking (date-range exclusion constraint). Owners can log WhatsApp or phone bookings themselves.
@@ -57,4 +58,8 @@ Build order for the Kubata Stay MVP. Full scope is in the [product plan](https:/
 - Decide whether edits to a live listing go back to review; today they stay live (task 2).
 - Adding or removing a room type or photo in the listing editor discards unsaved changes in the form above it (task 2).
 - Listings can go live without prices; guests then see "no prices yet". Decide whether prices are required before review (task 3).
+- Choose a map tile provider before launch; OpenStreetMap's public tiles are for light use only (task 4).
+- Group map pins that overlap (task 4).
+- Search prices every live listing in the chosen place on each request; move that into SQL if it gets slow with thousands of listings (task 4).
+- Let owners pick their location on a map instead of typing coordinates; listings without them are missing from the map (task 4).
 - Room types can be deleted freely; block it once bookings exist (task 2, before task 5).

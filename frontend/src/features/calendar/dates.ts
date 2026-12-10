@@ -3,6 +3,10 @@
 const at = (day: string) => new Date(`${day}T00:00:00Z`)
 const toDay = (date: Date) => date.toISOString().slice(0, 10)
 
+/** A real date written as YYYY-MM-DD. */
+export const isDay = (text: string | null): text is string =>
+  /^\d{4}-\d{2}-\d{2}$/.test(text ?? '') && !Number.isNaN(at(text!).getTime())
+
 export function addDays(day: string, count: number): string {
   const date = at(day)
   date.setUTCDate(date.getUTCDate() + count)

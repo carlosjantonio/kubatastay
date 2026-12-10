@@ -55,6 +55,10 @@ public class UnitPricing {
 		this.updatedAt = Instant.now();
 	}
 
+	public UUID getPropertyId() {
+		return propertyId;
+	}
+
 	public UUID getRoomTypeId() {
 		return roomTypeId;
 	}
@@ -65,6 +69,11 @@ public class UnitPricing {
 
 	public Long getWeekendPrice() {
 		return weekendPrice;
+	}
+
+	/** The price of the cheapest normal night. */
+	public long lowestPrice() {
+		return weekendPrice == null ? basePrice : Math.min(basePrice, weekendPrice);
 	}
 
 	public int getMinStay() {

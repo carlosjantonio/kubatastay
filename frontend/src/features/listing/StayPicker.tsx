@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useSearchParams } from 'react-router'
 import { apiGet } from '../../shared/api/client'
 import { useErrorMessage } from '../auth/useErrorMessage'
-import { addDays, addMonths, formatDay, todayInLuanda } from '../calendar/dates'
+import { addDays, addMonths, formatDay, isDay, todayInLuanda } from '../calendar/dates'
 import { MonthGrid } from '../calendar/MonthGrid'
 import { CellPrice } from '../calendar/CellPrice'
 import { formatKz } from '../calendar/money'
@@ -18,13 +19,22 @@ export function StayPicker({ listing }: { listing: PublicProperty }) {
   const errorMessage = useErrorMessage()
   const base = `/api/v1/public/properties/${listing.id}`
   const isHome = listing.type === 'HOME'
-  const [month, setMonth] = useState(() => addMonths(todayInLuanda(), 0))
+  // Search links here with the dates, guests and room it found.
+  const [params] = useSearchParams()
+  const [found] = useState(() => {
+    const [from, to] = [params.get('checkIn'), params.get('checkOut')]
+    const valid = isDay(from) && isDay(to) && from >= todayInLuanda() && to > from
+    return { checkIn: valid ? from : null, checkOut: valid ? to : null }
+  })
+  const [month, setMonth] = useState(() => addMonths(found.checkIn ?? todayInLuanda(), 0))
   const [calendar, setCalendar] = useState<PublicCalendar | null>(null)
-  const [roomTypeId, setRoomTypeId] = useState(listing.roomTypes[0]?.id ?? null)
-  const [checkIn, setCheckIn] = useState<string | null>(null)
-  const [checkOut, setCheckOut] = useState<string | null>(null)
-  const [guests, setGuests] = useState('1')
-  const [rooms, setRooms] = useState('1')
+  const [roomTypeId, setRoomTypeId] = useState(
+    () => (listing.roomTypes.find((r) => r.id === params.get('roomTypeId')) ?? listing.roomTypes[0])?.id ?? null,
+  )
+  const [checkIn, setCheckIn] = useState(found.checkIn)
+  const [checkOut, setCheckOut] = useState(found.checkOut)
+  const [guests, setGuests] = useState(params.get('guests') ?? '1')
+  const [rooms, setRooms] = useState(params.get('rooms') ?? '1')
   const [quote, setQuote] = useState<Quote | null>(null)
   const [error, setError] = useState<string | null>(null)
 
