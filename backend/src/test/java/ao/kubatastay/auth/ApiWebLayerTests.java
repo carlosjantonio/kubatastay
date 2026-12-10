@@ -22,6 +22,7 @@ import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
+import ao.kubatastay.availability.CalendarService;
 import ao.kubatastay.common.config.SecurityConfig;
 import ao.kubatastay.notification.SmsSender;
 import ao.kubatastay.property.PropertyService;
@@ -54,7 +55,10 @@ class ApiWebLayerTests {
 	@MockitoBean
 	SmsSender sms;
 
-	/** Not used here; the listing controllers in the same web slice need it. */
+	/** Not used here; the calendar and listing controllers in the same web slice need these. */
+	@MockitoBean
+	CalendarService calendarService;
+
 	@MockitoBean
 	PropertyService propertyService;
 

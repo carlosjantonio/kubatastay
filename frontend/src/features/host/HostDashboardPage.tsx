@@ -27,7 +27,8 @@ export function HostDashboardPage() {
             <div>
               <Link to={`/host/properties/${p.id}`}><strong>{p.title}</strong></Link>
               <p className="muted">{t(`listing.types.${p.type}`)} · {p.city}</p>
-              <StatusBadge status={p.status} />
+              <StatusBadge status={p.status} />{' '}
+              <Link to={`/host/properties/${p.id}/calendar`}>{t('calendar.open')}</Link>
               {p.status === 'REJECTED' && p.rejectionReason && (
                 <p className="error">{t('host.rejectedBecause', { reason: p.rejectionReason })}</p>
               )}

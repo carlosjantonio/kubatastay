@@ -52,6 +52,13 @@ The app runs at http://localhost:5173, the API at http://localhost:8080 (`GET /a
 - `GET /api/v1/public/properties/{id}` shows live listings; photos are served from `/api/v1/public/photos/{id}`.
 - Photos are stored on disk in `PHOTO_DIR` (default `./data/photos`).
 
+## Calendar and prices
+
+- Prices are whole kwanza, set per room type, or once for a whole home (leave out `roomTypeId`).
+- Owners: `PUT /api/v1/host/properties/{id}/pricing` sets the normal prices, `GET .../calendar?from=&to=` reads nights, `PUT .../calendar` changes a range of nights (`SET_PRICE`, `SET_AVAILABILITY`, `RESET`).
+- Guests, live listings only: `GET /api/v1/public/properties/{id}/calendar?from=&to=` and `/quote?roomTypeId=&checkIn=&checkOut=&rooms=&guests=`.
+- The weekend price applies to Friday and Saturday nights. "Today" is the date in Luanda.
+
 ## Tests
 
 Quick tests with mocks, no database or Docker needed:

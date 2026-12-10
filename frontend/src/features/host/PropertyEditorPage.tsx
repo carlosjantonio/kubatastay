@@ -124,6 +124,7 @@ export function PropertyEditorPage() {
         <h1>{isNew ? t('host.newListing') : form.title}</h1>
         {property && <StatusBadge status={property.status} />}
       </div>
+      {property && <p><Link to={`/host/properties/${property.id}/calendar`}>{t('calendar.open')}</Link></p>}
       {property?.status === 'REJECTED' && property.rejectionReason && (
         <p className="error">{t('host.rejectedBecause', { reason: property.rejectionReason })}</p>
       )}
