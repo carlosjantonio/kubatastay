@@ -267,6 +267,14 @@
       "guest": {
         "noAccount": "This guest has no account in the app."
       }
+    },
+    "review": {
+      "exists": "You have already reviewed this stay.",
+      "tooLate": "The 14 days to review are over.",
+      "notFound": "Review not found.",
+      "reply": {
+        "exists": "This review already has a reply."
+      }
     }
   },
   "listing": {
@@ -477,5 +485,35 @@
     "older": "Show earlier messages",
     "write": "Write a message",
     "send": "Send"
+  },
+  "review": {
+    "title": "Reviews",
+    "none": "This place has no reviews yet.",
+    "count_one": "{{count}} review",
+    "count_other": "{{count}} reviews",
+    "stars_one": "{{count}} star",
+    "stars_other": "{{count}} stars",
+    "more": "Show more reviews",
+    "ask": {
+      "GUEST": "Review {{about}}",
+      "HOST": "Review {{about}}"
+    },
+    "text": "What would you like to say?",
+    "hint": "You can review until {{until}}. It appears once you have both written one or the time is up, and cannot be changed afterwards.",
+    "hintLast": "You can review until {{until}}. It appears right away and cannot be changed.",
+    "send": "Publish review",
+    "mine": "Your review",
+    "hidden": "Still hidden. It appears when the other side writes theirs, or on {{until}}.",
+    "theirs": {
+      "GUEST": "{{name}} reviewed you",
+      "HOST": "{{name}} reviewed the stay"
+    },
+    "over": "The time to review is over.",
+    "reply": "Reply in public",
+    "yourReply": "Your reply",
+    "replyHint": "Everyone can read it. You can only reply once.",
+    "sendReply": "Publish reply",
+    "ownerReply": "The owner's reply",
+    "guestRating": "Guest rating:"
   }
 }

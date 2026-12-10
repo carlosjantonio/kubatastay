@@ -30,7 +30,7 @@ class SearchServiceTests {
 
 	private static Row row(UUID id, UUID room, String title) {
 		return new Row(id, room == null ? PropertyType.HOME : PropertyType.HOTEL, title, null, "Luanda", "Luanda", null,
-				null, null, room, room == null ? null : title, 3, 2);
+				null, null, room, room == null ? null : title, 3, 2, null, 0);
 	}
 
 	private static SearchRequest request(String q, Long min, Long max, Integer page, Integer size) {

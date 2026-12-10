@@ -39,8 +39,9 @@ Build order for the Kubata Stay MVP. Full scope is in the [product plan](https:/
   Chat between guest and host about a listing or booking.
   Done 2026-12-10: one conversation per guest and listing, opened from the listing (phone check first) or from a booking by either side; bookings shown on top; new messages appear within a few seconds on an open chat; unread count in the menu; one email when a message stays unread for 2 minutes, and no more until it is read. 155 backend tests (127 mock, 28 with database).
 
-- [ ] **8. Reviews**
+- [x] **8. Reviews**
   Two-way reviews after a completed stay, 1 to 5 stars plus text, 14-day window, hidden until both submit or the window closes. Host can post one public reply.
+  Done 2026-12-10: guest and owner review each other for 14 days after check-out, from the booking; neither sees the other's review until both have written or the time is up; the owner replies once in public; ratings show on the listing and in search, and owners see how other owners rated a guest who asks for a room; both get an email inviting them to review. 169 backend tests (136 mock, 33 with database).
 
 - [ ] **9. Host dashboard**
   Owner's bookings, requests waiting for an answer, and their free trial or subscription status.
@@ -69,6 +70,7 @@ Build order for the Kubata Stay MVP. Full scope is in the [product plan](https:/
 - An email that fails to send is only logged; add retries (task 5).
 - Let people choose their language; every account is saved as pt-AO, so emails are always in Portuguese (task 5).
 - Listings made before task 6 have no WhatsApp number until their owner adds one (task 6).
+- Let admins hide a review that breaks the rules (task 8, belongs with task 10).
 - Let people block or report someone in a chat, and limit how many messages one person can send (task 7, before launch).
 - Open chats ask the server for news every 4 seconds; move to push (WebSocket or server-sent events) if many people chat at once (task 7).
 - Cancelling ignores the cancellation policy, because nothing is paid through the app yet (task 5).

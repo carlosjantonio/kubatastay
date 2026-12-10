@@ -81,6 +81,13 @@ class BookingEmails {
 			case EXPIRED -> toGuest("expired", b, p, host);
 			case CANCELLED_BY_GUEST -> toHost("cancelled", b, p, host);
 			case CANCELLED_BY_HOST -> toGuest("cancelled", b, p, host);
+			case COMPLETED -> {
+				// Both are invited to review; a guest the owner wrote down has no account to do it with
+				if (b.getGuestId() != null) {
+					toHost("completed", b, p, host);
+					toGuest("completed", b, p, host);
+				}
+			}
 		}
 	}
 

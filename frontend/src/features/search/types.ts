@@ -16,6 +16,9 @@ export interface SearchResult {
   rooms: number
   nightlyPrice: number | null
   stayTotal: number | null
+  /** Null without reviews. */
+  rating: number | null
+  reviewCount: number
 }
 
 export interface SearchResponse {

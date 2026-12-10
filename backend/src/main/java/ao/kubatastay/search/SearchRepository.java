@@ -21,7 +21,7 @@ class SearchRepository {
 
 	record Row(UUID propertyId, PropertyType type, String title, String neighbourhood, String city, String province,
 			BigDecimal approxLatitude, BigDecimal approxLongitude, UUID photoId, UUID roomTypeId, String roomName,
-			int unitCount, Integer capacity) {
+			int unitCount, Integer capacity, BigDecimal rating, int reviewCount) {
 	}
 
 	/**
@@ -36,8 +36,12 @@ class SearchRepository {
 				       (SELECT ph.id FROM property_photos ph WHERE ph.property_id = p.id
 				        ORDER BY ph.position LIMIT 1) AS photo_id,
 				       r.id AS room_type_id, r.name AS room_name,
-				       coalesce(r.unit_count, 1) AS unit_count, coalesce(r.capacity, p.max_guests) AS capacity
+				       coalesce(r.unit_count, 1) AS unit_count, coalesce(r.capacity, p.max_guests) AS capacity,
+				       reviewed.rating, reviewed.review_count
 				FROM properties p
+				CROSS JOIN LATERAL (
+				    SELECT round(avg(v.rating), 1) AS rating, count(*) AS review_count
+				    FROM visible_reviews v WHERE v.property_id = p.id AND v.author = 'GUEST') reviewed
 				LEFT JOIN room_types r ON r.property_id = p.id AND p.type <> 'HOME'
 				WHERE p.status = 'APPROVED'
 				  AND (p.type = 'HOME' OR r.id IS NOT NULL)

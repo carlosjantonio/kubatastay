@@ -64,7 +64,7 @@ public class SearchService {
 		return new Result(r.propertyId(), r.type(), r.title(), r.neighbourhood(), r.city(), r.province(),
 				r.approxLatitude(), r.approxLongitude(),
 				r.photoId() == null ? null : "/api/v1/public/photos/" + r.photoId(), r.roomTypeId(), r.roomName(),
-				offer.rooms(), offer.nightlyPrice(), offer.total());
+				offer.rooms(), offer.nightlyPrice(), offer.total(), r.rating(), r.reviewCount());
 	}
 
 }
