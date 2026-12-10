@@ -7,6 +7,7 @@ import { ReasonForm } from '../booking/ReasonForm'
 import { StaySummary } from '../booking/StaySummary'
 import type { Booking, BookingStatus } from '../booking/types'
 import { formatMoment, todayInLuanda } from '../calendar/dates'
+import { MessageButton } from '../messaging/MessageButton'
 import type { Property } from '../listing/types'
 import { LogBookingForm } from './LogBookingForm'
 
@@ -100,6 +101,7 @@ function HostBooking({ booking, onChange }: { booking: Booking; onChange: (booki
       </p>
       <StaySummary booking={booking} />
       {booking.guestPhone && <p><a href={`tel:${booking.guestPhone}`}>{booking.guestPhone}</a></p>}
+      {booking.source === 'APP' && <div className="actions"><MessageButton about={{ bookingId: booking.id }} label={t('messages.toGuest')} /></div>}
       {booking.message && <p className="pre">“{booking.message}”</p>}
       {booking.reason && <p>{t('booking.reason')}: {booking.reason}</p>}
       {booking.status === 'REQUESTED' && booking.expiresAt && (

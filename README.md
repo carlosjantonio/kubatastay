@@ -73,6 +73,11 @@ The app runs at http://localhost:5173, the API at http://localhost:8080 (`GET /a
 - "Book on WhatsApp" uses the listing's own `whatsapp` number, which is public. Such a booking is only known to the app once the owner writes it down.
 - Emails are sent in the background after the change is saved. Set `MAIL_HOST`, `MAIL_PORT` and `MAIL_FROM` outside development. The texts are in `backend/src/main/resources/i18n/`.
 
+## Messages
+
+- A guest and an owner share one conversation per listing (`/api/v1/conversations`). Guests start it from a live listing and need a verified phone; either side can open it from a booking.
+- Open chats check for new messages every 4 seconds. A message unread for `MESSAGE_EMAIL_DELAY` (2 minutes) causes one email, and no further ones until the reader opens the chat.
+
 ## Tests
 
 Quick tests with mocks, no database or Docker needed:
