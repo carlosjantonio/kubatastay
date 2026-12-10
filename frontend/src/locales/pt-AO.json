@@ -13,7 +13,36 @@
   },
   "search": {
     "title": "Para onde vai?",
-    "placeholder": "Cidade ou bairro"
+    "placeholder": "Cidade ou bairro",
+    "place": "Onde",
+    "checkIn": "Entrada",
+    "checkOut": "Saída",
+    "guests": "Hóspedes",
+    "type": "Tipo",
+    "anyType": "Qualquer",
+    "ROOM": "Quarto",
+    "HOME": "Casa inteira",
+    "minPrice": "Preço mínimo por noite (Kz)",
+    "maxPrice": "Preço máximo por noite (Kz)",
+    "submit": "Procurar",
+    "clear": "Limpar filtros",
+    "results_one": "{{count}} alojamento",
+    "results_other": "{{count}} alojamentos",
+    "none": "Não encontrámos alojamentos. Experimente outras datas ou menos filtros.",
+    "list": "Lista",
+    "map": "Mapa",
+    "view": "Ver como",
+    "perNight": "{{price}} por noite",
+    "from": "desde {{price}} por noite",
+    "total": "{{price}} no total",
+    "noPrice": "Ainda sem preços",
+    "needRooms": "{{count}} × {{room}}",
+    "previous": "Página anterior",
+    "next": "Página seguinte",
+    "page": "Página {{page}} de {{pages}}",
+    "approx": "Os pinos mostram uma localização aproximada.",
+    "notOnMap_one": "{{count}} alojamento desta página não indicou a localização.",
+    "notOnMap_other": "{{count}} alojamentos desta página não indicaram a localização."
   },
   "host": {
     "title": "Os meus anúncios",
@@ -102,10 +131,6 @@
       "PROPERTY_MANAGER": "Gerir um hotel, pensão ou várias propriedades"
     }
   },
-  "api": {
-    "ok": "API ligada",
-    "down": "API indisponível"
-  },
   "verify": {
     "title": "Confirmar telefone",
     "intro": "Vamos enviar um código por SMS para {{phone}}.",
@@ -191,6 +216,14 @@
       },
       "pricing": {
         "required": "Defina primeiro o preço normal."
+      },
+      "dates": {
+        "incomplete": "Indique a entrada e a saída."
+      }
+    },
+    "search": {
+      "price": {
+        "invalid": "O preço mínimo é maior do que o máximo."
       }
     }
   },

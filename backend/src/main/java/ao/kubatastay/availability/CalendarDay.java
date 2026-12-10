@@ -42,6 +42,10 @@ public class CalendarDay {
 		this.availableUnits = availableUnits;
 	}
 
+	public UUID getPropertyId() {
+		return propertyId;
+	}
+
 	public UUID getRoomTypeId() {
 		return roomTypeId;
 	}

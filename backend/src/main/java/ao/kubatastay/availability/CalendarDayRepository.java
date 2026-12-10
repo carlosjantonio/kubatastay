@@ -1,6 +1,7 @@
 package ao.kubatastay.availability;
 
 import java.time.LocalDate;
+import java.util.Collection;
 import java.util.List;
 import java.util.UUID;
 
@@ -12,6 +13,8 @@ import org.springframework.data.jpa.repository.Query;
 interface CalendarDayRepository extends JpaRepository<CalendarDay, UUID> {
 
 	List<CalendarDay> findByPropertyIdAndDayBetween(UUID propertyId, LocalDate from, LocalDate to);
+
+	List<CalendarDay> findByPropertyIdInAndDayBetween(Collection<UUID> propertyIds, LocalDate from, LocalDate to);
 
 	@Modifying(flushAutomatically = true, clearAutomatically = true)
 	@Query(nativeQuery = true, value = """

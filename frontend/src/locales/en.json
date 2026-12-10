@@ -13,7 +13,36 @@
   },
   "search": {
     "title": "Where are you going?",
-    "placeholder": "City or neighbourhood"
+    "placeholder": "City or neighbourhood",
+    "place": "Where",
+    "checkIn": "Check-in",
+    "checkOut": "Check-out",
+    "guests": "Guests",
+    "type": "Type",
+    "anyType": "Any",
+    "ROOM": "Room",
+    "HOME": "Whole home",
+    "minPrice": "Lowest price per night (Kz)",
+    "maxPrice": "Highest price per night (Kz)",
+    "submit": "Search",
+    "clear": "Clear filters",
+    "results_one": "{{count}} place",
+    "results_other": "{{count}} places",
+    "none": "No places found. Try other dates or fewer filters.",
+    "list": "List",
+    "map": "Map",
+    "view": "View as",
+    "perNight": "{{price}} per night",
+    "from": "from {{price}} per night",
+    "total": "{{price}} in total",
+    "noPrice": "No prices yet",
+    "needRooms": "{{count}} × {{room}}",
+    "previous": "Previous page",
+    "next": "Next page",
+    "page": "Page {{page}} of {{pages}}",
+    "approx": "Pins show an approximate location.",
+    "notOnMap_one": "{{count}} place on this page has no location set.",
+    "notOnMap_other": "{{count}} places on this page have no location set."
   },
   "host": {
     "title": "My listings",
@@ -102,10 +131,6 @@
       "PROPERTY_MANAGER": "Run a hotel, guesthouse or several properties"
     }
   },
-  "api": {
-    "ok": "API connected",
-    "down": "API unavailable"
-  },
   "verify": {
     "title": "Verify your phone",
     "intro": "We'll text a code to {{phone}}.",
@@ -191,6 +216,14 @@
       },
       "pricing": {
         "required": "Set the normal price first."
+      },
+      "dates": {
+        "incomplete": "Give both check-in and check-out."
+      }
+    },
+    "search": {
+      "price": {
+        "invalid": "The lowest price is above the highest."
       }
     }
   },
