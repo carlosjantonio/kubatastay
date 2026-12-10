@@ -172,6 +172,26 @@
         "tooLarge": "Cada fotografia pode ter até 10 MB.",
         "type": "Use uma imagem JPEG, PNG ou WebP."
       }
+    },
+    "calendar": {
+      "past": "Não é possível escolher noites que já passaram.",
+      "tooFar": "O calendário só está aberto para os próximos dois anos.",
+      "range": {
+        "invalid": "A data final tem de ser depois da inicial.",
+        "tooLong": "Escolha no máximo um ano de cada vez."
+      },
+      "stay": {
+        "tooLong": "A estadia máxima é de 90 noites."
+      },
+      "unit": {
+        "invalid": "Escolha um tipo de quarto."
+      },
+      "units": {
+        "tooMany": "Não tem tantos quartos deste tipo."
+      },
+      "pricing": {
+        "required": "Defina primeiro o preço normal."
+      }
     }
   },
   "listing": {
@@ -220,5 +240,62 @@
     "checkOut": "Saída até às {{time}}.",
     "payOnArrival": "Paga directamente ao proprietário na chegada.",
     "notFound": "Este anúncio não existe ou ainda não foi publicado."
+  },
+  "calendar": {
+    "title": "Preços e calendário",
+    "open": "Preços e calendário",
+    "room": "Tipo de quarto",
+    "home": "Casa inteira",
+    "noRooms": "Adicione primeiro um tipo de quarto ao anúncio.",
+    "pricingTitle": "Preços",
+    "basePrice": "Preço por noite (Kz)",
+    "weekendPrice": "Preço ao fim-de-semana (Kz)",
+    "weekendHint": "Opcional. Noites de sexta-feira e sábado.",
+    "minStay": "Estadia mínima (noites)",
+    "cleaningFee": "Taxa de limpeza (Kz)",
+    "cleaningHint": "Cobrada uma vez por estadia.",
+    "savePricing": "Guardar preços",
+    "noPricing": "Defina o preço por noite. Sem preço, os hóspedes não podem reservar.",
+    "calendarTitle": "Calendário",
+    "pickHint": "Escolha a primeira e a última noite que quer alterar.",
+    "previous": "Mês anterior",
+    "next": "Mês seguinte",
+    "closed": "Fechado",
+    "free_one": "{{count}} livre",
+    "free_other": "{{count}} livres",
+    "selected_one": "{{from}} ({{count}} noite)",
+    "selected_other": "{{from}} a {{to}} ({{count}} noites)",
+    "specialPrice": "Preço especial (Kz)",
+    "setPrice": "Aplicar preço",
+    "units": "Quartos à venda",
+    "setUnits": "Aplicar",
+    "close": "Fechar noites",
+    "openNights": "Abrir noites",
+    "reset": "Repor valores normais",
+    "clear": "Limpar selecção",
+    "changed": "Alterado"
+  },
+  "stay": {
+    "title": "Ver preço e disponibilidade",
+    "room": "Tipo de quarto",
+    "checkIn": "Entrada",
+    "checkOut": "Saída",
+    "guests": "Hóspedes",
+    "rooms": "Quartos",
+    "pickHint": "Escolha no calendário o dia de entrada e o dia de saída.",
+    "from": "desde {{price}} por noite",
+    "nights_one": "{{count}} noite",
+    "nights_other": "{{count}} noites",
+    "cleaningFee": "Taxa de limpeza",
+    "total": "Total",
+    "clear": "Limpar datas",
+    "unavailable": "Indisponível",
+    "noPrice": "O proprietário ainda não definiu preços.",
+    "reasons": {
+      "NO_PRICE": "O proprietário ainda não definiu preços.",
+      "NOT_AVAILABLE": "Não há quartos livres em todas estas noites.",
+      "MIN_STAY": "A estadia mínima é de {{count}} noites.",
+      "TOO_MANY_GUESTS": "São demasiados hóspedes para esta opção."
+    }
   }
 }

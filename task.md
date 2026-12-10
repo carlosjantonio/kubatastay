@@ -19,8 +19,9 @@ Build order for the Kubata Stay MVP. Full scope is in the [product plan](https:/
   Owners create properties (hotel, guesthouse, home) with photos, description, amenities, house rules, location and cancellation policy (Flexible, Moderate, Strict); hotels add room types with a count. Admin approval before a listing goes live.
   Done 2026-12-09: draft → in review → live (or rejected with a reason) flow; room types for hotels and guesthouses; 3 to 20 photos (JPEG/PNG/WebP, 10 MB, checked by content) on local disk; 17 amenities; public page hides the street address and rounds the map pin to about 1 km. Owner editor, admin review page and public listing page. 77 backend tests (65 mock, 12 with database).
 
-- [ ] **3. Calendar and pricing**
+- [x] **3. Calendar and pricing**
   Availability calendar per unit or room type; base price per night, weekend price, minimum stay, cleaning fee. Prices in kwanza (AOA).
+  Done 2026-12-10: prices per room type or whole home (base, Friday and Saturday, minimum stay, cleaning fee once per stay); special prices, closed nights and rooms for sale per night, up to two years ahead; owner calendar page; guests see free nights and the total for their dates on the listing. 98 backend tests (84 mock, 14 with database). Bookings do not take rooms off the calendar until task 5.
 
 - [ ] **4. Search**
   By city or neighbourhood, dates, guests, type (room or whole home) and price; list view and map view.
@@ -54,4 +55,6 @@ Build order for the Kubata Stay MVP. Full scope is in the [product plan](https:/
 - Rate-limit login and registration attempts per IP (task 1).
 - Move photos to S3-compatible storage and resize them for slow networks (task 2).
 - Decide whether edits to a live listing go back to review; today they stay live (task 2).
+- Adding or removing a room type or photo in the listing editor discards unsaved changes in the form above it (task 2).
+- Listings can go live without prices; guests then see "no prices yet". Decide whether prices are required before review (task 3).
 - Room types can be deleted freely; block it once bookings exist (task 2, before task 5).

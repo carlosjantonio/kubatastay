@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useParams } from 'react-router'
 import { apiGet, apiUrl } from '../../shared/api/client'
+import { StayPicker } from './StayPicker'
 import type { PublicProperty } from './types'
 
 export function ListingPage() {
@@ -53,6 +54,8 @@ export function ListingPage() {
           </ul>
         </section>
       )}
+
+      <StayPicker listing={listing} />
 
       {listing.amenities.length > 0 && (
         <section>

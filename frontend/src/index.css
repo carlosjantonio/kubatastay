@@ -65,4 +65,29 @@ button.danger { color: #b91c1c; }
 .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .chips li { padding: 0.25rem 0.6rem; border: 1px solid #e5e7eb; border-radius: 999px; }
 .rooms li { padding: 0.5rem 0; border-bottom: 1px solid #f3f4f6; }
+.form select { padding: 0.6rem; font: inherit; border: 1px solid #d1d5db; border-radius: 6px; background: #fff; }
+.month { max-width: 640px; }
+.month .link { font-size: 1.25rem; padding: 0.25rem 0.75rem; }
+.month .link:disabled { color: #9ca3af; cursor: default; }
+.month-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin-top: 0.5rem; }
+.weekday { text-align: center; font-size: 0.75rem; color: #6b7280; }
+.day { display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 64px; padding: 0.35rem 0.1rem; border: 1px solid #e5e7eb; border-radius: 6px; background: #fff; color: inherit; font: inherit; cursor: pointer; }
+.day small { font-size: 0.68rem; color: #4b5563; white-space: nowrap; }
+.day:disabled { color: #9ca3af; background: #f9fafb; cursor: default; }
+.day.changed { border-color: #d97706; }
+.day.closed { background: #f3f4f6; }
+.day.closed > span { text-decoration: line-through; }
+.day.selected, .day.selected small { background: #1d4ed8; color: #fff; }
+.day:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 2px; }
+.night-actions { max-width: 640px; margin-top: 1rem; padding: 1rem; border: 1px solid #e5e7eb; border-radius: 8px; }
+.inline-form { display: flex; gap: 0.75rem; align-items: flex-end; }
+.inline-form label { flex: 1; }
+.actions { flex-wrap: wrap; }
+.stay-columns { display: grid; grid-template-columns: minmax(0, 3fr) minmax(220px, 2fr); gap: 1.5rem; align-items: start; }
+.stay-summary { padding: 1rem; border: 1px solid #e5e7eb; border-radius: 8px; }
+.quote { margin: 0; }
+.quote div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.25rem 0; }
+.quote dd { margin: 0; }
+.quote .total { font-weight: 700; border-top: 1px solid #e5e7eb; }
 @media (max-width: 600px) { .gallery { grid-template-columns: 1fr; } .gallery img:first-child { grid-row: auto; } .grid-3 { grid-template-columns: 1fr; } }
+@media (max-width: 700px) { .stay-columns { grid-template-columns: minmax(0, 1fr); } .month-grid { gap: 2px; } .day { min-height: 56px; } .day small { font-size: 0.62rem; } .day .currency { display: none; } }

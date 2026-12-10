@@ -6,6 +6,7 @@ import { RequireAuth } from '../features/auth/RequireAuth'
 import { VerifyPhonePage } from '../features/auth/VerifyPhonePage'
 import { BookingPage } from '../features/booking/BookingPage'
 import { HostDashboardPage } from '../features/host/HostDashboardPage'
+import { PricingCalendarPage } from '../features/host/PricingCalendarPage'
 import { PropertyEditorPage } from '../features/host/PropertyEditorPage'
 import { ListingPage } from '../features/listing/ListingPage'
 import { SearchPage } from '../features/search/SearchPage'
@@ -21,6 +22,7 @@ export const router = createBrowserRouter([
       { path: 'host', element: <RequireAuth roles={['HOST', 'PROPERTY_MANAGER']}><HostDashboardPage /></RequireAuth> },
       { path: 'host/properties/new', element: <RequireAuth roles={['HOST', 'PROPERTY_MANAGER']}><PropertyEditorPage /></RequireAuth> },
       { path: 'host/properties/:propertyId', element: <RequireAuth roles={['HOST', 'PROPERTY_MANAGER']}><PropertyEditorPage /></RequireAuth> },
+      { path: 'host/properties/:propertyId/calendar', element: <RequireAuth roles={['HOST', 'PROPERTY_MANAGER']}><PricingCalendarPage /></RequireAuth> },
       { path: 'admin', element: <RequireAuth roles={['ADMIN']}><AdminPage /></RequireAuth> },
       { path: 'login', element: <LoginPage /> },
       { path: 'register', element: <RegisterPage /> },

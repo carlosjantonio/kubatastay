@@ -172,6 +172,26 @@
         "tooLarge": "Each photo can be up to 10 MB.",
         "type": "Use a JPEG, PNG or WebP image."
       }
+    },
+    "calendar": {
+      "past": "Nights in the past can't be chosen.",
+      "tooFar": "The calendar is only open two years ahead.",
+      "range": {
+        "invalid": "The end date must be after the start date.",
+        "tooLong": "Choose at most one year at a time."
+      },
+      "stay": {
+        "tooLong": "Stays can be at most 90 nights."
+      },
+      "unit": {
+        "invalid": "Choose a room type."
+      },
+      "units": {
+        "tooMany": "You don't have that many rooms of this type."
+      },
+      "pricing": {
+        "required": "Set the normal price first."
+      }
     }
   },
   "listing": {
@@ -220,5 +240,62 @@
     "checkOut": "Check-out by {{time}}.",
     "payOnArrival": "You pay the owner directly on arrival.",
     "notFound": "This listing doesn't exist or isn't live yet."
+  },
+  "calendar": {
+    "title": "Prices and calendar",
+    "open": "Prices and calendar",
+    "room": "Room type",
+    "home": "Whole home",
+    "noRooms": "Add a room type to the listing first.",
+    "pricingTitle": "Prices",
+    "basePrice": "Price per night (Kz)",
+    "weekendPrice": "Weekend price (Kz)",
+    "weekendHint": "Optional. Friday and Saturday nights.",
+    "minStay": "Minimum stay (nights)",
+    "cleaningFee": "Cleaning fee (Kz)",
+    "cleaningHint": "Charged once per stay.",
+    "savePricing": "Save prices",
+    "noPricing": "Set a price per night. Guests can't book without one.",
+    "calendarTitle": "Calendar",
+    "pickHint": "Choose the first and last night you want to change.",
+    "previous": "Previous month",
+    "next": "Next month",
+    "closed": "Closed",
+    "free_one": "{{count}} free",
+    "free_other": "{{count}} free",
+    "selected_one": "{{from}} ({{count}} night)",
+    "selected_other": "{{from}} to {{to}} ({{count}} nights)",
+    "specialPrice": "Special price (Kz)",
+    "setPrice": "Apply price",
+    "units": "Rooms for sale",
+    "setUnits": "Apply",
+    "close": "Close nights",
+    "openNights": "Open nights",
+    "reset": "Back to normal",
+    "clear": "Clear selection",
+    "changed": "Changed"
+  },
+  "stay": {
+    "title": "Check price and availability",
+    "room": "Room type",
+    "checkIn": "Check-in",
+    "checkOut": "Check-out",
+    "guests": "Guests",
+    "rooms": "Rooms",
+    "pickHint": "Choose your check-in and check-out days on the calendar.",
+    "from": "from {{price}} per night",
+    "nights_one": "{{count}} night",
+    "nights_other": "{{count}} nights",
+    "cleaningFee": "Cleaning fee",
+    "total": "Total",
+    "clear": "Clear dates",
+    "unavailable": "Not available",
+    "noPrice": "The owner hasn't set prices yet.",
+    "reasons": {
+      "NO_PRICE": "The owner hasn't set prices yet.",
+      "NOT_AVAILABLE": "There are no free rooms for all of these nights.",
+      "MIN_STAY": "The minimum stay is {{count}} nights.",
+      "TOO_MANY_GUESTS": "Too many guests for this option."
+    }
   }
 }
