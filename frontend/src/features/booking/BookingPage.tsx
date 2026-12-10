@@ -4,6 +4,7 @@ import { Link, useParams } from 'react-router'
 import { apiGet, apiPost } from '../../shared/api/client'
 import { useErrorMessage } from '../auth/useErrorMessage'
 import { formatMoment } from '../calendar/dates'
+import { ProblemReport } from '../dispute/ProblemReport'
 import { MessageButton } from '../messaging/MessageButton'
 import { StayReview } from '../review/StayReview'
 import type { StayReviews } from '../review/types'
@@ -66,6 +67,7 @@ export function BookingPage() {
           </p>
           {booking.reason && <p>{t('booking.reason')}: {booking.reason}</p>}
           <StaySummary booking={booking} />
+          <ProblemReport bookingId={booking.id} />
           {reviews && <StayReview stay={reviews} side="GUEST" about={place.title} onChange={setReviews} />}
           <p className="muted">{[place.neighbourhood, place.city, place.province].filter(Boolean).join(', ')}</p>
           {place.address && (

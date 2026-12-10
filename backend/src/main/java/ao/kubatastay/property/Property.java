@@ -114,6 +114,12 @@ public class Property {
 	@Column(name = "rejection_reason")
 	private String rejectionReason;
 
+	@Column(name = "pause_reason")
+	private String pauseReason;
+
+	@Column(name = "paused_by")
+	private UUID pausedBy;
+
 	@Column(name = "submitted_at")
 	private Instant submittedAt;
 
@@ -236,6 +242,24 @@ public class Property {
 		this.reviewedBy = adminId;
 	}
 
+	/** Hidden, without new bookings, until an admin resumes it. Existing bookings stay. */
+	public void pause(UUID adminId, String reason) {
+		if (status != ListingStatus.APPROVED) {
+			throw ApiException.conflict("property.status.notLive", "Only live listings can be paused");
+		}
+		this.status = ListingStatus.PAUSED;
+		this.pauseReason = reason.trim();
+		this.pausedBy = adminId;
+	}
+
+	public void resume() {
+		if (status != ListingStatus.PAUSED) {
+			throw ApiException.conflict("property.status.notPaused", "The listing is not paused");
+		}
+		this.status = ListingStatus.APPROVED;
+		this.pauseReason = null;
+	}
+
 	private void requirePendingReview() {
 		if (status != ListingStatus.PENDING_REVIEW) {
 			throw ApiException.conflict("property.status.notPending", "Listing is not waiting for review");
@@ -292,6 +316,10 @@ public class Property {
 
 	private static String trimOrEmpty(String value) {
 		return value == null ? "" : value.trim();
+	}
+
+	public String getPauseReason() {
+		return pauseReason;
 	}
 
 	public UUID getId() {

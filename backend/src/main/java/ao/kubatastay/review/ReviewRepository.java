@@ -24,12 +24,13 @@ class ReviewRepository {
 	}
 
 	/** A finished stay with one of its reviews, or with none when author is null. */
-	record Row(UUID bookingId, Instant completedAt, Party author, boolean visible, UUID id, Integer rating, String text,
+	record Row(UUID bookingId, Instant completedAt, Party author, boolean visible, boolean removed, UUID id, Integer rating, String text,
 			Instant writtenAt, String authorName, String reply) {
 	}
 
 	private static final String FINISHED = """
-			SELECT b.id AS booking_id, b.completed_at, r.author, v.id IS NOT NULL AS visible, r.id, r.rating,
+			SELECT b.id AS booking_id, b.completed_at, r.author, v.id IS NOT NULL AS visible,
+			       r.hidden_at IS NOT NULL AS removed, r.id, r.rating,
 			       r.body AS text, r.created_at AS written_at, split_part(u.full_name, ' ', 1) AS author_name, r.reply
 			FROM bookings b
 			JOIN properties p ON p.id = b.property_id
@@ -71,6 +72,14 @@ class ReviewRepository {
 			.update() == 1;
 	}
 
+	/** False when there is no such review. Taking one down twice changes nothing. */
+	boolean hide(UUID reviewId, UUID adminId) {
+		return jdbc.sql("""
+				UPDATE reviews SET hidden_at = coalesce(hidden_at, now()), hidden_by = coalesce(hidden_by, :adminId)
+				WHERE id = :id
+				""").param("adminId", adminId).param("id", reviewId).update() == 1;
+	}
+
 	/** Whether a published review of one of this owner's listings has a reply already; empty when there is no such review. */
 	Optional<Boolean> hasReply(UUID ownerId, UUID reviewId) {
 		return jdbc.sql("""
@@ -97,6 +106,21 @@ class ReviewRepository {
 
 	Rating ratingOfGuest(UUID guestId) {
 		return rating(OF_GUEST, guestId);
+	}
+
+	int countRemovedOfProperty(UUID propertyId) {
+		return countRemoved(OF_PROPERTY, propertyId);
+	}
+
+	int countRemovedOfGuest(UUID guestId) {
+		return countRemoved(OF_GUEST, guestId);
+	}
+
+	private int countRemoved(String which, UUID about) {
+		return jdbc.sql("SELECT count(*) FROM published_reviews v WHERE v.hidden_at IS NOT NULL AND " + which)
+			.param("about", about)
+			.query(Integer.class)
+			.single();
 	}
 
 	List<Review> findOfProperty(UUID propertyId, int page, int size) {

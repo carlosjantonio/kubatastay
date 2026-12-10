@@ -48,6 +48,7 @@ class PropertyFlowTests {
 	@DynamicPropertySource
 	static void photos(DynamicPropertyRegistry registry) {
 		registry.add("kubatastay.photos.dir", () -> photoDir.toString());
+		registry.add("kubatastay.documents.dir", () -> photoDir.resolve("documents").toString());
 	}
 
 	@Autowired
@@ -112,7 +113,19 @@ class PropertyFlowTests {
 		mvc.perform(get("/api/v1/admin/properties").header("Authorization", guest)).andExpect(status().isForbidden());
 		mvc.perform(get("/api/v1/admin/properties").header("Authorization", admin))
 			.andExpect(status().isOk())
-			.andExpect(jsonPath("$[?(@.id == '%s')]".formatted(id)).exists());
+			.andExpect(jsonPath("$[?(@.property.id == '%s')]".formatted(id)).exists());
+		mvc.perform(post("/api/v1/admin/properties/{id}/approve", id).header("Authorization", admin))
+			.andExpect(status().isConflict())
+			.andExpect(jsonPath("$.code").value("property.owner.unverified"));
+		mvc.perform(multipart("/api/v1/host/verification")
+			.file(new MockMultipartFile("id", "bi.jpg", "image/jpeg", Fixtures.JPEG))
+			.file(new MockMultipartFile("proof", "contrato.pdf", "application/pdf", "%PDF-1.7".getBytes()))
+			.param("idType", "BI")
+			.header("Authorization", host)).andExpect(status().isCreated()).andExpect(jsonPath("$.status").value("PENDING"));
+		String ownerId = com.jayway.jsonpath.JsonPath.read(mvc.perform(get("/api/v1/me").header("Authorization", host))
+			.andReturn().getResponse().getContentAsString(), "$.id");
+		mvc.perform(post("/api/v1/admin/verifications/{id}/approve", ownerId).header("Authorization", admin))
+			.andExpect(status().isNoContent());
 		mvc.perform(post("/api/v1/admin/properties/{id}/approve", id).header("Authorization", admin))
 			.andExpect(status().isOk())
 			.andExpect(jsonPath("$.status").value("APPROVED"));

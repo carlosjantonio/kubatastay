@@ -12,7 +12,7 @@ compose.yaml  PostgreSQL 18 and Mailpit for local development
 ```
 
 Backend modules live under `backend/src/main/java/ao/kubatastay/`, one package per feature:
-`auth`, `user`, `property`, `availability`, `search`, `booking`, `review`, `messaging`, `subscription`, `notification`, `admin`, `common`.
+`auth`, `user`, `property`, `availability`, `search`, `booking`, `review`, `messaging`, `subscription`, `verification`, `dispute`, `notification`, `admin`, `common`.
 Database migrations are in `backend/src/main/resources/db/migration` (Flyway).
 
 Frontend features live under `frontend/src/features/` (`search`, `listing`, `booking`, `host`, `admin`, `auth`); shared code is in `frontend/src/shared/`, translations in `frontend/src/locales/`.
@@ -48,7 +48,7 @@ The app runs at http://localhost:5173, the API at http://localhost:8080 (`GET /a
 ## Listings
 
 - Owners (`HOST` or `PROPERTY_MANAGER`) manage listings under `/api/v1/host/properties`: create a draft, add room types (hotels and guesthouses), upload photos, then `POST /{id}/submit`.
-- Admins review them under `/api/v1/admin/properties` (`/approve`, `/reject` with a reason).
+- Admins review them under `/api/v1/admin/properties` (`/approve`, `/reject` with a reason, `/pause` and `/resume` for live ones). Approval needs a verified owner.
 - `GET /api/v1/public/properties/{id}` shows live listings; photos are served from `/api/v1/public/photos/{id}`.
 - Photos are stored on disk in `PHOTO_DIR` (default `./data/photos`).
 
@@ -86,6 +86,13 @@ The app runs at http://localhost:5173, the API at http://localhost:8080 (`GET /a
 ## Free trial
 
 Every owner gets `kubatastay.subscription.trial-months` (3) free months from the day their first listing goes live (`owner_trials`). The dashboard shows what is left, and the numbers future plans will be limited by. Nothing is blocked when it ends.
+
+## Admin
+
+- **Documents:** owners send an ID (BI or passport) and proof that they may rent the place out to `/api/v1/host/verification`. Nothing goes live before an admin approves both. The files are in `DOCUMENT_DIR` (default `./data/documents`), which must stay private; only admins can open them, every look is logged, and rejected ones are deleted.
+- **Problems:** guests report one on the day of arrival or the day after. The owner and all admins get an email, an admin can pause the listing meanwhile, and the decision goes to both sides.
+- **Pausing** hides a listing and stops new confirmations. Bookings that are already confirmed stay.
+- **Also:** search all bookings and owners, move the end of an owner's free trial, and remove reviews that break the rules (the listing says how many were removed).
 
 ## Tests
 

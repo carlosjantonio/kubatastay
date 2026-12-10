@@ -22,6 +22,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.mock.web.MockMultipartFile;
 
 import ao.kubatastay.common.web.ApiException;
+import ao.kubatastay.notification.Notices;
+import ao.kubatastay.user.UserRepository;
 
 /** Service with mocked repository and storage; no database. */
 @ExtendWith(MockitoExtension.class)
@@ -39,13 +41,22 @@ class PropertyServiceTests {
 	@Mock
 	ApplicationEventPublisher events;
 
+	@Mock
+	UserRepository users;
+
+	@Mock
+	HostVerifications verifications;
+
+	@Mock
+	Notices notices;
+
 	PropertyService service;
 
 	final UUID owner = UUID.randomUUID();
 
 	@BeforeEach
 	void setUp() {
-		service = new PropertyService(properties, storage, bookings, events);
+		service = new PropertyService(properties, storage, bookings, events, users, verifications, notices);
 	}
 
 	@Test
@@ -147,8 +158,30 @@ class PropertyServiceTests {
 		Property p = Fixtures.readyHotel(owner);
 		p.submitForReview();
 		when(properties.findById(p.getId())).thenReturn(Optional.of(p));
+		assertThatThrownBy(() -> service.approve(UUID.randomUUID(), p.getId())).isInstanceOfSatisfying(ApiException.class,
+				ex -> assertThat(ex.getCode()).isEqualTo("property.owner.unverified"));
 
+		when(verifications.isVerified(owner)).thenReturn(true);
 		assertThat(service.approve(UUID.randomUUID(), p.getId()).status()).isEqualTo(ListingStatus.APPROVED);
+		verify(notices).send(owner, "listing.approved", "/listings/" + p.getId(), p.getTitle());
+	}
+
+	@Test
+	void onlyLiveListingsArePausedAndOnlyPausedOnesResumed() {
+		Property p = Fixtures.readyHotel(owner);
+		when(properties.findAndLock(p.getId())).thenReturn(Optional.of(p));
+		assertThatThrownBy(() -> service.pause(UUID.randomUUID(), p.getId(), "x")).isInstanceOfSatisfying(ApiException.class,
+				ex -> assertThat(ex.getCode()).isEqualTo("property.status.notLive"));
+		p.submitForReview();
+		p.approve(UUID.randomUUID());
+		assertThatThrownBy(() -> service.resume(p.getId())).isInstanceOfSatisfying(ApiException.class,
+				ex -> assertThat(ex.getCode()).isEqualTo("property.status.notPaused"));
+
+		PropertyResponse paused = service.pause(UUID.randomUUID(), p.getId(), " Queixa de um hóspede ");
+		assertThat(paused.status()).isEqualTo(ListingStatus.PAUSED);
+		assertThat(paused.pauseReason()).isEqualTo("Queixa de um hóspede");
+		assertThat(p.isDeletable()).isFalse();
+		assertThat(service.resume(p.getId()).pauseReason()).isNull();
 	}
 
 }

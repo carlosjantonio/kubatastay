@@ -106,15 +106,57 @@
       "photos": "Adicione pelo menos 3 fotografias.",
       "roomTypes": "Adicione pelo menos um tipo de quarto.",
       "maxGuests": "Indique o número máximo de hóspedes."
-    }
+    },
+    "pausedBecause": "Suspenso pela nossa equipa: {{reason}}"
   },
   "admin": {
     "title": "Administração",
-    "pendingListings": "Anúncios por analisar ({{count}})",
-    "nothingPending": "Não há anúncios à espera de análise.",
+    "tabs": {
+      "listings": "Anúncios",
+      "verifications": "Documentos",
+      "disputes": "Problemas",
+      "bookings": "Reservas",
+      "owners": "Proprietários"
+    },
     "approve": "Aprovar",
     "reject": "Recusar",
-    "rejectReason": "Porque é que este anúncio foi recusado? O proprietário vai ver esta mensagem."
+    "noListings": "Não há anúncios aqui.",
+    "unverified": "Ainda não aprovámos os documentos deste proprietário, por isso o anúncio não pode ser publicado.",
+    "ownerReads": "O proprietário vai ler esta mensagem.",
+    "pause": "Suspender anúncio",
+    "pauseHint": "O proprietário vai ler o motivo. O anúncio sai da procura e não recebe novas reservas.",
+    "resume": "Voltar a publicar",
+    "verifyHint": "Confirme que o nome no documento é o do proprietário e que o comprovativo é da mesma pessoa.",
+    "noVerifications": "Não há documentos por verificar.",
+    "sentAt": "Enviado a {{when}}",
+    "showDocument": "Ver documento",
+    "openPdf": "Abrir PDF",
+    "rejectDocumentsHint": "O proprietário vai ler o motivo. Os ficheiros são apagados e pode enviar outros.",
+    "open": "Por resolver",
+    "settled": "Resolvidos",
+    "noDisputes": "Não há problemas aqui.",
+    "guest": "Hóspede",
+    "settle": "Dar como resolvido",
+    "settleHint": "O hóspede e o proprietário recebem este texto por email.",
+    "searchBookings": "Hóspede, proprietário ou anúncio",
+    "status": "Estado",
+    "all": "Todos",
+    "bookingCount_one": "{{count}} reserva",
+    "bookingCount_other": "{{count}} reservas",
+    "disputed": "Com problema",
+    "cancelledBy": {
+      "GUEST": "Cancelada pelo hóspede",
+      "HOST": "Cancelada pelo proprietário"
+    },
+    "searchOwners": "Nome, email ou telefone",
+    "ownerCount_one": "{{count}} proprietário",
+    "ownerCount_other": "{{count}} proprietários",
+    "contact": "Contacto",
+    "trialUntil": "Período grátis até {{end}}",
+    "trialEnded": "O período grátis terminou em {{end}}",
+    "changeTrial": "Alterar período grátis",
+    "trialEnd": "Último dia grátis",
+    "trialHint": "O proprietário é avisado por email."
   },
   "auth": {
     "title": "Entrar na sua conta",
@@ -188,7 +230,9 @@
       "status": {
         "notSubmittable": "Este anúncio não pode ser enviado agora.",
         "notPending": "Este anúncio já não está em análise.",
-        "notDeletable": "Só rascunhos e anúncios recusados podem ser apagados."
+        "notDeletable": "Só rascunhos e anúncios recusados podem ser apagados.",
+        "notLive": "Só anúncios publicados podem ser suspensos.",
+        "notPaused": "Este anúncio já não está suspenso."
       },
       "roomTypes": {
         "notAllowed": "Casas inteiras não têm tipos de quarto."
@@ -208,6 +252,9 @@
       },
       "whatsapp": {
         "invalid": "O número de WhatsApp não é válido."
+      },
+      "owner": {
+        "unverified": "Os documentos do proprietário ainda não foram aprovados."
       }
     },
     "calendar": {
@@ -256,7 +303,8 @@
       },
       "total": {
         "required": "Indique o total, porque não há preço definido."
-      }
+      },
+      "listingPaused": "O anúncio está suspenso, por isso não pode confirmar novas reservas."
     },
     "messaging": {
       "notFound": "Conversa não encontrada.",
@@ -275,6 +323,27 @@
       "reply": {
         "exists": "Esta avaliação já tem resposta."
       }
+    },
+    "verification": {
+      "alreadySent": "Os documentos já foram enviados.",
+      "notPending": "Estes documentos já foram analisados.",
+      "notFound": "Documento não encontrado.",
+      "file": {
+        "tooLarge": "Cada documento pode ter até 10 MB.",
+        "type": "Use um PDF ou uma imagem JPEG, PNG ou WebP."
+      }
+    },
+    "dispute": {
+      "closed": "Só pode comunicar um problema no dia da chegada e no dia seguinte.",
+      "exists": "Já comunicou um problema nesta reserva.",
+      "notFound": "Problema não encontrado.",
+      "resolved": "Este problema já foi resolvido."
+    },
+    "subscription": {
+      "trial": {
+        "date": "Escolha um dia entre hoje e daqui a dois anos.",
+        "notStarted": "O período grátis só começa com o primeiro anúncio publicado."
+      }
     }
   },
   "listing": {
@@ -287,7 +356,8 @@
       "DRAFT": "Rascunho",
       "PENDING_REVIEW": "Em análise",
       "APPROVED": "Publicado",
-      "REJECTED": "Recusado"
+      "REJECTED": "Recusado",
+      "PAUSED": "Suspenso"
     },
     "policies": {
       "FLEXIBLE": "Cancelamento flexível: grátis até 1 dia antes da chegada",
@@ -514,7 +584,12 @@
     "replyHint": "Todos a podem ler. Só pode responder uma vez.",
     "sendReply": "Publicar resposta",
     "ownerReply": "Resposta do proprietário",
-    "guestRating": "Avaliação do hóspede:"
+    "guestRating": "Avaliação do hóspede:",
+    "remove": "Remover avaliação",
+    "confirmRemove": "Remover esta avaliação? Deixa de aparecer e de contar para a média.",
+    "removed_one": "{{count}} avaliação foi removida por não respeitar as regras.",
+    "removed_other": "{{count}} avaliações foram removidas por não respeitarem as regras.",
+    "yoursRemoved": "A nossa equipa removeu esta avaliação por não respeitar as regras."
   },
   "dashboard": {
     "all": "Ver todas as reservas",
@@ -544,5 +619,51 @@
     "liveListings": "Anúncios publicados",
     "confirmed": "Reservas confirmadas este mês",
     "total": "Valor dessas reservas"
+  },
+  "verification": {
+    "title": "Verificar a sua conta",
+    "send": "Enviar documentos",
+    "idType": "Documento de identificação",
+    "idTypes": {
+      "BI": "Bilhete de Identidade",
+      "PASSPORT": "Passaporte"
+    },
+    "idHint": {
+      "BI": "Frente e verso no mesmo ficheiro. JPEG, PNG, WebP ou PDF, até 10 MB.",
+      "PASSPORT": "A página com a fotografia. JPEG, PNG, WebP ou PDF, até 10 MB."
+    },
+    "proof": "Prova de que pode arrendar",
+    "proofHint": "Por exemplo, título de propriedade, contrato de arrendamento, procuração ou alvará.",
+    "private": "Só a nossa equipa vê estes ficheiros. Nunca aparecem no anúncio.",
+    "status": {
+      "NONE": "Sem documentos",
+      "PENDING": "Documentos por verificar",
+      "APPROVED": "Verificado",
+      "REJECTED": "Documentos recusados"
+    },
+    "explain": {
+      "NONE": "Antes de publicarmos o seu primeiro anúncio, precisamos de confirmar quem é e que pode arrendar o espaço.",
+      "PENDING": "Recebemos os seus documentos e estamos a verificá-los. Avisamos por email.",
+      "APPROVED": "A sua conta está verificada.",
+      "REJECTED": "Não pudemos aceitar os seus documentos. Envie outros."
+    }
+  },
+  "dispute": {
+    "report": "Comunicar um problema",
+    "reported": "Problema comunicado",
+    "hint": "Pode fazê-lo no dia da chegada e no dia seguinte. O proprietário e a nossa equipa são avisados logo.",
+    "what": "O que aconteceu?",
+    "choose": "Escolha uma opção",
+    "describe": "Conte-nos o que se passou",
+    "send": "Enviar",
+    "waiting": "A nossa equipa está a analisar e vai entrar em contacto.",
+    "outcome": "Decisão",
+    "categories": {
+      "NO_ACCESS": "Não consigo entrar",
+      "NOT_AS_DESCRIBED": "Não é como no anúncio",
+      "NOT_CLEAN": "Não está limpo",
+      "UNSAFE": "Não me sinto seguro",
+      "OTHER": "Outro problema"
+    }
   }
 }

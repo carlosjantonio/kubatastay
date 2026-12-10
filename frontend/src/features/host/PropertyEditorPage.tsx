@@ -131,6 +131,7 @@ export function PropertyEditorPage() {
       {property?.status === 'REJECTED' && property.rejectionReason && (
         <p className="error">{t('host.rejectedBecause', { reason: property.rejectionReason })}</p>
       )}
+      {property?.status === 'PAUSED' && <p className="error">{t('host.pausedBecause', { reason: property.pauseReason })}</p>}
       {property?.status === 'PENDING_REVIEW' && <p className="banner">{t('host.pendingNote')}</p>}
 
       <form onSubmit={save} className="form">

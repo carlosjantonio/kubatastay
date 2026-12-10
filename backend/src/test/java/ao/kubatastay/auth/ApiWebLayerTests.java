@@ -24,6 +24,9 @@ import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
+import ao.kubatastay.admin.AdminRepository;
+import ao.kubatastay.dispute.DisputeService;
+import ao.kubatastay.verification.VerificationService;
 import ao.kubatastay.availability.CalendarService;
 import ao.kubatastay.booking.BookingService;
 import ao.kubatastay.common.config.SecurityConfig;
@@ -86,6 +89,15 @@ class ApiWebLayerTests {
 
 	@MockitoBean
 	SubscriptionService subscriptionService;
+
+	@MockitoBean
+	VerificationService verificationService;
+
+	@MockitoBean
+	DisputeService disputeService;
+
+	@MockitoBean
+	AdminRepository adminRepository;
 
 	@Test
 	void pingIsPublic() throws Exception {

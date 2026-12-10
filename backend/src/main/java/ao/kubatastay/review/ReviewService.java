@@ -52,7 +52,7 @@ public class ReviewService {
 		if (properties.findByIdAndStatus(propertyId, ListingStatus.APPROVED).isEmpty()) {
 			throw new ApiException(HttpStatus.NOT_FOUND, "property.notFound", "Listing not found");
 		}
-		return new Page(reviews.ratingOfProperty(propertyId), page, PAGE_SIZE,
+		return new Page(reviews.ratingOfProperty(propertyId), reviews.countRemovedOfProperty(propertyId), page, PAGE_SIZE,
 				reviews.findOfProperty(propertyId, page, PAGE_SIZE));
 	}
 
@@ -60,7 +60,8 @@ public class ReviewService {
 	@Transactional(readOnly = true)
 	public Page ofGuest(UUID hostId, UUID bookingId, int page) {
 		UUID guestId = reviews.findGuest(hostId, bookingId).orElseThrow(ReviewService::bookingNotFound);
-		return new Page(reviews.ratingOfGuest(guestId), page, PAGE_SIZE, reviews.findOfGuest(guestId, page, PAGE_SIZE));
+		return new Page(reviews.ratingOfGuest(guestId), reviews.countRemovedOfGuest(guestId), page, PAGE_SIZE,
+				reviews.findOfGuest(guestId, page, PAGE_SIZE));
 	}
 
 	@Transactional(readOnly = true)
@@ -98,6 +99,14 @@ public class ReviewService {
 		}
 	}
 
+	/** For reviews that break the rules; what is left is a note that one was removed. */
+	@Transactional
+	public void hide(UUID adminId, UUID reviewId) {
+		if (!reviews.hide(reviewId, adminId)) {
+			throw new ApiException(HttpStatus.NOT_FOUND, "review.notFound", "Review not found");
+		}
+	}
+
 	private OfBooking ofBooking(Party side, UUID me, UUID bookingId) {
 		return byBooking(reviews.findFinished(side, me, bookingId), side).stream()
 			.findFirst()
@@ -118,7 +127,7 @@ public class ReviewService {
 					.orElse(null);
 				Instant until = stay.getFirst().completedAt().plus(WINDOW);
 				return new OfBooking(stay.getFirst().bookingId(), until, mine == null && now.isBefore(until),
-						mine != null && mine.visible(), review(mine), review(theirs));
+						mine != null && mine.visible(), mine != null && mine.removed(), review(mine), review(theirs));
 			})
 			.toList();
 	}

@@ -47,8 +47,9 @@ Build order for the Kubata Stay MVP. Full scope is in the [product plan](https:/
   Owner's bookings, requests waiting for an answer, and their free trial or subscription status.
   Done 2026-12-10: dashboard with requests to answer (first to lapse on top), today's arrivals and departures, who is staying and who comes in the next 7 days, all answered in place; guests to review; listings; a 3-month free trial that starts with the owner's first live listing, with days left, live listings and bookings confirmed this month. Nothing is blocked when a trial ends, because paid plans come in phase 2. 175 backend tests (140 mock, 35 with database).
 
-- [ ] **10. Admin**
+- [x] **10. Admin**
   Approve listings, verify hosts (ID and proof of right to rent), oversee bookings, handle disputes, manage plans and trials.
+  Done 2026-12-10: owners send an ID and proof of right to rent, and no listing goes live before an admin approves them; guests report a problem on the arrival day or the day after, and an admin can pause the listing and sends the decision to both sides; search over all bookings and owners; free trials can be moved; reviews that break the rules can be removed with a visible note. Managing paid plans waits for phase 2, when they exist. 195 backend tests (156 mock, 39 with database).
 
 - [ ] **11. Flutter app for Android and iOS**
   Native app on the same API, built last. Replaces the installable web app (PWA) idea.
@@ -73,7 +74,10 @@ Build order for the Kubata Stay MVP. Full scope is in the [product plan](https:/
 - Listings made before task 6 have no WhatsApp number until their owner adds one (task 6).
 - Email owners before their free trial ends, once there are plans to choose (task 9, phase 2).
 - Enforce the plan limits (confirmed bookings per month, number of listings) when paid plans arrive (task 9, phase 2).
-- Let admins hide a review that breaks the rules (task 8, belongs with task 10).
+- Decide how long to keep approved ID documents, and encrypt them where they are stored, before launch (task 10).
+- Owners whose listings went live before task 10 were never asked for documents; only their next listing needs them (task 10).
+- Let owners send new documents when their ID expires or they add a place with different papers; one approval covers all their listings today (task 10).
+- Keep a history of admin decisions; only the latest one is stored (task 10).
 - Let people block or report someone in a chat, and limit how many messages one person can send (task 7, before launch).
 - Open chats ask the server for news every 4 seconds; move to push (WebSocket or server-sent events) if many people chat at once (task 7).
 - Cancelling ignores the cancellation policy, because nothing is paid through the app yet (task 5).

@@ -17,7 +17,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-/** Listing review. Admins only (see SecurityConfig). */
+/** Listing review and pausing. Admins only (see SecurityConfig). */
 @RestController
 @RequestMapping("/api/v1/admin/properties")
 class AdminPropertyController {
@@ -29,7 +29,7 @@ class AdminPropertyController {
 	}
 
 	@GetMapping
-	List<PropertyResponse> list(@RequestParam(defaultValue = "PENDING_REVIEW") ListingStatus status) {
+	List<AdminListing> list(@RequestParam(defaultValue = "PENDING_REVIEW") ListingStatus status) {
 		return service.listByStatus(status);
 	}
 
@@ -45,11 +45,22 @@ class AdminPropertyController {
 
 	@PostMapping("/{id}/reject")
 	PropertyResponse reject(@AuthenticationPrincipal Jwt jwt, @PathVariable UUID id,
-			@Validated @RequestBody RejectRequest request) {
+			@Validated @RequestBody ReasonRequest request) {
 		return service.reject(UUID.fromString(jwt.getSubject()), id, request.reason());
 	}
 
-	record RejectRequest(@NotBlank @Size(max = 500) String reason) {
+	@PostMapping("/{id}/pause")
+	PropertyResponse pause(@AuthenticationPrincipal Jwt jwt, @PathVariable UUID id,
+			@Validated @RequestBody ReasonRequest request) {
+		return service.pause(UUID.fromString(jwt.getSubject()), id, request.reason());
+	}
+
+	@PostMapping("/{id}/resume")
+	PropertyResponse resume(@PathVariable UUID id) {
+		return service.resume(id);
+	}
+
+	record ReasonRequest(@NotBlank @Size(max = 500) String reason) {
 	}
 
 }

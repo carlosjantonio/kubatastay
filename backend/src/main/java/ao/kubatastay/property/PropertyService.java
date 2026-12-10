@@ -4,7 +4,9 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.UncheckedIOException;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -15,8 +17,11 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 
 import ao.kubatastay.common.web.ApiException;
+import ao.kubatastay.notification.Notices;
 import ao.kubatastay.property.PropertyResponse.PhotoResponse;
 import ao.kubatastay.property.PropertyResponse.RoomTypeResponse;
+import ao.kubatastay.user.User;
+import ao.kubatastay.user.UserRepository;
 
 @Service
 public class PropertyService {
@@ -33,12 +38,21 @@ public class PropertyService {
 
 	private final ApplicationEventPublisher events;
 
+	private final UserRepository users;
+
+	private final HostVerifications verifications;
+
+	private final Notices notices;
+
 	PropertyService(PropertyRepository properties, PhotoStorage storage, RoomTypeBookings bookings,
-			ApplicationEventPublisher events) {
+			ApplicationEventPublisher events, UserRepository users, HostVerifications verifications, Notices notices) {
 		this.properties = properties;
 		this.storage = storage;
 		this.bookings = bookings;
 		this.events = events;
+		this.users = users;
+		this.verifications = verifications;
+		this.notices = notices;
 	}
 
 	// Owner
@@ -160,8 +174,13 @@ public class PropertyService {
 	// Admin
 
 	@Transactional(readOnly = true)
-	public List<PropertyResponse> listByStatus(ListingStatus status) {
-		return properties.findByStatusOrderBySubmittedAtAsc(status).stream().map(PropertyResponse::from).toList();
+	public List<AdminListing> listByStatus(ListingStatus status) {
+		List<Property> found = properties.findByStatusOrderBySubmittedAtAsc(status);
+		Map<UUID, AdminListing.Owner> owners = users
+			.findAllById(found.stream().map(Property::getOwnerId).collect(Collectors.toSet()))
+			.stream()
+			.collect(Collectors.toMap(User::getId, u -> AdminListing.Owner.of(u, verifications.isVerified(u.getId()))));
+		return found.stream().map(p -> new AdminListing(PropertyResponse.from(p), owners.get(p.getOwnerId()))).toList();
 	}
 
 	@Transactional(readOnly = true)
@@ -172,8 +191,12 @@ public class PropertyService {
 	@Transactional
 	public PropertyResponse approve(UUID adminId, UUID propertyId) {
 		Property property = properties.findById(propertyId).orElseThrow(PropertyService::notFound);
+		if (!verifications.isVerified(property.getOwnerId())) {
+			throw ApiException.conflict("property.owner.unverified", "The owner's documents have not been approved yet");
+		}
 		property.approve(adminId);
 		events.publishEvent(new ListingApproved(property.getOwnerId(), propertyId));
+		notices.send(property.getOwnerId(), "listing.approved", "/listings/" + propertyId, property.getTitle());
 		return PropertyResponse.from(property);
 	}
 
@@ -181,6 +204,24 @@ public class PropertyService {
 	public PropertyResponse reject(UUID adminId, UUID propertyId, String reason) {
 		Property property = properties.findById(propertyId).orElseThrow(PropertyService::notFound);
 		property.reject(adminId, reason);
+		notices.send(property.getOwnerId(), "listing.rejected", "/host/properties/" + propertyId, property.getTitle(),
+				property.getRejectionReason());
+		return PropertyResponse.from(property);
+	}
+
+	@Transactional
+	public PropertyResponse pause(UUID adminId, UUID propertyId, String reason) {
+		Property property = properties.findAndLock(propertyId).orElseThrow(PropertyService::notFound);
+		property.pause(adminId, reason);
+		notices.send(property.getOwnerId(), "listing.paused", "/host", property.getTitle(), property.getPauseReason());
+		return PropertyResponse.from(property);
+	}
+
+	@Transactional
+	public PropertyResponse resume(UUID propertyId) {
+		Property property = properties.findAndLock(propertyId).orElseThrow(PropertyService::notFound);
+		property.resume();
+		notices.send(property.getOwnerId(), "listing.resumed", "/listings/" + propertyId, property.getTitle());
 		return PropertyResponse.from(property);
 	}
 

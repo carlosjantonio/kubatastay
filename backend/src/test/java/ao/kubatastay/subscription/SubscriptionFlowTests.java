@@ -68,6 +68,10 @@ class SubscriptionFlowTests {
 	}
 
 	private Property waiting(UUID owner) {
+		jdbc.update("""
+				INSERT INTO host_verifications (owner_id, status, id_type, id_content_type, proof_content_type, submitted_at)
+				VALUES (?, 'APPROVED', 'BI', 'image/png', 'image/png', now()) ON CONFLICT DO NOTHING
+				""", owner);
 		Property p = Fixtures.readyHotel(owner);
 		p.submitForReview();
 		return properties.save(p);

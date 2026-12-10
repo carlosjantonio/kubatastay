@@ -3,15 +3,15 @@ package ao.kubatastay.property;
 import java.util.Optional;
 
 /** Detects JPEG, PNG and WebP from the file's first bytes, not from its name or the browser's claim. */
-final class ImageTypes {
+public final class ImageTypes {
 
 	private ImageTypes() {
 	}
 
-	record ImageType(String contentType, String extension) {
+	public record ImageType(String contentType, String extension) {
 	}
 
-	static Optional<ImageType> detect(byte[] b) {
+	public static Optional<ImageType> detect(byte[] b) {
 		if (b.length >= 3 && (b[0] & 0xFF) == 0xFF && (b[1] & 0xFF) == 0xD8 && (b[2] & 0xFF) == 0xFF) {
 			return Optional.of(new ImageType("image/jpeg", "jpg"));
 		}
