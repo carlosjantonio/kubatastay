@@ -83,6 +83,10 @@ The app runs at http://localhost:5173, the API at http://localhost:8080 (`GET /a
 - For 14 days after a stay is completed, the guest reviews the stay and the owner reviews the guest. Reviews stay hidden until both are written or the 14 days are over, and cannot be changed.
 - The database view `visible_reviews` decides what others may see. Read from it, never from the `reviews` table, for anything shown to other people.
 
+## Free trial
+
+Every owner gets `kubatastay.subscription.trial-months` (3) free months from the day their first listing goes live (`owner_trials`). The dashboard shows what is left, and the numbers future plans will be limited by. Nothing is blocked when it ends.
+
 ## Tests
 
 Quick tests with mocks, no database or Docker needed:

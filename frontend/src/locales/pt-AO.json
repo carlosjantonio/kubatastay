@@ -7,7 +7,7 @@
     "search": "Procurar",
     "host": "Anunciar a minha casa",
     "login": "Entrar",
-    "dashboard": "Os meus anúncios",
+    "dashboard": "Painel",
     "admin": "Administração",
     "logout": "Sair",
     "trips": "As minhas reservas",
@@ -515,5 +515,34 @@
     "sendReply": "Publicar resposta",
     "ownerReply": "Resposta do proprietário",
     "guestRating": "Avaliação do hóspede:"
+  },
+  "dashboard": {
+    "all": "Ver todas as reservas",
+    "requests": "Pedidos por responder",
+    "arrivals": "Chegadas de hoje",
+    "departures": "Saídas de hoje",
+    "staying": "Hospedados agora",
+    "soon": "Chegadas nos próximos 7 dias",
+    "toReview_one": "Tem {{count}} hóspede por avaliar",
+    "toReview_other": "Tem {{count}} hóspedes por avaliar"
+  },
+  "trial": {
+    "title": "O seu plano",
+    "status": {
+      "NOT_STARTED": "Período grátis ainda não começou",
+      "TRIAL": "Período grátis",
+      "TRIAL_ENDED": "O período grátis terminou"
+    },
+    "daysLeft_one": "falta {{count}} dia",
+    "daysLeft_other": "faltam {{count}} dias",
+    "lastDay": "hoje é o último dia",
+    "explain": {
+      "NOT_STARTED": "Os 3 meses grátis começam quando o seu primeiro anúncio for publicado.",
+      "TRIAL": "Grátis até {{end}}, inclusive. Não cobramos comissão por reserva.",
+      "TRIAL_ENDED": "Terminou a {{end}}. Os planos pagos ainda não estão disponíveis; por agora tudo continua a funcionar."
+    },
+    "liveListings": "Anúncios publicados",
+    "confirmed": "Reservas confirmadas este mês",
+    "total": "Valor dessas reservas"
   }
 }

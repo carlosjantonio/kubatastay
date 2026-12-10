@@ -7,7 +7,7 @@
     "search": "Search",
     "host": "List your place",
     "login": "Log in",
-    "dashboard": "My listings",
+    "dashboard": "Dashboard",
     "admin": "Admin",
     "logout": "Log out",
     "trips": "My bookings",
@@ -515,5 +515,34 @@
     "sendReply": "Publish reply",
     "ownerReply": "The owner's reply",
     "guestRating": "Guest rating:"
+  },
+  "dashboard": {
+    "all": "See all bookings",
+    "requests": "Requests to answer",
+    "arrivals": "Arriving today",
+    "departures": "Leaving today",
+    "staying": "Staying now",
+    "soon": "Arriving in the next 7 days",
+    "toReview_one": "You have {{count}} guest to review",
+    "toReview_other": "You have {{count}} guests to review"
+  },
+  "trial": {
+    "title": "Your plan",
+    "status": {
+      "NOT_STARTED": "Free trial not started yet",
+      "TRIAL": "Free trial",
+      "TRIAL_ENDED": "The free trial has ended"
+    },
+    "daysLeft_one": "{{count}} day left",
+    "daysLeft_other": "{{count}} days left",
+    "lastDay": "today is the last day",
+    "explain": {
+      "NOT_STARTED": "Your 3 free months start when your first listing goes live.",
+      "TRIAL": "Free until the end of {{end}}. We charge no commission on bookings.",
+      "TRIAL_ENDED": "It ended on {{end}}. Paid plans are not available yet; for now everything keeps working."
+    },
+    "liveListings": "Live listings",
+    "confirmed": "Bookings confirmed this month",
+    "total": "Value of those bookings"
   }
 }

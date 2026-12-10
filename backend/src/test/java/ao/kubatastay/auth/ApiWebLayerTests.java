@@ -10,8 +10,10 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import java.time.LocalDate;
 import java.util.Optional;
 import java.util.Set;
+import java.util.UUID;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -30,6 +32,10 @@ import ao.kubatastay.notification.SmsSender;
 import ao.kubatastay.property.PropertyService;
 import ao.kubatastay.review.ReviewService;
 import ao.kubatastay.search.SearchService;
+import ao.kubatastay.subscription.SubscriptionResponse;
+import ao.kubatastay.subscription.SubscriptionResponse.Status;
+import ao.kubatastay.subscription.SubscriptionResponse.Usage;
+import ao.kubatastay.subscription.SubscriptionService;
 import ao.kubatastay.user.Role;
 import ao.kubatastay.user.User;
 import ao.kubatastay.user.UserRepository;
@@ -59,7 +65,7 @@ class ApiWebLayerTests {
 	@MockitoBean
 	SmsSender sms;
 
-	/** Not used here; the booking, calendar, listing, messaging, review and search controllers in the same web slice need these. */
+	/** Not used here; the booking, calendar, listing, messaging, review, search and subscription controllers in the same web slice need these. */
 	@MockitoBean
 	CalendarService calendarService;
 
@@ -77,6 +83,9 @@ class ApiWebLayerTests {
 
 	@MockitoBean
 	ReviewService reviewService;
+
+	@MockitoBean
+	SubscriptionService subscriptionService;
 
 	@Test
 	void pingIsPublic() throws Exception {
@@ -154,6 +163,22 @@ class ApiWebLayerTests {
 		// An admin gets past security (404 only because no admin endpoint exists yet).
 		mvc.perform(get("/api/v1/admin/anything").with(jwt().authorities(new SimpleGrantedAuthority("ROLE_ADMIN"))))
 			.andExpect(status().isNotFound());
+	}
+
+	@Test
+	void ownerAreaIsClosedToGuests() throws Exception {
+		UUID me = UUID.randomUUID();
+		when(subscriptionService.get(me)).thenReturn(new SubscriptionResponse(Status.TRIAL, LocalDate.of(2027, 3, 10), 90L,
+				new Usage(1, 4, 340_000)));
+		mvc.perform(get("/api/v1/host/subscription")
+			.with(jwt().jwt(j -> j.subject(me.toString())).authorities(new SimpleGrantedAuthority("ROLE_GUEST"))))
+			.andExpect(status().isForbidden());
+		mvc.perform(get("/api/v1/host/subscription")
+			.with(jwt().jwt(j -> j.subject(me.toString())).authorities(new SimpleGrantedAuthority("ROLE_HOST"))))
+			.andExpect(status().isOk())
+			.andExpect(jsonPath("$.status").value("TRIAL"))
+			.andExpect(jsonPath("$.trialEndsOn").value("2027-03-10"))
+			.andExpect(jsonPath("$.usage.confirmedTotal").value(340_000));
 	}
 
 	@Test
