@@ -40,7 +40,7 @@ export const formatMoment = (iso: string, language: string) =>
     day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Luanda',
   }).format(new Date(iso))
 
-/** Monday to Sunday, short. 2024-01-01 was a Monday. */
+/** Monday to Sunday in three letters ("short" is the whole word in pt-AO). 2024-01-01 was a Monday. */
 export const weekdayNames = (language: string) =>
   Array.from({ length: 7 }, (_, i) =>
-    new Intl.DateTimeFormat(language, { weekday: 'short', timeZone: 'UTC' }).format(at(addDays('2024-01-01', i))))
+    new Intl.DateTimeFormat(language, { weekday: 'short', timeZone: 'UTC' }).format(at(addDays('2024-01-01', i))).slice(0, 3))

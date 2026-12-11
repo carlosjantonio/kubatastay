@@ -44,7 +44,7 @@ export function HostBookingCard({ booking, guestRating, reviews, onChange, onRev
   return (
     <li className="card booking">
       <div className="row-between">
-        <strong>{booking.guestName}</strong>
+        <h3>{booking.guestName}</h3>
         <BookingBadge status={booking.status} />
       </div>
       <p className="muted">
@@ -58,8 +58,6 @@ export function HostBookingCard({ booking, guestRating, reviews, onChange, onRev
         </details>
       )}
       <StaySummary booking={booking} />
-      {booking.guestPhone && <p><a href={`tel:${booking.guestPhone}`}>{booking.guestPhone}</a></p>}
-      {booking.source === 'APP' && <div className="actions"><MessageButton about={{ bookingId: booking.id }} label={t('messages.toGuest')} /></div>}
       {booking.message && <p className="pre">“{booking.message}”</p>}
       {booking.reason && <p>{t('booking.reason')}: {booking.reason}</p>}
       {booking.status === 'REQUESTED' && booking.expiresAt && (
@@ -68,7 +66,7 @@ export function HostBookingCard({ booking, guestRating, reviews, onChange, onRev
       {error && <p className="error" role="alert">{error}</p>}
       {booking.status === 'REQUESTED' && (
         <div className="actions">
-          <button type="button" disabled={busy} onClick={() => void act('confirm')}>{t('booking.confirm')}</button>
+          <button type="button" disabled={busy} className="accent" onClick={() => void act('confirm')}>{t('booking.confirm')}</button>
           <ReasonForm action={t('booking.decline')} hint={t('booking.reasonForGuest')} busy={busy} onSubmit={(reason) => void act('decline', { reason })} />
         </div>
       )}
@@ -86,6 +84,12 @@ export function HostBookingCard({ booking, guestRating, reviews, onChange, onRev
       {booking.status === 'CHECKED_IN' && (
         <div className="actions">
           <button type="button" disabled={busy} onClick={() => void act('complete')}>{t('booking.complete')}</button>
+        </div>
+      )}
+      {(booking.guestPhone || booking.source === 'APP') && (
+        <div className="contact">
+          {booking.guestPhone && <a href={`tel:${booking.guestPhone}`}>{booking.guestPhone}</a>}
+          {booking.source === 'APP' && <MessageButton about={{ bookingId: booking.id }} label={t('messages.toGuest')} />}
         </div>
       )}
       {reviews && <StayReview stay={reviews} side="HOST" about={booking.guestName} onChange={onReviews} />}

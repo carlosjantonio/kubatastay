@@ -65,7 +65,11 @@ export function HostDashboardPage() {
             <div><dt>{t('dashboard.soon')}</dt><dd>{groups.soon.length}</dd></div>
           </dl>
           {toReview > 0 && <p className="notice"><Link to="/host/bookings">{t('dashboard.toReview', { count: toReview })}</Link></p>}
-          {(['requests', 'arrivals', 'departures', 'soon'] as const).map((group) => (
+        </>
+      )}
+      <div className="dashboard">
+        <div>
+          {bookings && (['requests', 'arrivals', 'departures', 'soon'] as const).map((group) => (
             (group === 'requests' || groups[group].length > 0) && (
               <section key={group}>
                 <h2>{t(`dashboard.${group}`)}</h2>
@@ -74,10 +78,12 @@ export function HostDashboardPage() {
               </section>
             )
           ))}
-        </>
-      )}
-      {subscription && <TrialStatus subscription={subscription} />}
-      {listings && <HostListings listings={listings} />}
+        </div>
+        <aside>
+          {subscription && <TrialStatus subscription={subscription} />}
+          {listings && <HostListings listings={listings} />}
+        </aside>
+      </div>
     </section>
   )
 }

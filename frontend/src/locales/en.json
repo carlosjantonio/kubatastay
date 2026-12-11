@@ -12,7 +12,8 @@
     "logout": "Log out",
     "trips": "My bookings",
     "received": "Bookings received",
-    "messages": "Messages"
+    "messages": "Messages",
+    "menu": "Menu"
   },
   "search": {
     "title": "Where are you going?",
@@ -35,8 +36,6 @@
     "list": "List",
     "map": "Map",
     "view": "View as",
-    "perNight": "{{price}} per night",
-    "from": "from {{price}} per night",
     "total": "{{price}} in total",
     "noPrice": "No prices yet",
     "needRooms": "{{count}} × {{room}}",
@@ -45,7 +44,11 @@
     "page": "Page {{page}} of {{pages}}",
     "approx": "Pins show an approximate location.",
     "notOnMap_one": "{{count}} place on this page has no location set.",
-    "notOnMap_other": "{{count}} places on this page have no location set."
+    "notOnMap_other": "{{count}} places on this page have no location set.",
+    "short": {
+      "minPrice": "Lowest price",
+      "maxPrice": "Highest price"
+    }
   },
   "host": {
     "title": "My listings",
@@ -437,7 +440,6 @@
     "guests": "Guests",
     "rooms": "Rooms",
     "pickHint": "Choose your check-in and check-out days on the calendar.",
-    "from": "from {{price}} per night",
     "nights_one": "{{count}} night",
     "nights_other": "{{count}} nights",
     "cleaningFee": "Cleaning fee",
@@ -450,7 +452,8 @@
       "NOT_AVAILABLE": "There are no free rooms for all of these nights.",
       "MIN_STAY": "The minimum stay is {{count}} nights.",
       "TOO_MANY_GUESTS": "Too many guests for this option."
-    }
+    },
+    "pickDates": "Choose dates"
   },
   "booking": {
     "mine": "My bookings",
@@ -664,6 +667,38 @@
       "NOT_CLEAN": "Not clean",
       "UNSAFE": "I don't feel safe",
       "OTHER": "Something else"
+    }
+  },
+  "price": {
+    "from": "from",
+    "perNight": "per night"
+  },
+  "places": {
+    "title": "Photos of Angola",
+    "photo": "Photo:",
+    "previous": "Previous photo",
+    "next": "Next photo",
+    "pause": "Pause the slideshow",
+    "play": "Resume the slideshow",
+    "leba": {
+      "name": "Serra da Leba pass",
+      "province": "Huíla"
+    },
+    "kalandula": {
+      "name": "Kalandula Falls",
+      "province": "Malanje"
+    },
+    "lua": {
+      "name": "Miradouro da Lua",
+      "province": "Luanda"
+    },
+    "pedras": {
+      "name": "Black Rocks of Pungo Andongo",
+      "province": "Malanje"
+    },
+    "namibe": {
+      "name": "Namibe Desert",
+      "province": "Namibe"
     }
   }
 }

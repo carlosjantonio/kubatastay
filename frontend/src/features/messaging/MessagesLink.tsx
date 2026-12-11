@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link, useLocation } from 'react-router'
+import { NavLink, useLocation } from 'react-router'
 import { apiGet } from '../../shared/api/client'
 import { READ_EVENT } from './readEvent'
 import { usePolling } from './usePolling'
@@ -22,9 +22,9 @@ export function MessagesLink() {
   }, [check])
 
   return (
-    <Link to="/messages">
+    <NavLink to="/messages">
       {t('nav.messages')}
       {unread > 0 && <span className="count" aria-label={t('messages.unread', { count: unread })}>{unread}</span>}
-    </Link>
+    </NavLink>
   )
 }

@@ -12,7 +12,8 @@
     "logout": "Sair",
     "trips": "As minhas reservas",
     "received": "Reservas recebidas",
-    "messages": "Mensagens"
+    "messages": "Mensagens",
+    "menu": "Menu"
   },
   "search": {
     "title": "Para onde vai?",
@@ -35,8 +36,6 @@
     "list": "Lista",
     "map": "Mapa",
     "view": "Ver como",
-    "perNight": "{{price}} por noite",
-    "from": "desde {{price}} por noite",
     "total": "{{price}} no total",
     "noPrice": "Ainda sem preços",
     "needRooms": "{{count}} × {{room}}",
@@ -45,7 +44,11 @@
     "page": "Página {{page}} de {{pages}}",
     "approx": "Os pinos mostram uma localização aproximada.",
     "notOnMap_one": "{{count}} alojamento desta página não indicou a localização.",
-    "notOnMap_other": "{{count}} alojamentos desta página não indicaram a localização."
+    "notOnMap_other": "{{count}} alojamentos desta página não indicaram a localização.",
+    "short": {
+      "minPrice": "Preço mínimo",
+      "maxPrice": "Preço máximo"
+    }
   },
   "host": {
     "title": "Os meus anúncios",
@@ -437,7 +440,6 @@
     "guests": "Hóspedes",
     "rooms": "Quartos",
     "pickHint": "Escolha no calendário o dia de entrada e o dia de saída.",
-    "from": "desde {{price}} por noite",
     "nights_one": "{{count}} noite",
     "nights_other": "{{count}} noites",
     "cleaningFee": "Taxa de limpeza",
@@ -450,7 +452,8 @@
       "NOT_AVAILABLE": "Não há quartos livres em todas estas noites.",
       "MIN_STAY": "A estadia mínima é de {{count}} noites.",
       "TOO_MANY_GUESTS": "São demasiados hóspedes para esta opção."
-    }
+    },
+    "pickDates": "Escolher datas"
   },
   "booking": {
     "mine": "As minhas reservas",
@@ -664,6 +667,38 @@
       "NOT_CLEAN": "Não está limpo",
       "UNSAFE": "Não me sinto seguro",
       "OTHER": "Outro problema"
+    }
+  },
+  "price": {
+    "from": "desde",
+    "perNight": "por noite"
+  },
+  "places": {
+    "title": "Fotografias de Angola",
+    "photo": "Foto:",
+    "previous": "Fotografia anterior",
+    "next": "Fotografia seguinte",
+    "pause": "Parar a apresentação",
+    "play": "Retomar a apresentação",
+    "leba": {
+      "name": "Serra da Leba",
+      "province": "Huíla"
+    },
+    "kalandula": {
+      "name": "Quedas de Kalandula",
+      "province": "Malanje"
+    },
+    "lua": {
+      "name": "Miradouro da Lua",
+      "province": "Luanda"
+    },
+    "pedras": {
+      "name": "Pedras Negras de Pungo Andongo",
+      "province": "Malanje"
+    },
+    "namibe": {
+      "name": "Deserto do Namibe",
+      "province": "Namibe"
     }
   }
 }
