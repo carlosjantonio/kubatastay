@@ -430,7 +430,9 @@
     "reset": "Repor valores normais",
     "clear": "Limpar selecção",
     "changed": "Alterado",
-    "booked": "Reservado"
+    "booked": "Reservado",
+    "chooseDate": "Escolher data",
+    "chooseTime": "Escolher hora"
   },
   "stay": {
     "title": "Ver preço e disponibilidade",

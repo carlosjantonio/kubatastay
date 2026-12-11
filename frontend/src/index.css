@@ -85,6 +85,11 @@ button.danger { color: var(--red); }
 :where(.form, .editor) :where(input:not([type='radio']):not([type='checkbox']):not([type='file']), select, textarea) { width: 100%; min-height: 48px; padding: 0.6rem 0.8rem; border: 1.5px solid var(--field); border-radius: 10px; background: #fff; font-weight: 400; }
 /* Safari ignores the height of a select that keeps its own look */
 :is(.form, .editor) select, select.pill { padding-right: 2.5rem; appearance: none; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2315181b' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 9l7 7 7-7'/%3E%3C/svg%3E") no-repeat right 0.9rem center; }
+.date-input { position: relative; display: block; }
+.date-input > span { position: absolute; inset: 0 auto 0 0; display: flex; align-items: center; color: #5e676c; font-weight: 400; white-space: nowrap; pointer-events: none; }
+.form .date-input > span { left: calc(0.8rem + 1.5px); }
+.date-input.empty input:not(:focus) { color: transparent; }
+.date-input input:focus + span { display: none; }
 .form textarea { resize: vertical; }
 .form fieldset { display: flex; flex-direction: column; gap: 0.6rem; margin: 0; padding: 0.9rem 1rem; border: 1px solid var(--line); border-radius: 12px; }
 .form legend { padding: 0 0.3rem; font-weight: 600; }
@@ -159,6 +164,7 @@ input[type='radio'], input[type='checkbox'] { width: 20px; height: 20px; margin:
 .search-fields label + label { border-left: 1px solid var(--line); }
 .search-fields input { width: 100%; height: 34px; padding: 0; border: 0; background: none; color: var(--ink); font-size: 1.0625rem; font-weight: 600; }
 .search-fields input::placeholder { color: #5e676c; font-weight: 400; opacity: 1; }
+.search-fields .date-input > span { font-size: 1.0625rem; }
 .search-fields input:focus { outline: none; }
 .search-fields label:focus-within { border-radius: 10px; outline: 3px solid var(--red); outline-offset: -1px; }
 .search-bar > button { min-height: 64px; padding: 0 2rem; border: 0; border-radius: 12px; background: var(--red); color: #fff; font-size: 1.125rem; font-weight: 700; cursor: pointer; }

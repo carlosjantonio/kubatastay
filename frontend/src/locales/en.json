@@ -430,7 +430,9 @@
     "reset": "Back to normal",
     "clear": "Clear selection",
     "changed": "Changed",
-    "booked": "Booked"
+    "booked": "Booked",
+    "chooseDate": "Choose date",
+    "chooseTime": "Choose time"
   },
   "stay": {
     "title": "Check price and availability",

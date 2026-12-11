@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
+import { DateInput } from '../../shared/DateInput'
 import { addDays, todayInLuanda } from '../calendar/dates'
 import type { Filters } from './filters'
 
@@ -29,11 +30,11 @@ export function SearchBar({ initial, onSearch }: { initial: Stay; onSearch: (sta
         </label>
         <label>
           {t('search.checkIn')}
-          <input type="date" value={form.checkIn} min={today} onChange={set('checkIn')} required={form.checkOut !== ''} />
+          <DateInput value={form.checkIn} min={today} onChange={set('checkIn')} required={form.checkOut !== ''} />
         </label>
         <label>
           {t('search.checkOut')}
-          <input type="date" value={form.checkOut} min={addDays(form.checkIn || today, 1)} onChange={set('checkOut')} required={form.checkIn !== ''} />
+          <DateInput value={form.checkOut} min={addDays(form.checkIn || today, 1)} onChange={set('checkOut')} required={form.checkIn !== ''} />
         </label>
         <label className="guests">
           {t('search.guests')}
