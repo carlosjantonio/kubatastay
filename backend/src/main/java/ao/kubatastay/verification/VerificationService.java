@@ -3,9 +3,11 @@ package ao.kubatastay.verification;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.UncheckedIOException;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 import java.time.Clock;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 import org.slf4j.Logger;
@@ -103,11 +105,15 @@ public class VerificationService implements HostVerifications {
 	}
 
 	private static StoredFile describe(UUID ownerId, byte[] bytes) {
-		boolean pdf = bytes.length >= 5 && new String(bytes, 0, 5, java.nio.charset.StandardCharsets.US_ASCII).equals("%PDF-");
-		ImageType type = pdf ? new ImageType("application/pdf", "pdf")
-				: ImageTypes.detect(bytes)
-					.orElseThrow(() -> ApiException.badRequest("verification.file.type", "Use a PDF or a JPEG, PNG or WebP image"));
+		ImageType type = ImageTypes.detect(bytes)
+			.or(() -> isPdf(bytes) ? Optional.of(new ImageType("application/pdf", "pdf")) : Optional.empty())
+			.orElseThrow(() -> ApiException.badRequest("verification.file.type", "Use a PDF or a JPEG, PNG or WebP image"));
 		return new StoredFile(ownerId + "/" + UUID.randomUUID() + "." + type.extension(), type.contentType());
+	}
+
+	/** Some programs write a few bytes before the marker. PDF readers look for it in the first 1024 bytes, and so do we. */
+	private static boolean isPdf(byte[] bytes) {
+		return new String(bytes, 0, Math.min(bytes.length, 1024), StandardCharsets.ISO_8859_1).contains("%PDF-");
 	}
 
 	// Admin
