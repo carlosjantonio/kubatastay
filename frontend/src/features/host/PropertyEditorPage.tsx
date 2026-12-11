@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useNavigate, useParams } from 'react-router'
 import { ApiError, apiDelete, apiGet, apiPost, apiPut, apiUrl } from '../../shared/api/client'
+import { DateInput } from '../../shared/DateInput'
 import { useAuth } from '../auth/AuthContext'
 import { useErrorMessage } from '../auth/useErrorMessage'
 import { StatusBadge } from '../listing/StatusBadge'
@@ -181,11 +182,11 @@ export function PropertyEditorPage() {
           </label>
           <label>
             {t('host.form.checkIn')}
-            <input type="time" value={form.checkInFrom ?? ''} onChange={(e) => set('checkInFrom', e.target.value || null)} />
+            <DateInput type="time" value={form.checkInFrom ?? ''} onChange={(e) => set('checkInFrom', e.target.value || null)} />
           </label>
           <label>
             {t('host.form.checkOut')}
-            <input type="time" value={form.checkOutUntil ?? ''} onChange={(e) => set('checkOutUntil', e.target.value || null)} />
+            <DateInput type="time" value={form.checkOutUntil ?? ''} onChange={(e) => set('checkOutUntil', e.target.value || null)} />
           </label>
         </div>
         <label>

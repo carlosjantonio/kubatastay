@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
+import { DateInput } from '../../shared/DateInput'
 import { addDays, todayInLuanda } from '../calendar/dates'
 
 /** Moves the last free day of an owner's trial. */
@@ -19,7 +20,7 @@ export function TrialForm({ endsOn, busy, onSave }: { endsOn: string; busy: bool
     <form className="form reason-form" onSubmit={submit}>
       <label>
         {t('admin.trialEnd')}
-        <input type="date" min={today} max={addDays(today, 730)} value={day} onChange={(e) => setDay(e.target.value)} required />
+        <DateInput min={today} max={addDays(today, 730)} value={day} onChange={(e) => setDay(e.target.value)} required />
         <span className="hint">{t('admin.trialHint')}</span>
       </label>
       <div className="actions">

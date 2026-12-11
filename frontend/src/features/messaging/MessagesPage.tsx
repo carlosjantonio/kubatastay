@@ -4,6 +4,7 @@ import { Link } from 'react-router'
 import { apiGet, apiUrl } from '../../shared/api/client'
 import { useErrorMessage } from '../auth/useErrorMessage'
 import { formatMoment } from '../calendar/dates'
+import { NoPhoto } from '../listing/NoPhoto'
 import type { Conversation } from './types'
 import { usePolling } from './usePolling'
 
@@ -28,7 +29,7 @@ export function MessagesPage() {
       <ul className="cards">
         {conversations?.map((c) => (
           <li key={c.id} className={`card conversation${c.unread > 0 ? ' unread' : ''}`}>
-            {c.photoUrl ? <img src={apiUrl(c.photoUrl)} alt="" /> : <div className="no-photo" />}
+            {c.photoUrl ? <img src={apiUrl(c.photoUrl)} alt="" /> : <NoPhoto />}
             <div>
               <div className="row-between">
                 <Link to={`/messages/${c.id}`}>{c.otherName}</Link>

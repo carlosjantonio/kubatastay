@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { apiPost } from '../../shared/api/client'
+import { DateInput } from '../../shared/DateInput'
 import { useErrorMessage } from '../auth/useErrorMessage'
 import { LOGGED_SOURCES, type Booking } from '../booking/types'
 import { addDays, todayInLuanda } from '../calendar/dates'
@@ -83,8 +84,8 @@ export function LogBookingForm({ listings, onLogged, onClose }: Props) {
           <input type="email" {...field('guestEmail')} maxLength={254} />
           <span className="hint">{t('booking.log.emailHint')}</span>
         </label>
-        <label>{t('stay.checkIn')}<input type="date" min={today} {...field('checkIn')} required /></label>
-        <label>{t('stay.checkOut')}<input type="date" min={form.checkIn ? addDays(form.checkIn, 1) : today} {...field('checkOut')} required /></label>
+        <label>{t('stay.checkIn')}<DateInput min={today} {...field('checkIn')} required /></label>
+        <label>{t('stay.checkOut')}<DateInput min={form.checkIn ? addDays(form.checkIn, 1) : today} {...field('checkOut')} required /></label>
         {room && <label>{t('stay.rooms')}<input type="number" min={1} max={room.unitCount} {...field('rooms')} required /></label>}
         <label>{t('stay.guests')}<input type="number" min={1} max={1000} {...field('guests')} required /></label>
         <label>

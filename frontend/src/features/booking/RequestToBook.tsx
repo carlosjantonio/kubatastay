@@ -33,8 +33,8 @@ export function RequestToBook({ stay, onChanged }: { stay: Stay; onChanged: () =
     if (stay.roomTypeId) query.set('roomTypeId', stay.roomTypeId)
     const state = { from: `/listings/${stay.propertyId}?${query}` }
     return user
-      ? <Link className="button" to="/verify-phone" state={state}>{t('booking.verifyFirst')}</Link>
-      : <Link className="button" to="/login" state={state}>{t('booking.loginFirst')}</Link>
+      ? <Link className="button accent" to="/verify-phone" state={state}>{t('booking.verifyFirst')}</Link>
+      : <Link className="button accent" to="/login" state={state}>{t('booking.loginFirst')}</Link>
   }
 
   async function submit(event: FormEvent) {
@@ -58,7 +58,7 @@ export function RequestToBook({ stay, onChanged }: { stay: Stay; onChanged: () =
         <textarea rows={3} maxLength={1000} value={message} onChange={(e) => setMessage(e.target.value)} />
       </label>
       {error && <p className="error" role="alert">{error}</p>}
-      <button type="submit" disabled={busy}>{t('booking.request')}</button>
+      <button type="submit" className="accent" disabled={busy}>{t('booking.request')}</button>
       <p className="hint">{t('booking.requestHint')}</p>
     </form>
   )

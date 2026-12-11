@@ -84,6 +84,15 @@ class VerificationServiceTests {
 	}
 
 	@Test
+	void acceptsAPdfWithAFewBytesBeforeItsMarkerButNotOneFarIntoTheFile() throws Exception {
+		when(verifications.submit(any(), any(), any(), any(), any())).thenReturn(true);
+		service.submit(owner, IdType.BI, new MockMultipartFile("id", "\n\u00b6%PDF-1.5 bilhete".getBytes()), pdf);
+		assertThat(storedFiles()).isEqualTo(2);
+		var late = new MockMultipartFile("proof", (" ".repeat(1024) + "%PDF-1.5").getBytes());
+		refused("verification.file.type", () -> service.submit(owner, IdType.BI, photo, late));
+	}
+
+	@Test
 	void refusesOtherFilesAndASecondRequestWithoutStoringAnything() throws Exception {
 		var page = new MockMultipartFile("proof", "x.pdf", "application/pdf", "<html>".getBytes());
 		refused("verification.file.type", () -> service.submit(owner, IdType.BI, photo, page));

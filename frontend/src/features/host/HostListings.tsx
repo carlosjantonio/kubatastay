@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { apiUrl } from '../../shared/api/client'
+import { NoPhoto } from '../listing/NoPhoto'
 import { StatusBadge } from '../listing/StatusBadge'
 import type { Property } from '../listing/types'
 
@@ -10,13 +11,13 @@ export function HostListings({ listings }: { listings: Property[] }) {
     <section>
       <div className="row-between">
         <h2>{t('host.title')}</h2>
-        <Link className="button" to="/host/properties/new">{t('host.newListing')}</Link>
+        <Link className="button secondary" to="/host/properties/new">{t('host.newListing')}</Link>
       </div>
       {listings.length === 0 && <p>{t('host.empty')}</p>}
-      <ul className="cards">
+      <ul className="own-listings">
         {listings.map((p) => (
-          <li key={p.id} className="card">
-            {p.photos[0] ? <img src={apiUrl(p.photos[0].url)} alt="" /> : <div className="no-photo" />}
+          <li key={p.id}>
+            {p.photos[0] ? <img src={apiUrl(p.photos[0].url)} alt="" /> : <NoPhoto />}
             <div>
               <Link to={`/host/properties/${p.id}`}><strong>{p.title}</strong></Link>
               <p className="muted">{t(`listing.types.${p.type}`)} · {p.city}</p>

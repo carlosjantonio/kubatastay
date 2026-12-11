@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link, useLocation, useNavigate } from 'react-router'
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router'
 import { ApiError } from '../../shared/api/client'
 import { useAuth } from './AuthContext'
 import type { RegisterInput } from './types'
@@ -15,7 +15,9 @@ export function RegisterPage() {
   // Where the visitor was going; kept through login and phone verification.
   const { state } = useLocation()
   const errorMessage = useErrorMessage()
-  const [form, setForm] = useState<RegisterInput>(EMPTY)
+  // "List your place" in the menu leads here
+  const [params] = useSearchParams()
+  const [form, setForm] = useState<RegisterInput>(() => ({ ...EMPTY, accountType: params.get('as') === 'host' ? 'HOST' : 'GUEST' }))
   const [error, setError] = useState<string | null>(null)
   const [fields, setFields] = useState<Record<string, string>>({})
   const [busy, setBusy] = useState(false)
