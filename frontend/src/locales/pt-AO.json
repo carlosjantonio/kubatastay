@@ -119,7 +119,8 @@
       "verifications": "Documentos",
       "disputes": "Problemas",
       "bookings": "Reservas",
-      "owners": "Proprietários"
+      "owners": "Proprietários",
+      "email": "Email"
     },
     "approve": "Aprovar",
     "reject": "Recusar",
@@ -159,7 +160,35 @@
     "trialEnded": "O período grátis terminou em {{end}}",
     "changeTrial": "Alterar período grátis",
     "trialEnd": "Último dia grátis",
-    "trialHint": "O proprietário é avisado por email."
+    "trialHint": "O proprietário é avisado por email.",
+    "mail": {
+      "sender": "Remetente",
+      "fromAddress": "Endereço de email principal",
+      "fromAddressHint": "Todos os emails do Kubata Stay saem deste endereço. O seu fornecedor de email tem de permitir enviar a partir dele.",
+      "fromName": "Nome do remetente",
+      "server": "Fornecedor de email (SMTP)",
+      "host": "Servidor SMTP",
+      "port": "Porta",
+      "security": "Segurança",
+      "securityOption": {
+        "STARTTLS": "STARTTLS (normalmente porta 587)",
+        "SSL": "SSL/TLS (normalmente porta 465)",
+        "NONE": "Nenhuma (só para testes locais)"
+      },
+      "username": "Utilizador",
+      "password": "Palavra-passe",
+      "passwordKeep": "Deixe vazio para manter a palavra-passe guardada.",
+      "passwordNew": "A palavra-passe deste utilizador.",
+      "noLogin": "Sem utilizador, o servidor é usado sem iniciar sessão.",
+      "saved": "Guardado. Os próximos emails usam estas definições.",
+      "savedAt": "Guardado aqui em {{when}}. As alterações aplicam-se ao próximo email.",
+      "fromEnvironment": "Estas são as definições da configuração do servidor. Guarde-as para as gerir aqui; a partir daí passam a valer estas.",
+      "test": "Teste",
+      "testTo": "Enviar um email de teste para",
+      "testHint": "Usa as definições deste formulário, mesmo antes de as guardar.",
+      "sendTest": "Enviar email de teste",
+      "testSent": "Email de teste enviado para {{to}}. Verifique essa caixa de correio."
+    }
   },
   "auth": {
     "title": "Entrar na sua conta",
@@ -347,6 +376,9 @@
         "date": "Escolha um dia entre hoje e daqui a dois anos.",
         "notStarted": "O período grátis só começa com o primeiro anúncio publicado."
       }
+    },
+    "mail": {
+      "sendFailed": "Não foi possível enviar o email:"
     }
   },
   "listing": {

@@ -11,6 +11,7 @@ const TABS: { to: string; key: string; waiting?: keyof Overview }[] = [
   { to: '/admin/disputes', key: 'disputes', waiting: 'openDisputes' },
   { to: '/admin/bookings', key: 'bookings' },
   { to: '/admin/owners', key: 'owners' },
+  { to: '/admin/email', key: 'email' },
 ]
 
 /** The admin pages, each with the number of things waiting. */

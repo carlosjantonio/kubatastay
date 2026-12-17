@@ -92,3 +92,17 @@ export interface Owner {
   liveListings: number
   confirmedThisMonth: number
 }
+
+export type MailSecurity = 'NONE' | 'STARTTLS' | 'SSL'
+
+/** How the app sends email. Never the password: only whether one is saved. savedAt is null while the server's environment applies. */
+export interface MailSettings {
+  host: string
+  port: number
+  security: MailSecurity
+  username: string
+  passwordSet: boolean
+  fromName: string
+  fromAddress: string
+  savedAt: string | null
+}

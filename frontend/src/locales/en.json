@@ -119,7 +119,8 @@
       "verifications": "Documents",
       "disputes": "Problems",
       "bookings": "Bookings",
-      "owners": "Owners"
+      "owners": "Owners",
+      "email": "Email"
     },
     "approve": "Approve",
     "reject": "Reject",
@@ -159,7 +160,35 @@
     "trialEnded": "The free trial ended on {{end}}",
     "changeTrial": "Change free trial",
     "trialEnd": "Last free day",
-    "trialHint": "The owner is told by email."
+    "trialHint": "The owner is told by email.",
+    "mail": {
+      "sender": "Sender",
+      "fromAddress": "Main email address",
+      "fromAddressHint": "Every email from Kubata Stay comes from this address. Your email provider must allow sending from it.",
+      "fromName": "Sender name",
+      "server": "Email provider (SMTP)",
+      "host": "SMTP server",
+      "port": "Port",
+      "security": "Security",
+      "securityOption": {
+        "STARTTLS": "STARTTLS (usually port 587)",
+        "SSL": "SSL/TLS (usually port 465)",
+        "NONE": "None (local testing only)"
+      },
+      "username": "Username",
+      "password": "Password",
+      "passwordKeep": "Leave empty to keep the saved password.",
+      "passwordNew": "The password for this username.",
+      "noLogin": "Without a username the server is used without signing in.",
+      "saved": "Saved. The next emails use these settings.",
+      "savedAt": "Saved here on {{when}}. Changes apply to the next email.",
+      "fromEnvironment": "These are the settings from the server's configuration. Save them to manage them here; from then on they win.",
+      "test": "Test",
+      "testTo": "Send a test email to",
+      "testHint": "Uses the settings in this form, even before you save them.",
+      "sendTest": "Send test email",
+      "testSent": "Test email sent to {{to}}. Check that inbox."
+    }
   },
   "auth": {
     "title": "Log in to your account",
@@ -347,6 +376,9 @@
         "date": "Choose a day from today up to two years ahead.",
         "notStarted": "The free trial only starts with the first live listing."
       }
+    },
+    "mail": {
+      "sendFailed": "The email could not be sent:"
     }
   },
   "listing": {
