@@ -1,0 +1,6 @@
+target
+data
+.env*
+.vscode
+.idea
+.DS_Store
