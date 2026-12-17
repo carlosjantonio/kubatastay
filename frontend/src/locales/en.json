@@ -222,6 +222,30 @@
     "banner": "Verify your phone to make bookings.",
     "bannerLink": "Verify now"
   },
+  "account": {
+    "title": "My account",
+    "profile": "Profile",
+    "saved": "Saved.",
+    "language": "Language for emails",
+    "languageHint": "Emails from Kubata Stay are written in this language.",
+    "newEmail": "Email address",
+    "emailHint": "You log in with this address and get emails there. We tell your old address about the change.",
+    "changeEmail": "Change email",
+    "emailSaved": "Your email is now {{email}}.",
+    "phoneVerified": "Confirmed",
+    "phoneNotVerified": "Not confirmed",
+    "newPhone": "Phone number",
+    "phoneHint": "Angolan numbers can be typed without +244. A new number has to be confirmed by SMS.",
+    "changePhone": "Change phone",
+    "phoneSaved": "Phone number changed. Confirm it with an SMS code.",
+    "currentPassword": "Current password",
+    "newPassword": "New password",
+    "repeatPassword": "Repeat the new password",
+    "passwordHint": "At least {{count}} characters",
+    "changePassword": "Change password",
+    "passwordSaved": "Password changed. We sent you an email to let you know.",
+    "passwordsDiffer": "The two new passwords are not the same."
+  },
   "errors": {
     "unknown": "Something went wrong. Try again.",
     "network": "Can't reach the server.",
@@ -379,6 +403,15 @@
     },
     "mail": {
       "sendFailed": "The email could not be sent:"
+    },
+    "account": {
+      "password": {
+        "wrong": "Your current password is not correct.",
+        "tooShortForAdmin": "Admin passwords need at least 12 characters."
+      },
+      "name": {
+        "locked": "Your name was checked against your ID. Ask an admin to change it."
+      }
     }
   },
   "listing": {

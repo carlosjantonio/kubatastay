@@ -222,6 +222,30 @@
     "banner": "Confirme o seu telefone para poder reservar.",
     "bannerLink": "Confirmar agora"
   },
+  "account": {
+    "title": "A minha conta",
+    "profile": "Perfil",
+    "saved": "Guardado.",
+    "language": "Língua dos emails",
+    "languageHint": "Os emails da Kubata Stay são escritos nesta língua.",
+    "newEmail": "Endereço de email",
+    "emailHint": "Entra com este endereço e recebe os emails nele. Avisamos o endereço antigo da alteração.",
+    "changeEmail": "Alterar email",
+    "emailSaved": "O seu email passou a ser {{email}}.",
+    "phoneVerified": "Confirmado",
+    "phoneNotVerified": "Por confirmar",
+    "newPhone": "Número de telefone",
+    "phoneHint": "Os números angolanos podem ser escritos sem +244. Um número novo tem de ser confirmado por SMS.",
+    "changePhone": "Alterar telefone",
+    "phoneSaved": "Telefone alterado. Confirme-o com um código por SMS.",
+    "currentPassword": "Palavra-passe atual",
+    "newPassword": "Nova palavra-passe",
+    "repeatPassword": "Repita a nova palavra-passe",
+    "passwordHint": "Pelo menos {{count}} caracteres",
+    "changePassword": "Alterar palavra-passe",
+    "passwordSaved": "Palavra-passe alterada. Enviámos-lhe um email a avisar.",
+    "passwordsDiffer": "As duas palavras-passe novas não são iguais."
+  },
   "errors": {
     "unknown": "Algo correu mal. Tente de novo.",
     "network": "Sem ligação ao servidor.",
@@ -379,6 +403,15 @@
     },
     "mail": {
       "sendFailed": "Não foi possível enviar o email:"
+    },
+    "account": {
+      "password": {
+        "wrong": "A palavra-passe atual não está correta.",
+        "tooShortForAdmin": "As palavras-passe de administrador precisam de pelo menos 12 caracteres."
+      },
+      "name": {
+        "locked": "O seu nome foi confirmado com o seu documento de identificação. Peça a um administrador para o alterar."
+      }
     }
   },
   "listing": {

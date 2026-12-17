@@ -3,6 +3,7 @@ package ao.kubatastay.auth;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -152,6 +153,38 @@ class AuthFlowTests {
 			.andExpect(jsonPath("$.code").value("auth.code.expired"));
 	}
 
+	@Test
+	void userChangesPasswordEmailAndPhone() throws Exception {
+		String token = register("GUEST");
+		String newEmail = "new" + email;
+		String newPhone = "923" + counter.incrementAndGet();
+
+		account(token, "password", "{\"currentPassword\":\"segredo-forte\",\"newPassword\":\"segredo-novo\"}")
+			.andExpect(status().isNoContent());
+		login(email, "segredo-forte").andExpect(status().isUnauthorized());
+		login(email, "segredo-novo").andExpect(status().isOk());
+
+		account(token, "email", "{\"email\":\"%s\",\"currentPassword\":\"segredo-novo\"}".formatted(newEmail))
+			.andExpect(status().isOk())
+			.andExpect(jsonPath("$.email").value(newEmail));
+		login(email, "segredo-novo").andExpect(status().isUnauthorized());
+		login(newEmail, "segredo-novo").andExpect(status().isOk());
+
+		account(token, "phone", "{\"phone\":\"%s\",\"currentPassword\":\"segredo-novo\"}".formatted(newPhone))
+			.andExpect(status().isOk())
+			.andExpect(jsonPath("$.phone").value("+244" + newPhone))
+			.andExpect(jsonPath("$.phoneVerified").value(false));
+		login(newPhone, "segredo-novo").andExpect(status().isOk());
+
+		// Someone else can't take the new email.
+		email = "other" + email;
+		phone = "923" + counter.incrementAndGet();
+		String other = register("GUEST");
+		account(other, "email", "{\"email\":\"%s\",\"currentPassword\":\"segredo-forte\"}".formatted(newEmail.toUpperCase()))
+			.andExpect(status().isConflict())
+			.andExpect(jsonPath("$.code").value("auth.email.taken"));
+	}
+
 	private String register(String accountType) throws Exception {
 		String response = mvc
 			.perform(post("/api/v1/auth/register").contentType(MediaType.APPLICATION_JSON).content(body(accountType)))
@@ -168,6 +201,13 @@ class AuthFlowTests {
 			throws Exception {
 		return mvc.perform(post("/api/v1/auth/login").contentType(MediaType.APPLICATION_JSON)
 			.content("{\"identifier\":\"%s\",\"password\":\"%s\"}".formatted(identifier, password)));
+	}
+
+	private org.springframework.test.web.servlet.ResultActions account(String token, String what, String json)
+			throws Exception {
+		return mvc.perform(put("/api/v1/me/" + what).header("Authorization", "Bearer " + token)
+			.contentType(MediaType.APPLICATION_JSON)
+			.content(json));
 	}
 
 	private org.springframework.test.web.servlet.ResultActions verify(String token, String code) throws Exception {

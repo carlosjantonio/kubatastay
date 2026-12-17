@@ -6,6 +6,7 @@ import static org.springframework.security.test.web.servlet.request.SecurityMock
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.options;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -21,6 +22,7 @@ import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.crypto.factory.PasswordEncoderFactories;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
@@ -32,6 +34,7 @@ import ao.kubatastay.booking.BookingService;
 import ao.kubatastay.common.config.SecurityConfig;
 import ao.kubatastay.messaging.MessagingService;
 import ao.kubatastay.notification.MailSettingsService;
+import ao.kubatastay.notification.Notices;
 import ao.kubatastay.notification.SmsSender;
 import ao.kubatastay.property.PropertyService;
 import ao.kubatastay.review.ReviewService;
@@ -50,7 +53,8 @@ import ao.kubatastay.user.UserRepository;
  */
 @WebMvcTest(properties = { "kubatastay.jwt.secret=test-secret-0123456789abcdef-0123456789",
 		"kubatastay.jwt.ttl=7d", "kubatastay.frontend-url=http://localhost:5173" })
-@Import({ SecurityConfig.class, AuthService.class, TokenService.class, PhoneVerificationService.class })
+@Import({ SecurityConfig.class, AuthService.class, TokenService.class, PhoneVerificationService.class,
+		AccountService.class })
 class ApiWebLayerTests {
 
 	private static final String REGISTER_JSON = """
@@ -103,6 +107,9 @@ class ApiWebLayerTests {
 
 	@MockitoBean
 	AdminRepository adminRepository;
+
+	@MockitoBean
+	Notices notices;
 
 	@Test
 	void pingIsPublic() throws Exception {
@@ -196,6 +203,59 @@ class ApiWebLayerTests {
 			.andExpect(jsonPath("$.status").value("TRIAL"))
 			.andExpect(jsonPath("$.trialEndsOn").value("2027-03-10"))
 			.andExpect(jsonPath("$.usage.confirmedTotal").value(340_000));
+	}
+
+	@Test
+	void accountChangesNeedAToken() throws Exception {
+		mvc.perform(put("/api/v1/me/profile").contentType(MediaType.APPLICATION_JSON)
+			.content("{\"fullName\":\"Ana\",\"locale\":\"en\"}"))
+			.andExpect(status().isUnauthorized());
+		mvc.perform(put("/api/v1/me/password").contentType(MediaType.APPLICATION_JSON)
+			.content("{\"currentPassword\":\"a\",\"newPassword\":\"segredo-novo\"}"))
+			.andExpect(status().isUnauthorized());
+	}
+
+	@Test
+	void profileUpdateReturnsTheUserAndRefusesUnknownLanguages() throws Exception {
+		User ana = new User("Ana", "ana@example.ao", "+244923456789", "hash", Set.of(Role.GUEST));
+		when(users.findById(ana.getId())).thenReturn(Optional.of(ana));
+
+		mvc.perform(put("/api/v1/me/profile").with(jwt().jwt(j -> j.subject(ana.getId().toString())))
+			.contentType(MediaType.APPLICATION_JSON)
+			.content("{\"fullName\":\"Ana Silva\",\"locale\":\"en\"}"))
+			.andExpect(status().isOk())
+			.andExpect(jsonPath("$.fullName").value("Ana Silva"))
+			.andExpect(jsonPath("$.locale").value("en"));
+
+		mvc.perform(put("/api/v1/me/profile").with(jwt().jwt(j -> j.subject(ana.getId().toString())))
+			.contentType(MediaType.APPLICATION_JSON)
+			.content("{\"fullName\":\"Ana Silva\",\"locale\":\"fr\"}"))
+			.andExpect(status().isBadRequest())
+			.andExpect(jsonPath("$.fields.locale").exists());
+	}
+
+	@Test
+	void passwordChangeChecksTheCurrentPassword() throws Exception {
+		String hash = PasswordEncoderFactories.createDelegatingPasswordEncoder().encode("segredo-forte");
+		User ana = new User("Ana", "ana@example.ao", "+244923456789", hash, Set.of(Role.GUEST));
+		when(users.findById(ana.getId())).thenReturn(Optional.of(ana));
+
+		mvc.perform(put("/api/v1/me/password").with(jwt().jwt(j -> j.subject(ana.getId().toString())))
+			.contentType(MediaType.APPLICATION_JSON)
+			.content("{\"currentPassword\":\"errado-errado\",\"newPassword\":\"segredo-novo\"}"))
+			.andExpect(status().isBadRequest())
+			.andExpect(jsonPath("$.code").value("account.password.wrong"));
+
+		mvc.perform(put("/api/v1/me/password").with(jwt().jwt(j -> j.subject(ana.getId().toString())))
+			.contentType(MediaType.APPLICATION_JSON)
+			.content("{\"currentPassword\":\"segredo-forte\",\"newPassword\":\"curta\"}"))
+			.andExpect(status().isBadRequest())
+			.andExpect(jsonPath("$.fields.newPassword").exists());
+
+		mvc.perform(put("/api/v1/me/password").with(jwt().jwt(j -> j.subject(ana.getId().toString())))
+			.contentType(MediaType.APPLICATION_JSON)
+			.content("{\"currentPassword\":\"segredo-forte\",\"newPassword\":\"segredo-novo\"}"))
+			.andExpect(status().isNoContent());
 	}
 
 	@Test

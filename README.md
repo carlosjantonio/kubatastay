@@ -44,6 +44,7 @@ The app runs at http://localhost:5173, the API at http://localhost:8080 (`GET /a
 - No SMS provider is set up yet: in development the code is written to the backend log ("SMS not sent").
 - Admins cannot sign up. Set `ADMIN_EMAIL`, `ADMIN_PHONE` and `ADMIN_PASSWORD` (12+ characters) to create the first admin on startup.
 - Set `JWT_SECRET` (32+ bytes) outside development.
+- `/account` lets people change their name, email language, email, phone and password (`PUT /api/v1/me/profile`, `/email`, `/phone`, `/password`). Email, phone and password need the current password, and each change is confirmed by email; the email change goes to the old address. A new phone has to be confirmed by SMS again. Owners whose ID an admin approved can't change their own name. Admin passwords need 12+ characters.
 
 ## Listings
 
