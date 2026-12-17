@@ -48,13 +48,25 @@ With `SITE_ADDRESS` set to a domain, Caddy gets a Let's Encrypt certificate on i
 
 The admin from `ADMIN_EMAIL` / `ADMIN_PHONE` / `ADMIN_PASSWORD` is created on the first start.
 
+### Or upload the folders instead of cloning
+
+The server only needs `backend/`, `frontend/` and `deploy/`. From the repository folder on your computer:
+
+```bash
+rsync -az --delete --include='.env.example' --exclude='.env*' \
+  --exclude=node_modules --exclude=target --exclude=dist --exclude=data --exclude=.DS_Store \
+  backend frontend deploy user@server:kubatastay/
+```
+
+Local build output and your `.env.dev` / `.env.prod` stay behind. `--delete` never removes the server's `deploy/test/.env`, because rsync leaves excluded files alone. Without a git checkout, `deploy.sh` skips `git pull` and builds what you uploaded. To update, upload again and run `./deploy.sh`.
+
 ## Update
 
 ```bash
 cd kubatastay/deploy/test && ./deploy.sh
 ```
 
-It pulls `main`, rebuilds the images, restarts what changed and waits until the API is healthy. Flyway runs new migrations on start.
+In a git checkout it pulls `main` first. Then it rebuilds the images, restarts what changed and waits until the API is healthy. Flyway runs new migrations on start.
 
 ## Useful commands
 
