@@ -78,6 +78,30 @@ public class User {
 		this.phoneVerified = true;
 	}
 
+	public void changeFullName(String fullName) {
+		this.fullName = fullName;
+	}
+
+	public void changeLocale(String locale) {
+		this.locale = locale;
+	}
+
+	public void changeEmail(String email) {
+		this.email = email;
+	}
+
+	/** A new number has to be confirmed by SMS again. */
+	public void changePhone(String phone) {
+		if (!phone.equals(this.phone)) {
+			this.phone = phone;
+			this.phoneVerified = false;
+		}
+	}
+
+	public void changePasswordHash(String passwordHash) {
+		this.passwordHash = passwordHash;
+	}
+
 	public void addRole(Role role) {
 		this.roles.add(role);
 	}

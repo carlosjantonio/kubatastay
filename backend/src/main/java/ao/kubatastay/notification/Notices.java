@@ -41,12 +41,18 @@ public class Notices {
 		this.frontendUrl = frontendUrl;
 	}
 
-	record Notice(UUID userId, String kind, String path, Object[] details) {
+	/** address is null for the user's own email address. */
+	record Notice(UUID userId, String address, String kind, String path, Object[] details) {
 	}
 
 	/** Call inside a transaction: it goes out in the background once that is saved. Details start at {1}. */
 	public void send(UUID userId, String kind, String path, Object... details) {
-		events.publishEvent(new Notice(userId, kind, path, details));
+		events.publishEvent(new Notice(userId, null, kind, path, details));
+	}
+
+	/** As send, but to another address, such as the one the user just replaced. */
+	public void sendTo(String address, UUID userId, String kind, String path, Object... details) {
+		events.publishEvent(new Notice(userId, address, kind, path, details));
 	}
 
 	@Async
@@ -60,7 +66,7 @@ public class Notices {
 		System.arraycopy(notice.details(), 0, args, 1, notice.details().length);
 		String body = text(locale, "hello", args) + "\n\n" + text(locale, notice.kind() + ".body", args) + "\n\n"
 				+ frontendUrl + notice.path() + "\n\nKubata Stay\n";
-		email.send(to.getEmail(), text(locale, notice.kind() + ".subject", args), body);
+		email.send(notice.address() != null ? notice.address() : to.getEmail(), text(locale, notice.kind() + ".subject", args), body);
 	}
 
 	private String text(Locale locale, String key, Object[] args) {

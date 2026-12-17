@@ -70,7 +70,9 @@ Build order for the Kubata Stay MVP. Full scope is in the [product plan](https:/
 - Let owners pick their location on a map instead of typing coordinates; listings without them are missing from the map (task 4).
 - Pick an email provider and sending domain before launch; emails go to Mailpit for now (task 5).
 - An email that fails to send is only logged; add retries (task 5).
-- Let people choose their language; every account is saved as pt-AO, so emails are always in Portuguese (task 5).
+- The site's language doesn't follow the account's email language after login; people switch it in the header (account settings).
+- Changing the password doesn't end sessions on other devices; their tokens work until they expire (account settings).
+- A booking keeps the guest's phone and email from when it was made, so the owner doesn't see a phone or email the guest changed later (account settings).
 - Listings made before task 6 have no WhatsApp number until their owner adds one (task 6).
 - Email owners before their free trial ends, once there are plans to choose (task 9, phase 2).
 - Enforce the plan limits (confirmed bookings per month, number of listings) when paid plans arrive (task 9, phase 2).

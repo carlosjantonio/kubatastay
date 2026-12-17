@@ -50,7 +50,7 @@ export function Header({ over = false }: { over?: boolean }) {
             {isOwner && <NavLink to="/host" end>{t('nav.dashboard')}</NavLink>}
             {isOwner && <NavLink to="/host/bookings">{t('nav.received')}</NavLink>}
             {user.roles.includes('ADMIN') && <NavLink to="/admin">{t('nav.admin')}</NavLink>}
-            <span className="who">{user.fullName.split(' ')[0]}</span>
+            <NavLink to="/account">{user.fullName.split(' ')[0]}</NavLink>
             <button type="button" className="nav-button" onClick={logout}>{t('nav.logout')}</button>
             {language}
           </nav>

@@ -6,6 +6,7 @@ import { AdminLayout } from '../features/admin/AdminLayout'
 import { AdminListingsPage } from '../features/admin/AdminListingsPage'
 import { AdminOwnersPage } from '../features/admin/AdminOwnersPage'
 import { AdminVerificationsPage } from '../features/admin/AdminVerificationsPage'
+import { AccountPage } from '../features/auth/AccountPage'
 import { LoginPage } from '../features/auth/LoginPage'
 import { RegisterPage } from '../features/auth/RegisterPage'
 import { RequireAuth } from '../features/auth/RequireAuth'
@@ -53,6 +54,7 @@ export const router = createBrowserRouter([
       },
       { path: 'login', element: <LoginPage /> },
       { path: 'register', element: <RegisterPage /> },
+      { path: 'account', element: <RequireAuth><AccountPage /></RequireAuth> },
       { path: 'verify-phone', element: <RequireAuth><VerifyPhonePage /></RequireAuth> },
     ],
   },
