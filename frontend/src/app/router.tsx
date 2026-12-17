@@ -1,6 +1,7 @@
 import { createBrowserRouter } from 'react-router'
 import { AdminBookingsPage } from '../features/admin/AdminBookingsPage'
 import { AdminDisputesPage } from '../features/admin/AdminDisputesPage'
+import { AdminEmailPage } from '../features/admin/AdminEmailPage'
 import { AdminLayout } from '../features/admin/AdminLayout'
 import { AdminListingsPage } from '../features/admin/AdminListingsPage'
 import { AdminOwnersPage } from '../features/admin/AdminOwnersPage'
@@ -47,6 +48,7 @@ export const router = createBrowserRouter([
           { path: 'disputes', element: <AdminDisputesPage /> },
           { path: 'bookings', element: <AdminBookingsPage /> },
           { path: 'owners', element: <AdminOwnersPage /> },
+          { path: 'email', element: <AdminEmailPage /> },
         ],
       },
       { path: 'login', element: <LoginPage /> },

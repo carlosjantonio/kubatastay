@@ -4,6 +4,8 @@
 .idea/
 .vscode/
 *.log
+.env.*
+!.env.example
 
 # Server secrets for deploy/
 deploy/**/.env

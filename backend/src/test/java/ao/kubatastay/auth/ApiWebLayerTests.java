@@ -31,6 +31,7 @@ import ao.kubatastay.availability.CalendarService;
 import ao.kubatastay.booking.BookingService;
 import ao.kubatastay.common.config.SecurityConfig;
 import ao.kubatastay.messaging.MessagingService;
+import ao.kubatastay.notification.MailSettingsService;
 import ao.kubatastay.notification.SmsSender;
 import ao.kubatastay.property.PropertyService;
 import ao.kubatastay.review.ReviewService;
@@ -67,6 +68,10 @@ class ApiWebLayerTests {
 
 	@MockitoBean
 	SmsSender sms;
+
+	/** Not used here; Admin > Email's controller is in the same web slice. */
+	@MockitoBean
+	MailSettingsService mailSettings;
 
 	/** Not used here; the booking, calendar, listing, messaging, review, search and subscription controllers in the same web slice need these. */
 	@MockitoBean
