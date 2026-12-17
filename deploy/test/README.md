@@ -1,6 +1,8 @@
 # Test server
 
-Runs the whole app on one Linux machine with Docker: Caddy serves the web app and passes `/api` to the backend, PostgreSQL keeps the data, and Mailpit catches every email (nothing reaches real inboxes). Only ports 80 and 443 are open to the outside.
+Runs the app on one Linux machine with Docker, using the PostgreSQL 18 already installed there: Caddy serves the web app and passes `/api` to the backend, and Mailpit catches every email (nothing reaches real inboxes).
+
+The containers use the host's network, so the backend reaches PostgreSQL on `localhost` and its configuration stays as it is. Only Caddy listens publicly (ports 80 and 443); the API (8080) and Mailpit (1025, 8025) listen on 127.0.0.1 only.
 
 | Address | What |
 | --- | --- |
@@ -11,7 +13,25 @@ Runs the whole app on one Linux machine with Docker: Caddy serves the web app an
 ## Server requirements
 
 - Linux with Docker Engine and the Compose plugin, git, 2 GB RAM or more (the first build compiles the backend and the frontend on the server).
-- Ports 80 and 443 open. For HTTPS, a domain whose DNS points at the server.
+- PostgreSQL 18 running on the server and accepting password logins on 127.0.0.1 (the default on Debian and Ubuntu).
+- Ports 80 and 443 open and free. If nginx or Apache already uses them, set `SITE_ADDRESS=:8081` (any free port) and proxy to it from that server.
+- For HTTPS, a domain whose DNS points at the server.
+
+## Database
+
+Once, as the `postgres` superuser. The migrations need the `btree_gist` and `unaccent` extensions, which come with PostgreSQL's contrib modules (included in the `postgresql-18` package on Debian and Ubuntu):
+
+```bash
+sudo -u postgres psql <<'SQL'
+CREATE ROLE kubatastay LOGIN PASSWORD 'the DB_PASSWORD from .env';
+CREATE DATABASE kubatastay OWNER kubatastay;
+\c kubatastay
+CREATE EXTENSION IF NOT EXISTS btree_gist;
+CREATE EXTENSION IF NOT EXISTS unaccent;
+SQL
+```
+
+Check the login works: `psql -h localhost -U kubatastay -d kubatastay -c 'select 1'`. Flyway creates the tables when the backend first starts.
 
 ## First deploy
 
@@ -20,6 +40,7 @@ git clone https://github.com/carlosjantonio/kubatastay.git
 cd kubatastay/deploy/test
 cp .env.example .env
 nano .env        # fill in every empty value; see the comments
+# create the database (above), then:
 ./deploy.sh
 ```
 
@@ -43,15 +64,15 @@ Run from `deploy/test`:
 docker compose ps                                  # status
 docker compose logs -f backend                     # API log
 docker compose logs backend | grep "SMS not sent"  # phone codes (no SMS provider yet)
-docker compose exec postgres psql -U kubatastay    # database shell
+psql -h localhost -U kubatastay kubatastay         # database shell
 docker compose down                                # stop (data stays)
 ```
 
 Backup and restore of the database:
 
 ```bash
-docker compose exec -T postgres pg_dump -U kubatastay -Fc kubatastay > kubatastay-$(date +%F).dump
-docker compose exec -T postgres pg_restore -U kubatastay -d kubatastay --clean < kubatastay-2026-12-14.dump
+pg_dump -h localhost -U kubatastay -Fc kubatastay > kubatastay-$(date +%F).dump
+pg_restore -h localhost -U kubatastay -d kubatastay --clean kubatastay-2026-12-17.dump
 ```
 
-Data lives in Docker volumes: `pgdata` (database), `photos`, `documents` (owners' ID documents, never served publicly) and `caddy_data` (certificates). `docker compose down -v` deletes all of it.
+The database lives in the server's PostgreSQL. Uploaded files live in Docker volumes: `photos`, `documents` (owners' ID documents, never served publicly) and `caddy_data` (certificates). `docker compose down -v` deletes those volumes, not the database.

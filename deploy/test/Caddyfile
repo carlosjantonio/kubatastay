@@ -6,11 +6,11 @@
 	header X-Robots-Tag "noindex, nofollow"
 
 	handle /api/* {
-		reverse_proxy backend:8080
+		reverse_proxy {$API_UPSTREAM}
 	}
 
 	handle /mail* {
-		reverse_proxy mailpit:8025
+		reverse_proxy {$MAIL_UPSTREAM}
 	}
 
 	handle {
