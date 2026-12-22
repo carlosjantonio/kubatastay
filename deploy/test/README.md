@@ -76,7 +76,7 @@ Fills the server with 24 owners (8 hotel, 8 home and 8 guesthouse owners) and 12
 cd kubatastay/deploy/test && python3 seed.py
 ```
 
-It logs in as the admin from `.env`; if that password was changed in the app, use `ADMIN_PASSWORD='the current one' python3 seed.py`. At the end it prints every owner's login. Running it again only adds what is missing. All owners share one password that is in this repository, so never run it against the real site.
+It logs in as the admin from `.env`; if that password was changed in the app, use `ADMIN_PASSWORD='the current one' python3 seed.py`. If a real email provider is set in Admin > Email, email goes to Mailpit while the script runs and the provider is put back at the end; other emails the app sends in those moments land in Mailpit too. At the end it prints every owner's login. Running it again only adds what is missing. All owners share one password that is in this repository, so never run it against the real site.
 
 The photos come from [Pexels](https://www.pexels.com/license/) and take about 100 MB in the `photos` volume. There is no undo: make a database backup first (below) if you want to go back.
 

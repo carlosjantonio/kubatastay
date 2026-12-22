@@ -10,6 +10,9 @@ and internet access for the photos. Running it again skips what is already there
 The admin's login comes from ADMIN_EMAIL and ADMIN_PASSWORD in .env. If the password was changed in the app since
 then, pass the current one: ADMIN_PASSWORD='...' python3 seed.py
 
+If a real email provider is set in Admin > Email, email goes to Mailpit while this runs and the provider is put back
+at the end, so nothing is sent to the made-up addresses.
+
 Sample accounts all share one well-known password, so never run this against the real site.
 """
 import argparse
@@ -18,6 +21,7 @@ import json
 import os
 import random
 import re
+import signal
 import subprocess
 import sys
 import tempfile
@@ -27,6 +31,7 @@ import urllib.parse
 import urllib.request
 import uuid
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import contextmanager
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -360,6 +365,41 @@ def confirm_phone(api, phone, log_command):
     return False
 
 
+def save_mail(admin, view, **changes):
+    """Without a password in the request the API keeps the saved one, as long as the username stays the same."""
+    fields = ("host", "port", "security", "username", "fromName", "fromAddress")
+    return admin.call("PUT", "/api/v1/admin/mail-settings", {**{f: view[f] for f in fields}, **changes})
+
+
+def restore_mail(admin, original, note):
+    now = save_mail(admin, original)
+    if any(now[key] != original[key] for key in original if key != "savedAt"):
+        sys.exit(f"The email settings did not come back as they were. Check Admin > Email: it should use {original['host']}.")
+    note.unlink()
+    print(f"Email goes through {original['host']} again.", flush=True)
+
+
+@contextmanager
+def real_email_bypassed(admin, mailpit_port):
+    """Sends email to Mailpit for as long as this lasts, if an admin has set another server in the app."""
+    # Remembers the settings (never the password) in case the script is killed. Git and rsync skip .env.* files.
+    note = HERE / ".env.seed-mail"
+    if note.exists():
+        restore_mail(admin, json.loads(note.read_text()), note)
+    original = admin.call("GET", "/api/v1/admin/mail-settings")
+    if not original["savedAt"] or (original["host"] in ("127.0.0.1", "localhost") and original["port"] == mailpit_port):
+        yield
+        return
+    note.write_text(json.dumps(original))
+    try:
+        save_mail(admin, original, host="127.0.0.1", port=mailpit_port, security="NONE")
+        print(f"Email goes to Mailpit instead of {original['host']} while this runs.", flush=True)
+        yield
+    finally:
+        time.sleep(10)  # the last emails go out in the background
+        restore_mail(admin, original, note)
+
+
 def seed_owner(base, admin, owner, password, log_command):
     try:
         answer = Api(base).call("POST", "/api/v1/auth/register", {
@@ -430,11 +470,6 @@ def main():
         raise
     except OSError as error:
         sys.exit(f"The API at {base} does not answer ({error}). Is the server deployed and running?")
-    mail = admin.call("GET", "/api/v1/admin/mail-settings")
-    if mail["savedAt"] and mail["host"] not in ("127.0.0.1", "localhost"):
-        sys.exit(f"Email goes out through {mail['host']}, and this makes about 150 emails to addresses that do not exist.\n"
-                 "In the app, set Admin > Email to 127.0.0.1 port 1025 (Mailpit) first.")
-
     owners = build_plan()
     args.photo_cache.mkdir(parents=True, exist_ok=True)
     numbers = sorted({n for o in owners for item in o["listings"] for n in item["photos"]})
@@ -443,21 +478,25 @@ def main():
         list(pool.map(lambda n: download(n, args.photo_cache), numbers))
 
     sessions, unconfirmed = [], []
-    for owner in owners:
-        api, phone_ok = seed_owner(base, admin, owner, args.password, args.log_command)
-        if not phone_ok:
-            unconfirmed.append(owner["email"])
-        existing = {p["title"]: p for p in api.call("GET", "/api/v1/host/properties")}
-        sessions.append((owner, api, existing))
-        print(f"Owner ready: {owner['name']} <{owner['email']}>", flush=True)
-
     made = 0
     total = sum(len(o["listings"]) for o in owners)
-    for n in range(max(LISTINGS_PER_OWNER.values())):
-        for owner, api, existing in sessions:
-            if n < len(owner["listings"]):
-                made += seed_listing(api, admin, owner["listings"][n], existing, args.photo_cache)
-        print(f"Listings: round {n + 1} of {max(LISTINGS_PER_OWNER.values())} done", flush=True)
+    # Being stopped still puts the email settings back
+    for stop in (signal.SIGTERM, signal.SIGHUP):
+        signal.signal(stop, lambda *_: sys.exit("Stopped. Run the script again to finish."))
+    with real_email_bypassed(admin, int(env.get("MAILPIT_SMTP_PORT") or 1025)):
+        for owner in owners:
+            api, phone_ok = seed_owner(base, admin, owner, args.password, args.log_command)
+            if not phone_ok:
+                unconfirmed.append(owner["email"])
+            existing = {p["title"]: p for p in api.call("GET", "/api/v1/host/properties")}
+            sessions.append((owner, api, existing))
+            print(f"Owner ready: {owner['name']} <{owner['email']}>", flush=True)
+
+        for n in range(max(LISTINGS_PER_OWNER.values())):
+            for owner, api, existing in sessions:
+                if n < len(owner["listings"]):
+                    made += seed_listing(api, admin, owner["listings"][n], existing, args.photo_cache)
+            print(f"Listings: round {n + 1} of {max(LISTINGS_PER_OWNER.values())} done", flush=True)
 
     print(f"\nDone: {len(owners)} owners, {total} listings ({made} new). Password for all: {args.password}\n")
     for owner in owners:
