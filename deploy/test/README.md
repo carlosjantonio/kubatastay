@@ -68,6 +68,18 @@ cd kubatastay/deploy/test && ./deploy.sh
 
 In a git checkout it pulls `main` first. Then it rebuilds the images, restarts what changed and waits until the API is healthy. Flyway runs new migrations on start.
 
+## Sample data
+
+Fills the server with 24 owners (8 hotel, 8 home and 8 guesthouse owners) and 128 live listings with prices and photos. It needs Python 3 and internet access, and works through the API, so deploy first:
+
+```bash
+cd kubatastay/deploy/test && python3 seed.py
+```
+
+It logs in as the admin from `.env`; if that password was changed in the app, use `ADMIN_PASSWORD='the current one' python3 seed.py`. At the end it prints every owner's login. Running it again only adds what is missing. All owners share one password that is in this repository, so never run it against the real site.
+
+The photos come from [Pexels](https://www.pexels.com/license/) and take about 100 MB in the `photos` volume. There is no undo: make a database backup first (below) if you want to go back.
+
 ## Useful commands
 
 Run from `deploy/test`:
