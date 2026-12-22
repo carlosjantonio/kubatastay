@@ -48,13 +48,37 @@ With `SITE_ADDRESS` set to a domain, Caddy gets a Let's Encrypt certificate on i
 
 The admin from `ADMIN_EMAIL` / `ADMIN_PHONE` / `ADMIN_PASSWORD` is created on the first start.
 
+### Or upload the folders instead of cloning
+
+The server only needs `backend/`, `frontend/` and `deploy/`. From the repository folder on your computer:
+
+```bash
+rsync -az --delete --include='.env.example' --exclude='.env*' \
+  --exclude=node_modules --exclude=target --exclude=dist --exclude=data --exclude=.DS_Store \
+  backend frontend deploy user@server:kubatastay/
+```
+
+Local build output and your `.env.dev` / `.env.prod` stay behind. `--delete` never removes the server's `deploy/test/.env`, because rsync leaves excluded files alone. Without a git checkout, `deploy.sh` skips `git pull` and builds what you uploaded. To update, upload again and run `./deploy.sh`.
+
 ## Update
 
 ```bash
 cd kubatastay/deploy/test && ./deploy.sh
 ```
 
-It pulls `main`, rebuilds the images, restarts what changed and waits until the API is healthy. Flyway runs new migrations on start.
+In a git checkout it pulls `main` first. Then it rebuilds the images, restarts what changed and waits until the API is healthy. Flyway runs new migrations on start.
+
+## Sample data
+
+Fills the server with 24 owners (8 hotel, 8 home and 8 guesthouse owners) and 128 live listings with prices and photos. It needs Python 3 and internet access, and works through the API, so deploy first:
+
+```bash
+cd kubatastay/deploy/test && python3 seed.py
+```
+
+It logs in as the admin from `.env`; if that password was changed in the app, use `ADMIN_PASSWORD='the current one' python3 seed.py`. If a real email provider is set in Admin > Email, email goes to Mailpit while the script runs and the provider is put back at the end; other emails the app sends in those moments land in Mailpit too. At the end it prints every owner's login. Running it again only adds what is missing. All owners share one password that is in this repository, so never run it against the real site.
+
+The photos come from [Pexels](https://www.pexels.com/license/) and take about 100 MB in the `photos` volume. There is no undo: make a database backup first (below) if you want to go back.
 
 ## Useful commands
 
