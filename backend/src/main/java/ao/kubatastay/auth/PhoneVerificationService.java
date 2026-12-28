@@ -7,6 +7,7 @@ import java.security.SecureRandom;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.HexFormat;
+import java.util.List;
 import java.util.UUID;
 
 import org.springframework.stereotype.Service;
@@ -18,7 +19,9 @@ import ao.kubatastay.user.User;
 import ao.kubatastay.user.UserRepository;
 
 /**
- * Six-digit SMS codes: valid 10 minutes, 5 tries, one new code per minute.
+ * Six-digit SMS codes: valid 10 minutes, 5 tries, one new code per minute for a number.
+ * Someone who changes their number gets its code at once, but an account never
+ * gets more than two codes a minute, or it could text endless numbers.
  * Only a hash of the code is stored.
  */
 @Service
@@ -27,6 +30,8 @@ class PhoneVerificationService {
 	static final Duration CODE_TTL = Duration.ofMinutes(10);
 
 	static final Duration RESEND_WAIT = Duration.ofSeconds(60);
+
+	static final int MAX_CODES_PER_WAIT = 2;
 
 	static final int MAX_ATTEMPTS = 5;
 
@@ -52,11 +57,11 @@ class PhoneVerificationService {
 			throw ApiException.conflict("auth.phone.alreadyVerified", "Phone number is already verified");
 		}
 		Instant now = Instant.now();
-		codes.findFirstByUserIdOrderByCreatedAtDesc(userId)
-			.filter(last -> last.getCreatedAt().plus(RESEND_WAIT).isAfter(now))
-			.ifPresent(last -> {
-				throw ApiException.tooManyRequests("auth.phone.tooSoon", "Wait a minute before asking for a new code");
-			});
+		List<PhoneVerificationCode> recent = codes.findByUserIdAndCreatedAtAfter(userId, now.minus(RESEND_WAIT));
+		if (recent.size() >= MAX_CODES_PER_WAIT
+				|| recent.stream().anyMatch(sent -> sent.getPhone().equals(user.getPhone()))) {
+			throw ApiException.tooManyRequests("auth.phone.tooSoon", "Wait a minute before asking for a new code");
+		}
 		String code = "%06d".formatted(random.nextInt(1_000_000));
 		codes.save(new PhoneVerificationCode(userId, user.getPhone(), hash(code), now.plus(CODE_TTL)));
 		sms.send(user.getPhone(), "Kubata Stay: o seu código de verificação é " + code);
