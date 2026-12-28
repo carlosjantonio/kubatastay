@@ -121,3 +121,5 @@ The whole app in a real browser, with its own empty database and mail catcher (D
 ```bash
 cd e2e && npm ci && npm test
 ```
+
+GitHub runs all of them on every pull request, and again on `main` after a merge (`.github/workflows/tests.yml`). When a browser test fails, the run's page has a `browser-report` to download: `npx playwright show-report <folder>` shows what happened.
