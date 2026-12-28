@@ -1,6 +1,6 @@
 import { Api, refusal } from '../support/api.ts'
 import { expect, test, withReason } from '../support/test.ts'
-import { t } from '../support/text.ts'
+import { t, tEn } from '../support/text.ts'
 import { DESCRIPTION, emailTo, newListing, newOwner, photo, sendDocuments, unique } from '../support/world.ts'
 import type { Page } from '@playwright/test'
 
@@ -122,6 +122,50 @@ test('the editor refuses a wrong WhatsApp number and files that are not pictures
   await page.locator('input[type=file]').setInputFiles({ name: 'foto.png', mimeType: 'image/png', buffer: Buffer.from('not a picture') })
   await expect(page.getByRole('alert')).toHaveText(t('errors.property.photo.type'))
   await expect(page.locator('.photo-grid li')).toHaveCount(0)
+})
+
+test('the editor waits for the saved listing before anyone can type', async ({ as }) => {
+  const listing = await newListing({ until: 'DRAFT' })
+  const page = await as(listing.owner)
+  let answer = () => {}
+  const slow = new Promise<void>((resolve) => { answer = resolve })
+  await page.route(`**/api/v1/host/properties/${listing.id}`, async (route) => {
+    await slow
+    await route.continue()
+  })
+  const asked = page.waitForRequest(`**/api/v1/host/properties/${listing.id}`)
+  await page.goto(`/host/properties/${listing.id}`)
+  await asked
+  await expect(page.locator('.editor')).toBeVisible()
+  await expect(page.getByLabel(t('host.form.whatsapp'))).toBeHidden()
+  answer()
+  await expect(page.getByLabel(t('host.form.title'))).toHaveValue(listing.title)
+})
+
+test('text not saved yet stays when rooms, photos or the language change', async ({ as }) => {
+  const listing = await newListing({ until: 'DRAFT' })
+  const page = await as(listing.owner)
+  await page.goto(`/host/properties/${listing.id}`)
+  const city = page.getByLabel(t('host.form.city'))
+  await city.fill('Malanje')
+  await page.locator('.rooms li').getByRole('button', { name: t('host.remove') }).click()
+  await expect(page.locator('.rooms li')).toHaveCount(0)
+  await expect(city).toHaveValue('Malanje')
+
+  const photos = page.locator('.photo-grid li')
+  const before = await photos.count()
+  await page.locator('input[type=file]').setInputFiles(photo('nova.png'))
+  await expect(photos).toHaveCount(before + 1)
+  await expect(city).toHaveValue('Malanje')
+
+  await page.getByRole('button', { name: 'Switch to English' }).click()
+  await expect(page.getByRole('button', { name: tEn('host.save') })).toBeVisible()
+  await page.waitForLoadState('networkidle')
+  await expect(page.getByLabel(tEn('host.form.city'))).toHaveValue('Malanje')
+  await page.getByRole('button', { name: tEn('host.save') }).click()
+  await expect(page.getByText(tEn('host.saved'), { exact: true })).toBeVisible()
+  await page.reload() // Back to Portuguese: the switch is not remembered
+  await expect(city).toHaveValue('Malanje')
 })
 
 test('a room type can be removed until someone books it', async ({ as }) => {

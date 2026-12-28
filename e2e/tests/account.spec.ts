@@ -2,7 +2,7 @@ import { Api, refusal } from '../support/api.ts'
 import { PASSWORD } from '../support/env.ts'
 import { expect, test } from '../support/test.ts'
 import { t, tEn } from '../support/text.ts'
-import { emailTo, newDetails, newGuest, newOwner, smsCode, sql } from '../support/world.ts'
+import { emailTo, newDetails, newGuest, newOwner, smsCode } from '../support/world.ts'
 import type { Page } from '@playwright/test'
 
 const section = (page: Page, title: string) =>
@@ -60,11 +60,9 @@ test('an email or phone of someone else is refused', async ({ as }) => {
   await expect(phone.getByRole('alert')).toHaveText(t('errors.auth.phone.taken'))
 })
 
-test('a new phone has to be confirmed again', async ({ as }) => {
+test('a new phone has to be confirmed again, without waiting for its code', async ({ as }) => {
   const guest = await newGuest()
   const { phone } = newDetails()
-  // An account can ask for one code a minute, and this one just did
-  sql(`UPDATE phone_verification_codes SET created_at = created_at - INTERVAL '2 minutes' WHERE user_id = '${guest.id}'`)
   const page = await as(guest)
   await page.goto('/account')
   const form = section(page, t('auth.phone'))
