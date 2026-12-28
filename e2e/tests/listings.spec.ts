@@ -164,8 +164,8 @@ test('text not saved yet stays when rooms, photos or the language change', async
   await expect(page.getByLabel(tEn('host.form.city'))).toHaveValue('Malanje')
   await page.getByRole('button', { name: tEn('host.save') }).click()
   await expect(page.getByText(tEn('host.saved'), { exact: true })).toBeVisible()
-  await page.reload() // Back to Portuguese: the switch is not remembered
-  await expect(city).toHaveValue('Malanje')
+  await page.reload()
+  await expect(page.getByLabel(tEn('host.form.city'))).toHaveValue('Malanje')
 })
 
 test('a room type can be removed until someone books it', async ({ as }) => {

@@ -1,5 +1,7 @@
+import { PASSWORD } from '../support/env.ts'
 import { expect, test } from '../support/test.ts'
 import { t, tEn } from '../support/text.ts'
+import { newGuest } from '../support/world.ts'
 
 test('the site speaks Portuguese first and switches to English and back', async ({ page }) => {
   await page.goto('/')
@@ -12,6 +14,22 @@ test('the site speaks Portuguese first and switches to English and back', async 
   await expect(page.getByRole('heading', { name: t('auth.title') })).toBeVisible()
   await page.getByRole('link', { name: t('app.name') }).click()
   await expect(page).toHaveURL('/')
+})
+
+test('the chosen language is still there after a reload and after logging in', async ({ page }) => {
+  const guest = await newGuest()
+  await page.goto('/')
+  await expect(page.locator('html')).toHaveAttribute('lang', 'pt-AO')
+  await page.getByRole('button', { name: 'Switch to English' }).click()
+  await page.reload()
+  await expect(page.getByRole('heading', { name: tEn('search.title') })).toBeVisible()
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en')
+
+  await page.goto('/login')
+  await page.getByLabel(tEn('auth.identifier')).fill(guest.email)
+  await page.getByLabel(tEn('auth.password')).fill(PASSWORD)
+  await page.getByRole('button', { name: tEn('auth.login') }).click()
+  await expect(page.getByRole('link', { name: tEn('nav.trips') })).toBeVisible()
 })
 
 test('the photos of Angola can be browsed, paused and credit their authors', async ({ page }) => {

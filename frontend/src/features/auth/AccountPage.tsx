@@ -1,6 +1,7 @@
 import { useState, type FormEvent, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
+import { chooseLanguage } from '../../app/i18n'
 import { ApiError, apiPut } from '../../shared/api/client'
 import { useAuth } from './AuthContext'
 import type { User } from './types'
@@ -74,7 +75,7 @@ function ProfileForm({ user }: { user: User }) {
       const saved = await apiPut<User>('/api/v1/me/profile', { fullName, locale })
       await refresh()
       setFullName(saved.fullName)
-      if (i18n.language !== saved.locale) await i18n.changeLanguage(saved.locale)
+      if (user.locale !== saved.locale) await chooseLanguage(saved.locale)
       // i18n.t, not t: t still speaks the language this form was drawn in.
       return i18n.t('account.saved')
     })

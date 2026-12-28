@@ -20,7 +20,18 @@ test('changing the name and the language', async ({ as }) => {
   await expect(page.getByRole('heading', { name: tEn('account.title') })).toBeVisible()
   await expect(page.getByRole('link', { name: 'Beatriz' })).toBeVisible()
   await page.reload()
-  await expect(page.getByRole('textbox', { name: t('auth.fullName') })).toHaveValue('Beatriz Neto')
+  await expect(page.getByRole('textbox', { name: tEn('auth.fullName') })).toHaveValue('Beatriz Neto')
+})
+
+test('saving only the name leaves the language of the site alone', async ({ as }) => {
+  const page = await as(await newGuest())
+  await page.goto('/account')
+  await page.getByRole('button', { name: 'Switch to English' }).click()
+  await page.getByRole('textbox', { name: tEn('auth.fullName') }).fill('Rosa Lima')
+  await section(page, tEn('account.profile')).getByRole('button', { name: tEn('host.save') }).click()
+  await expect(page.getByRole('status')).toHaveText(tEn('account.saved'))
+  await page.reload()
+  await expect(page.getByRole('heading', { name: tEn('account.title') })).toBeVisible()
 })
 
 test('changing the email needs the password and tells the old address', async ({ as }) => {
