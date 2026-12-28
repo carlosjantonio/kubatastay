@@ -1,0 +1,25 @@
+# Throwaway services for the browser tests. Other ports than ../compose.yaml, and nothing is kept on disk.
+name: kubatastay-e2e
+services:
+  postgres:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: kubatastay
+      POSTGRES_USER: kubatastay
+      POSTGRES_PASSWORD: kubatastay
+    ports:
+      - "127.0.0.1:15432:5432"
+    tmpfs:
+      - /var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "kubatastay"]
+      interval: 1s
+      retries: 60
+
+  mailpit:
+    image: axllent/mailpit
+    environment:
+      MP_MAX_MESSAGES: "0"
+    ports:
+      - "127.0.0.1:11025:1025"
+      - "127.0.0.1:18025:8025"

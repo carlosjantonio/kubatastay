@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Updates the test server to the latest main and restarts what changed. Run on the server from anywhere.
+# Rebuilds the test server from the code next to this folder and restarts what changed. Run on the server from anywhere.
+# In a git checkout it pulls the latest main first; with uploaded folders it uses them as they are.
 set -euo pipefail
 cd "$(dirname "$0")"
 
@@ -8,7 +9,13 @@ if [[ ! -f .env ]]; then
 	exit 1
 fi
 
-git -C ../.. pull --ff-only
+if git -C ../.. rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+	git -C ../.. pull --ff-only
+	version="$(git -C ../.. rev-parse --short HEAD)"
+else
+	version="uploaded files"
+fi
+
 docker compose build --pull
 docker compose up -d --remove-orphans
 
@@ -17,7 +24,7 @@ for _ in $(seq 1 60); do
 	if [[ "$(docker inspect -f '{{.State.Health.Status}}' "$(docker compose ps -q backend)")" == healthy ]]; then
 		docker image prune -f >/dev/null
 		docker compose ps
-		echo "Deployed $(git -C ../.. rev-parse --short HEAD)."
+		echo "Deployed ${version}."
 		exit 0
 	fi
 	sleep 5

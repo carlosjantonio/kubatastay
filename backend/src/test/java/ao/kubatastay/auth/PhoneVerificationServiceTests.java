@@ -4,11 +4,13 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import java.time.Instant;
+import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 
@@ -52,10 +54,9 @@ class PhoneVerificationServiceTests {
 
 	/** Sends a code and returns it as the SMS carried it, with the record that was saved. */
 	private String sendAndCapture(ArgumentCaptor<PhoneVerificationCode> saved) {
-		when(codes.findFirstByUserIdOrderByCreatedAtDesc(ana.getId())).thenReturn(Optional.empty());
 		service.sendCode(ana.getId());
 		ArgumentCaptor<String> message = ArgumentCaptor.forClass(String.class);
-		verify(sms).send(org.mockito.ArgumentMatchers.eq("+244923456789"), message.capture());
+		verify(sms).send(eq("+244923456789"), message.capture());
 		verify(codes).save(saved.capture());
 		return message.getValue().replaceAll("\\D", "");
 	}
@@ -73,7 +74,7 @@ class PhoneVerificationServiceTests {
 	@Test
 	void secondCodeWithinAMinuteIsRefused() {
 		var recent = new PhoneVerificationCode(ana.getId(), ana.getPhone(), "x".repeat(64), Instant.now().plusSeconds(600));
-		when(codes.findFirstByUserIdOrderByCreatedAtDesc(ana.getId())).thenReturn(Optional.of(recent));
+		when(codes.findByUserIdAndCreatedAtAfter(eq(ana.getId()), any())).thenReturn(List.of(recent));
 
 		assertThatThrownBy(() -> service.sendCode(ana.getId())).isInstanceOfSatisfying(ApiException.class, ex -> {
 			assertThat(ex.getStatus()).isEqualTo(HttpStatus.TOO_MANY_REQUESTS);
