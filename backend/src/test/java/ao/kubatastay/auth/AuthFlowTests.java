@@ -185,6 +185,32 @@ class AuthFlowTests {
 			.andExpect(jsonPath("$.code").value("auth.email.taken"));
 	}
 
+	@Test
+	void aNewNumberGetsItsCodeAtOnceButSwitchingNumbersDoesNotGiveEndlessMessages() throws Exception {
+		String token = register("GUEST");
+		sendCode(token).andExpect(status().isAccepted());
+
+		changePhone(token);
+		sendCode(token).andExpect(status().isAccepted());
+		String code = sms.lastCode();
+		sendCode(token).andExpect(status().isTooManyRequests());
+
+		verify(token, code).andExpect(status().isNoContent());
+		changePhone(token);
+		sendCode(token).andExpect(status().isTooManyRequests())
+			.andExpect(jsonPath("$.code").value("auth.phone.tooSoon"));
+		assertThat(sms.messages).hasSize(2);
+	}
+
+	private void changePhone(String token) throws Exception {
+		account(token, "phone", "{\"phone\":\"923%d\",\"currentPassword\":\"segredo-forte\"}"
+			.formatted(counter.incrementAndGet())).andExpect(status().isOk());
+	}
+
+	private org.springframework.test.web.servlet.ResultActions sendCode(String token) throws Exception {
+		return mvc.perform(post("/api/v1/me/phone/send-code").header("Authorization", "Bearer " + token));
+	}
+
 	private String register(String accountType) throws Exception {
 		String response = mvc
 			.perform(post("/api/v1/auth/register").contentType(MediaType.APPLICATION_JSON).content(body(accountType)))

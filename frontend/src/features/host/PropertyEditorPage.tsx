@@ -48,11 +48,13 @@ export function PropertyEditorPage() {
   const errorMessage = useErrorMessage()
   const [form, setForm] = useState<PropertyInput>(() => ({ ...EMPTY, whatsapp: user?.phone ?? null }))
   const [property, setProperty] = useState<Property | null>(null)
+  const [loadError, setLoadError] = useState<unknown>(null)
   const [error, setError] = useState<string | null>(null)
   const [missing, setMissing] = useState<string[]>([])
   const [saved, setSaved] = useState(false)
   const [busy, setBusy] = useState(false)
 
+  /** Replaces everything in the form: only for the first load and after saving. */
   const load = (p: Property) => {
     setProperty(p)
     setForm({
@@ -65,9 +67,9 @@ export function PropertyEditorPage() {
 
   useEffect(() => {
     if (propertyId) {
-      apiGet<Property>(`/api/v1/host/properties/${propertyId}`).then(load).catch((e) => setError(errorMessage(e)))
+      apiGet<Property>(`/api/v1/host/properties/${propertyId}`).then(load).catch(setLoadError)
     }
-  }, [propertyId, errorMessage])
+  }, [propertyId])
 
   const set = <K extends keyof PropertyInput>(key: K, value: PropertyInput[K]) => {
     setSaved(false)
@@ -101,10 +103,11 @@ export function PropertyEditorPage() {
     })
   }
 
-  const reload = async () => load(await apiGet<Property>(`/api/v1/host/properties/${propertyId}`))
+  // These leave the form alone: it may hold text that is not saved yet
+  const reload = async () => setProperty(await apiGet<Property>(`/api/v1/host/properties/${propertyId}`))
 
   const submit = () =>
-    run(async () => load(await apiPost<Property>(`/api/v1/host/properties/${propertyId}/submit`)))
+    run(async () => setProperty(await apiPost<Property>(`/api/v1/host/properties/${propertyId}/submit`)))
 
   const remove = () => {
     if (!window.confirm(t('host.confirmDelete'))) return
@@ -135,7 +138,7 @@ export function PropertyEditorPage() {
       {property?.status === 'PAUSED' && <p className="error">{t('host.pausedBecause', { reason: property.pauseReason })}</p>}
       {property?.status === 'PENDING_REVIEW' && <p className="banner">{t('host.pendingNote')}</p>}
 
-      <form onSubmit={save} className="form">
+      {(isNew || property) && <form onSubmit={save} className="form">
         <fieldset disabled={!isNew}>
           <legend>{t('host.form.type')}</legend>
           {(['HOTEL', 'GUESTHOUSE', 'HOME'] as PropertyType[]).map((type) => (
@@ -236,7 +239,7 @@ export function PropertyEditorPage() {
         </fieldset>
         <button type="submit" disabled={busy}>{isNew ? t('host.createDraft') : t('host.save')}</button>
         {saved && <p className="success">{t('host.saved')}</p>}
-      </form>
+      </form>}
 
       {property && !isHome && <RoomTypes property={property} onChange={reload} run={run} />}
       {property && <Photos property={property} onChange={reload} run={run} />}
@@ -256,6 +259,7 @@ export function PropertyEditorPage() {
           {property.status === 'APPROVED' && <Link to={`/listings/${property.id}`}>{t('host.viewLive')}</Link>}
         </section>
       )}
+      {loadError != null && <p className="error" role="alert">{errorMessage(loadError)}</p>}
       {!property && error && <p className="error" role="alert">{error}</p>}
     </section>
   )

@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Link, NavLink, useLocation } from 'react-router'
 import { useAuth } from '../features/auth/AuthContext'
 import { MessagesLink } from '../features/messaging/MessagesLink'
+import { chooseLanguage } from './i18n'
 
 /** The logo and menu. `over` is for the search page, where they lie on top of a photo. */
 export function Header({ over = false }: { over?: boolean }) {
@@ -22,7 +23,7 @@ export function Header({ over = false }: { over?: boolean }) {
       className="language"
       lang={nextLanguage}
       aria-label={nextLanguage === 'en' ? 'Switch to English' : 'Mudar para português'}
-      onClick={() => void i18n.changeLanguage(nextLanguage)}
+      onClick={() => void chooseLanguage(nextLanguage)}
     >
       {nextLanguage === 'en' ? 'EN' : 'PT'}
     </button>
